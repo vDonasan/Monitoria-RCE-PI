@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="/*TEMA*/">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>/*TITULO*/</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?/*FONTES*/&display=swap" rel="stylesheet">
 <style>
 /* Caderno quadriculado de dia, lousa à noite.
    Layout: trilha de aulas à esquerda; a folha da aula à direita, com a linha vermelha de margem do caderno. */
@@ -52,15 +52,15 @@
   color-scheme: dark;
 }
 
+/*TEMAS*/
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--papel);
-  background-image:
-    linear-gradient(var(--grade) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: var(--fundo, linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px));
+  background-size: var(--fundo-tam, 24px 24px);
   color: var(--tinta);
   font: 17px/1.6 var(--f-texto);
 }
@@ -120,7 +120,8 @@ h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.15; text-wrap: balance
 .abrir-trilha { display: none; }
 
 .folha {
-  border-left: 2px solid var(--margem);
+  border-left: var(--margem-linha, 2px solid var(--margem));
+  box-shadow: var(--margem-sombra, none);
   margin-left: 40px;
   padding: 40px clamp(20px, 4vw, 56px) 80px;
   min-width: 0;
@@ -564,6 +565,7 @@ textarea.editor:focus { outline: 2px solid var(--caneta); outline-offset: -2px; 
 <body>
 <div class="app">
   <nav class="trilha" id="trilha" aria-label="Aulas">
+    <code class="assinatura" aria-hidden="true">/*ASSINATURA*/</code>
     <a class="marca-site" href="#inicio">/*TITULO*/</a>
     <p class="progresso-geral"><span id="prog-txt"></span><span class="barra" aria-hidden="true"><span id="prog-barra"></span></span></p>
     <button class="botao abrir-trilha" id="abrir-trilha" aria-expanded="false" aria-controls="lista-modulos">Ver a lista</button>

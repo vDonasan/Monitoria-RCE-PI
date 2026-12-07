@@ -5,6 +5,17 @@ aulas = {a["id"]: a for a in json.loads((raiz / "dist/aulas.json").read_text())}
 tpl = (raiz / "src/template.html").read_text()
 tpl = tpl.replace("/*WIDGETS*/", (raiz / "src/widgets.js").read_text()).replace("/*PYRUN*/", (raiz / "src/pyrun.js").read_text())
 
+tpl = tpl.replace("/*TEMAS*/", (raiz / "src/temas.css").read_text())
+FONTES = {
+    "logica": "family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600",
+    "c": "family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400",
+    "java": "family=Archivo:wght@600;800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400",
+    "python": "family=Fira+Code:wght@400;600&family=Lexend:wght@400;600;700",
+}
+FONTE_DE = {"logica": "logica", "c-basico": "c", "c-avancado": "c", "java": "java", "python": "python"}
+ASSINATURA = {"logica": "início … fimalgoritmo", "c-basico": "int main(void)", "c-avancado": "int *p = &amp;x;",
+              "java": "public class Aula", "python": "&gt;&gt;&gt; import aula"}
+
 LINGUA = {"logica": "pseudo", "c-basico": "c", "c-avancado": "c", "java": "java", "python": "python"}
 LABS = {
     "logica-decisoes": ["portas"], "logica-repeticao": ["bemmequer"],
@@ -127,7 +138,9 @@ for c in CADERNOS:
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     dados = (f"const AULAS = {js(lista)};\nconst PAGINA = {js(pagina)};\n"
              f"const ERROS = {js(meus_erros)};\nconst GLOSSARIO = {js(glos[c['id']])};\n")
-    html = tpl.replace("/*TITULO*/", c["nome"]).replace("/*DADOS*/", dados)
+    html = (tpl.replace("/*TITULO*/", c["nome"]).replace("/*DADOS*/", dados)
+              .replace("/*TEMA*/", "tema-" + c["id"]).replace("/*FONTES*/", FONTES[FONTE_DE[c["id"]]])
+              .replace("/*ASSINATURA*/", ASSINATURA[c["id"]]))
     (raiz / "dist" / c["arquivo"]).write_text(html)
     nex = sum(len(a["exercicios"]) for a in lista)
     print(f'{c["arquivo"]:16} {len(lista):2} aulas {nex:3} exercícios {len(meus_erros):3} erros {len(glos[c["id"]]):3} termos {len(html)//1024:4} KB')

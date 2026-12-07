@@ -10,6 +10,7 @@ As cinco páginas na raiz do repositório (`logica.html`, `c-basico.html`, `c-av
 | `src/extras/erros.js` | O catálogo de erros comuns de cada linguagem |
 | `src/extras/glossario.js` | Os glossários |
 | `src/template.html` | O layout e o comportamento da página |
+| `src/temas.css` | O visual de cada aula: cores, letras e fundo combinando com a linguagem |
 | `src/widgets.js` | Os experimentos interativos (bem me quer, portas do if, gavetas, endereços, pilha de pratos) |
 | `src/pyrun.js` | O botão "Executar aqui" das aulas de Python |
 | `tools/montar.py` | Diz quais aulas vão em cada arquivo e monta as páginas |

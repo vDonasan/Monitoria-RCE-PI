@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="tema-python">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Caderno quadriculado de dia, lousa à noite.
    Layout: trilha de aulas à esquerda; a folha da aula à direita, com a linha vermelha de margem do caderno. */
@@ -52,15 +52,154 @@
   color-scheme: dark;
 }
 
+/* ===== Identidade de cada aula =====
+   logica: caderno quadriculado / lousa (o padrão acima)
+   c-basico, c-avancado: planta técnica (blueprint)
+   java: cafeteria, papel pautado
+   python: azul e amarelo, papel pontilhado
+   Cada tema define o claro em :root.tema-X e o escuro com especificidade maior. */
+
+/* ---------- C: planta técnica ---------- */
+:root.tema-c-basico, :root.tema-c-avancado {
+  --papel: #f2f6fb; --grade: #d9e5f1; --grade-forte: #bfd2e6;
+  --tinta: #0f2540; --lapis: #4b6079; --margem: #2f6fb2; --caneta: #1f5fbf;
+  --marca: #ffe7a3; --painel: #ffffff; --borda: #c5d5e7;
+  --term-bg: #0b1a2c; --term-txt: #d3e4f5; --term-in: #ffc857; --ok: #1d8659;
+  --k-kw: #7b2fb0; --k-str: #1f7a4d; --k-num: #b4561a; --k-com: #6b7f97; --k-fn: #1f5fbf; --k-cls: #8a5a00; --k-op: #3d5371;
+  --f-titulo: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-codigo: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fundo: linear-gradient(var(--grade-forte) 1px, transparent 1px), linear-gradient(90deg, var(--grade-forte) 1px, transparent 1px),
+           linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  --fundo-tam: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+  --margem-linha: 2px dashed var(--margem);
+  --cantos: 3px;
+}
+:root.tema-c-avancado { --margem: #c2570c; --caneta: #1d4f9c; --marca: #ffd9a8; }
+@media (prefers-color-scheme: dark) {
+  :root.tema-c-basico:not([data-theme="light"]), :root.tema-c-avancado:not([data-theme="light"]) {
+    --papel: #0d2742; --grade: #133353; --grade-forte: #1c4570;
+    --tinta: #e6f0fa; --lapis: #9db7d1; --margem: #6fb4ff; --caneta: #8cc4ff;
+    --marca: #f5d47a; --painel: #11304d; --borda: #25496d;
+    --term-bg: #06121f; --term-txt: #d3e4f5; --term-in: #ffc857; --ok: #6fd3a0;
+    --k-kw: #d6a8ff; --k-str: #9fe0b0; --k-num: #ffb47a; --k-com: #7f9bb8; --k-fn: #8cc4ff; --k-cls: #f5d47a; --k-op: #b8cbe0;
+    color-scheme: dark;
+  }
+  :root.tema-c-avancado:not([data-theme="light"]) { --margem: #ffb454; --caneta: #ffc46b; --papel: #0a1f36; --painel: #0e2945; }
+}
+:root.tema-c-basico[data-theme="dark"], :root.tema-c-avancado[data-theme="dark"] {
+  --papel: #0d2742; --grade: #133353; --grade-forte: #1c4570;
+  --tinta: #e6f0fa; --lapis: #9db7d1; --margem: #6fb4ff; --caneta: #8cc4ff;
+  --marca: #f5d47a; --painel: #11304d; --borda: #25496d;
+  --term-bg: #06121f; --term-txt: #d3e4f5; --term-in: #ffc857; --ok: #6fd3a0;
+  --k-kw: #d6a8ff; --k-str: #9fe0b0; --k-num: #ffb47a; --k-com: #7f9bb8; --k-fn: #8cc4ff; --k-cls: #f5d47a; --k-op: #b8cbe0;
+  color-scheme: dark;
+}
+:root.tema-c-avancado[data-theme="dark"] { --margem: #ffb454; --caneta: #ffc46b; --papel: #0a1f36; --painel: #0e2945; }
+
+/* ---------- Java: cafeteria ---------- */
+:root.tema-java {
+  --papel: #faf6f1; --grade: #eadfd2;
+  --tinta: #2b1d14; --lapis: #6c5848; --margem: #e76f00; --caneta: #2f6690;
+  --marca: #f6d7a7; --painel: #ffffff; --borda: #e2d4c5;
+  --term-bg: #1f1610; --term-txt: #f0e4d7; --term-in: #ffb45a; --ok: #2f7d4f;
+  --k-kw: #b3400a; --k-str: #2f7d4f; --k-num: #8a4fb3; --k-com: #8a7766; --k-fn: #2f6690; --k-cls: #8f5a00; --k-op: #5c4a3d;
+  --f-titulo: "Archivo", "Arial", system-ui, sans-serif;
+  --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-codigo: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --fundo: linear-gradient(transparent 27px, var(--grade) 27px);
+  --fundo-tam: 100% 28px;
+  --margem-linha: 4px solid var(--margem);
+  --cantos: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root.tema-java:not([data-theme="light"]) {
+    --papel: #1a1310; --grade: #261c17;
+    --tinta: #f2e8de; --lapis: #bfae9f; --margem: #ff8a1f; --caneta: #8db8da;
+    --marca: #e9c38a; --painel: #241a15; --borda: #3e2e24;
+    --term-bg: #110b08; --term-txt: #f0e4d7; --term-in: #ffb45a; --ok: #7fd3a5;
+    --k-kw: #ffa25c; --k-str: #a8db9a; --k-num: #d6a8ff; --k-com: #9c8a7b; --k-fn: #8db8da; --k-cls: #e9c38a; --k-op: #cbb9a9;
+    color-scheme: dark;
+  }
+}
+:root.tema-java[data-theme="dark"] {
+  --papel: #1a1310; --grade: #261c17;
+  --tinta: #f2e8de; --lapis: #bfae9f; --margem: #ff8a1f; --caneta: #8db8da;
+  --marca: #e9c38a; --painel: #241a15; --borda: #3e2e24;
+  --term-bg: #110b08; --term-txt: #f0e4d7; --term-in: #ffb45a; --ok: #7fd3a5;
+  --k-kw: #ffa25c; --k-str: #a8db9a; --k-num: #d6a8ff; --k-com: #9c8a7b; --k-fn: #8db8da; --k-cls: #e9c38a; --k-op: #cbb9a9;
+  color-scheme: dark;
+}
+
+/* ---------- Python: azul e amarelo, pontilhado ---------- */
+:root.tema-python {
+  --papel: #f5f8fc; --grade: #c9d6e6;
+  --tinta: #1b2b44; --lapis: #55657d; --margem: #3776ab; --margem2: #ffd43b; --caneta: #2c6aa0;
+  --marca: #ffe36e; --painel: #ffffff; --borda: #d3ddea;
+  --term-bg: #14202f; --term-txt: #dce6f2; --term-in: #ffd43b; --ok: #23855a;
+  --k-kw: #2c5f94; --k-str: #2c7a4b; --k-num: #b4561a; --k-com: #758099; --k-fn: #7a3fb0; --k-cls: #8a6400; --k-op: #4a5570;
+  --f-titulo: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-codigo: "Fira Code", ui-monospace, Consolas, monospace;
+  --fundo: radial-gradient(circle, var(--grade) 1.2px, transparent 1.4px);
+  --fundo-tam: 22px 22px;
+  --margem-linha: 4px solid var(--margem);
+  --margem-sombra: -4px 0 0 var(--margem2);
+  --cantos: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root.tema-python:not([data-theme="light"]) {
+    --papel: #111926; --grade: #263650;
+    --tinta: #e4ecf6; --lapis: #9eb0c7; --margem: #4b8bbe; --margem2: #ffd43b; --caneta: #7fb2e5;
+    --marca: #ffd43b; --painel: #172238; --borda: #2b3b57;
+    --term-bg: #0a1019; --term-txt: #dce6f2; --term-in: #ffd43b; --ok: #7fd3a5;
+    --k-kw: #7fb2e5; --k-str: #a8db9a; --k-num: #f4b47a; --k-com: #8996ab; --k-fn: #d6a8ff; --k-cls: #ffd43b; --k-op: #b9c6d6;
+    color-scheme: dark;
+  }
+}
+:root.tema-python[data-theme="dark"] {
+  --papel: #111926; --grade: #263650;
+  --tinta: #e4ecf6; --lapis: #9eb0c7; --margem: #4b8bbe; --margem2: #ffd43b; --caneta: #7fb2e5;
+  --marca: #ffd43b; --painel: #172238; --borda: #2b3b57;
+  --term-bg: #0a1019; --term-txt: #dce6f2; --term-in: #ffd43b; --ok: #7fd3a5;
+  --k-kw: #7fb2e5; --k-str: #a8db9a; --k-num: #f4b47a; --k-com: #8996ab; --k-fn: #d6a8ff; --k-cls: #ffd43b; --k-op: #b9c6d6;
+  color-scheme: dark;
+}
+
+/* ---------- detalhes que mudam com o tema ---------- */
+.assinatura {
+  display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 6px;
+  font: 600 .78rem var(--f-codigo); color: var(--margem);
+  background: color-mix(in srgb, var(--margem) 10%, var(--painel)); border: 1px solid color-mix(in srgb, var(--margem) 35%, transparent);
+}
+.tema-python .assinatura { color: var(--tinta); border-color: var(--margem); box-shadow: 3px 3px 0 var(--margem2); }
+.tema-c-basico .assinatura, .tema-c-avancado .assinatura { border-style: dashed; border-radius: 2px; }
+.tema-java .assinatura { border-radius: 999px; }
+.tema-c-basico .folha h1, .tema-c-avancado .folha h1 { letter-spacing: -.01em; font-weight: 700; }
+.tema-java .folha h1 { font-weight: 800; letter-spacing: -.025em; }
+.tema-python .folha h1 { font-weight: 700; letter-spacing: -.02em; }
+.tema-c-basico .lembrar, .tema-c-avancado .lembrar { transform: none; border-radius: 2px; border: 1.5px dashed color-mix(in srgb, #2a2410 40%, transparent); box-shadow: none; }
+.tema-java .lembrar { transform: none; border-radius: 14px; }
+.tema-python .lembrar { transform: none; border-radius: 12px; box-shadow: 4px 4px 0 var(--margem); }
+.tema-c-basico .codigo, .tema-c-avancado .codigo, .tema-c-basico .exercicio, .tema-c-avancado .exercicio,
+.tema-c-basico .erro, .tema-c-avancado .erro, .tema-c-basico .lab, .tema-c-avancado .lab { border-radius: 4px; }
+.tema-c-basico .terminal, .tema-c-avancado .terminal { border-radius: 0 0 4px 4px; }
+.tema-c-basico .pegadinhas li, .tema-c-avancado .pegadinhas li { border-left-style: dashed; }
+.tema-python .pegadinhas li { border-left-color: var(--margem2); }
+.tema-java .pegadinhas li { border-radius: 0 12px 12px 0; }
+
+.modulo-nome .pino { background: var(--margem); }
+.tema-c-basico .lab-topo, .tema-c-avancado .lab-topo, .tema-python .lab-topo { background: color-mix(in srgb, var(--caneta) 14%, var(--painel)); }
+.tema-java .lab-topo { background: color-mix(in srgb, var(--margem) 12%, var(--painel)); }
+
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--papel);
-  background-image:
-    linear-gradient(var(--grade) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: var(--fundo, linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px));
+  background-size: var(--fundo-tam, 24px 24px);
   color: var(--tinta);
   font: 17px/1.6 var(--f-texto);
 }
@@ -120,7 +259,8 @@ h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.15; text-wrap: balance
 .abrir-trilha { display: none; }
 
 .folha {
-  border-left: 2px solid var(--margem);
+  border-left: var(--margem-linha, 2px solid var(--margem));
+  box-shadow: var(--margem-sombra, none);
   margin-left: 40px;
   padding: 40px clamp(20px, 4vw, 56px) 80px;
   min-width: 0;
@@ -564,6 +704,7 @@ textarea.editor:focus { outline: 2px solid var(--caneta); outline-offset: -2px; 
 <body>
 <div class="app">
   <nav class="trilha" id="trilha" aria-label="Aulas">
+    <code class="assinatura" aria-hidden="true">&gt;&gt;&gt; import aula</code>
     <a class="marca-site" href="#inicio">Python</a>
     <p class="progresso-geral"><span id="prog-txt"></span><span class="barra" aria-hidden="true"><span id="prog-barra"></span></span></p>
     <button class="botao abrir-trilha" id="abrir-trilha" aria-expanded="false" aria-controls="lista-modulos">Ver a lista</button>

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/*TITULO*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Caderno quadriculado de dia, lousa à noite.
+   Layout: trilha de aulas à esquerda; a folha da aula à direita, com a linha vermelha de margem do caderno. */
+:root {
+  --papel: #f5f7fb;
+  --grade: #e1e7f0;
+  --tinta: #1c2a4a;
+  --lapis: #556079;
+  --margem: #d24b45;
+  --caneta: #2b56c9;
+  --marca: #ffe27a;
+  --painel: #ffffff;
+  --borda: #cfd7e4;
+  --term-bg: #1b2130;
+  --term-txt: #d9e1ef;
+  --term-in: #ffd66b;
+  --ok: #23855a;
+
+  --k-kw: #a3336d; --k-str: #2c7a4b; --k-num: #b4561a; --k-com: #758099;
+  --k-fn: #2b56c9; --k-cls: #8a6400; --k-op: #4a5570;
+
+  --f-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-codigo: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #1d2925; --grade: #26342f; --tinta: #e4ebe3; --lapis: #a2afa7;
+    --margem: #e5867c; --caneta: #8fb9f3; --marca: #e9d27c; --painel: #24322d;
+    --borda: #3a4b45; --term-bg: #111815; --term-txt: #d6e0da; --term-in: #f0d47a; --ok: #7fd3a5;
+    --k-kw: #f0a6c4; --k-str: #a8db9a; --k-num: #f4b47a; --k-com: #8d9c94;
+    --k-fn: #9dc3f7; --k-cls: #e9d27c; --k-op: #b9c6be;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #1d2925; --grade: #26342f; --tinta: #e4ebe3; --lapis: #a2afa7;
+  --margem: #e5867c; --caneta: #8fb9f3; --marca: #e9d27c; --painel: #24322d;
+  --borda: #3a4b45; --term-bg: #111815; --term-txt: #d6e0da; --term-in: #f0d47a; --ok: #7fd3a5;
+  --k-kw: #f0a6c4; --k-str: #a8db9a; --k-num: #f4b47a; --k-com: #8d9c94;
+  --k-fn: #9dc3f7; --k-cls: #e9d27c; --k-op: #b9c6be;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--tinta);
+  font: 17px/1.6 var(--f-texto);
+}
+a { color: var(--caneta); }
+:focus-visible { outline: 3px solid var(--caneta); outline-offset: 2px; border-radius: 4px; }
+code, pre { font-family: var(--f-codigo); }
+:not(pre) > code {
+  font-size: .86em; padding: .08em .35em; border-radius: 4px;
+  background: color-mix(in srgb, var(--painel) 70%, var(--grade));
+  border: 1px solid var(--borda);
+  white-space: nowrap;
+}
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.15; text-wrap: balance; margin: 0; }
+
+/* ---------- estrutura ---------- */
+.app {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 280px minmax(0, 1fr);
+  gap: 0; min-height: 100vh;
+}
+.trilha {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  padding: 28px 20px 40px 24px;
+  border-right: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--papel) 88%, transparent);
+}
+.marca-site {
+  display: block; text-decoration: none; color: var(--tinta);
+  font: 800 1.35rem/1.1 var(--f-titulo); margin-bottom: 4px;
+}
+.progresso-geral { font-size: .86rem; color: var(--lapis); margin: 0 0 22px; }
+.barra { height: 6px; border-radius: 3px; background: var(--grade); margin-top: 6px; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+
+.modulo-nome {
+  font: 600 .95rem var(--f-titulo); margin: 18px 0 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.pino { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pino-logica { background: #8b6fd6; } .pino-c { background: #4a7fc4; }
+.pino-java { background: #d9822b; } .pino-python { background: #3c9a6e; }
+
+.trilha ol { list-style: none; margin: 0; padding: 0; }
+.trilha li a {
+  display: grid; grid-template-columns: 1.6em 1fr auto; gap: 6px; align-items: baseline;
+  padding: 5px 8px; border-radius: 6px; text-decoration: none;
+  color: var(--tinta); font-size: .92rem; line-height: 1.3;
+}
+.trilha li a:hover { background: var(--grade); }
+.trilha li a[aria-current="page"] { background: var(--tinta); color: var(--papel); }
+.trilha .n { color: var(--lapis); font-variant-numeric: tabular-nums; font-size: .82rem; }
+.trilha a[aria-current="page"] .n, .trilha a[aria-current="page"] .fr { color: inherit; opacity: .75; }
+.trilha .fr { font-size: .78rem; color: var(--lapis); font-variant-numeric: tabular-nums; }
+.trilha .fr.completo { color: var(--ok); font-weight: 700; }
+
+.abrir-trilha { display: none; }
+
+.folha {
+  border-left: 2px solid var(--margem);
+  margin-left: 40px;
+  padding: 40px clamp(20px, 4vw, 56px) 80px;
+  min-width: 0;
+}
+.conteudo { max-width: 760px; }
+
+/* ---------- textos da aula ---------- */
+.contexto { color: var(--lapis); font-size: .95rem; margin: 0 0 8px; }
+.folha h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; }
+.resumo { font-size: 1.15rem; color: var(--lapis); margin: 12px 0 0; max-width: 60ch; }
+.bloco { margin-top: 48px; }
+.bloco > h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; }
+.prosa p, .prosa li { max-width: 66ch; }
+.prosa p { margin: 0 0 14px; }
+.prosa ul, .prosa ol { padding-left: 1.3em; margin: 0 0 14px; }
+.prosa li { margin-bottom: 6px; }
+ol.passos { counter-reset: p; list-style: none; padding: 0; }
+ol.passos li { counter-increment: p; position: relative; padding-left: 2.2em; }
+ol.passos li::before {
+  content: counter(p); position: absolute; left: 0; top: .05em;
+  width: 1.55em; height: 1.55em; border-radius: 50%;
+  border: 1.5px solid var(--tinta); display: grid; place-items: center;
+  font: 700 .8rem var(--f-titulo);
+}
+
+.rolar { overflow-x: auto; margin: 6px 0 18px; }
+.tabela { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--painel); }
+.tabela th, .tabela td { text-align: left; padding: 8px 12px; border: 1px solid var(--borda); vertical-align: top; }
+.tabela th { font-family: var(--f-titulo); font-weight: 600; background: color-mix(in srgb, var(--painel) 80%, var(--grade)); }
+.tabela code { white-space: pre; }
+
+/* ---------- código e terminal ---------- */
+.exemplo { margin: 0 0 32px; }
+.exemplo h3 { font-size: 1.12rem; font-weight: 600; margin: 0 0 10px; }
+.codigo {
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 10px;
+  overflow: hidden;
+}
+.codigo-topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--borda);
+  font: .8rem var(--f-codigo); color: var(--lapis);
+}
+.codigo pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: .85rem; line-height: 1.6; tab-size: 4; }
+.botao {
+  font: 600 .85rem var(--f-texto); color: var(--tinta);
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 6px;
+  padding: 5px 12px; cursor: pointer;
+}
+.botao:hover { border-color: var(--tinta); }
+.botao[aria-pressed="true"], .botao.ativo { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.botao:disabled { opacity: .45; cursor: default; }
+
+.terminal {
+  margin-top: 0; background: var(--term-bg); color: var(--term-txt);
+  border-radius: 0 0 10px 10px; padding: 14px 16px 16px;
+  font: .84rem/1.55 var(--f-codigo); white-space: pre; overflow-x: auto;
+  position: relative;
+}
+.terminal::before {
+  content: "Saída ao executar"; display: block; margin-bottom: 8px;
+  font: .76rem var(--f-texto); color: color-mix(in srgb, var(--term-txt) 60%, transparent);
+}
+.terminal .in { color: var(--term-in); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.codigo + .terminal { border-top: 0; }
+.codigo:has(+ .terminal) { border-radius: 10px 10px 0 0; }
+.nota { font-size: .93rem; color: var(--lapis); margin: 10px 0 0; max-width: 66ch; }
+
+/* tokens do Prism */
+.token.comment, .token.prolog { color: var(--k-com); font-style: italic; }
+.token.keyword, .token.boolean, .token.macro, .token.directive-hash, .token.directive { color: var(--k-kw); }
+.token.string, .token.char, .token.template-string { color: var(--k-str); }
+.token.number { color: var(--k-num); }
+.token.function { color: var(--k-fn); }
+.token.class-name, .token.builtin { color: var(--k-cls); }
+.token.operator, .token.punctuation { color: var(--k-op); }
+.token.macro .token.string { color: var(--k-str); }
+
+/* ---------- pegadinhas e lembrar ---------- */
+.pegadinhas { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.pegadinhas li {
+  padding: 12px 16px; background: var(--painel);
+  border: 1px solid var(--borda); border-left: 4px solid var(--margem); border-radius: 0 8px 8px 0;
+  max-width: 70ch;
+}
+.lembrar {
+  background: var(--marca); color: #2a2410; border-radius: 3px;
+  padding: 18px 22px 18px; transform: rotate(-.4deg);
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 18px -12px rgba(0,0,0,.35);
+  max-width: 560px;
+}
+.lembrar h2 { font-size: 1.15rem; margin: 0 0 8px; color: inherit; }
+.lembrar ul { margin: 0; padding-left: 1.2em; }
+.lembrar li { margin-bottom: 4px; }
+.lembrar code { background: rgba(255,255,255,.5); border-color: rgba(0,0,0,.15); color: inherit; }
+
+/* ---------- exercícios ---------- */
+.exercicios { display: grid; gap: 18px; }
+.exercicio {
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 10px;
+  padding: 18px 20px;
+}
+.exercicio.feito { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.ex-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.exercicio h3 { font-size: 1.1rem; font-weight: 600; }
+.exercicio p { margin: 8px 0 0; max-width: 66ch; }
+.feito-check { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--lapis); white-space: nowrap; cursor: pointer; }
+.feito-check input { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; }
+.ex-trecho { margin-top: 12px; }
+.ex-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.revelar { margin-top: 12px; }
+.revelar[hidden] { display: none; }
+.dica {
+  padding: 10px 14px; border-radius: 6px;
+  background: color-mix(in srgb, var(--marca) 35%, var(--painel));
+  border: 1px dashed color-mix(in srgb, var(--marca) 60%, var(--tinta));
+}
+.dica strong { font-family: var(--f-titulo); }
+
+/* ---------- teste de mesa interativo ---------- */
+.mesa {
+  margin: 8px 0 24px; border: 1.5px solid var(--tinta); border-radius: 12px;
+  background: var(--painel); overflow: hidden;
+}
+.mesa-corpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.mesa-codigo { border-right: 1px solid var(--borda); padding: 12px 0; overflow-x: auto; }
+.mesa-codigo .ln {
+  display: grid; grid-template-columns: 2.4em 1fr; font: .84rem/1.75 var(--f-codigo);
+  padding-right: 14px; white-space: pre;
+}
+.mesa-codigo .ln code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; border-radius: 0; }
+.mesa-codigo .ln .num { color: var(--lapis); text-align: right; padding-right: 12px; user-select: none; }
+.mesa-codigo .ln.atual { background: color-mix(in srgb, var(--marca) 55%, transparent); }
+.mesa-codigo .ln.atual .num { color: var(--tinta); font-weight: 700; }
+.mesa-lado { padding: 14px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.mesa-tab { border-collapse: collapse; width: 100%; font: .85rem var(--f-codigo); font-variant-numeric: tabular-nums; }
+.mesa-tab th, .mesa-tab td { border-bottom: 1px solid var(--borda); padding: 4px 8px; text-align: center; }
+.mesa-tab th { font-family: var(--f-codigo); font-weight: 600; border-bottom: 1.5px solid var(--tinta); }
+.mesa-tab td.passo { color: var(--lapis); text-align: left; width: 3.5em; }
+.mesa-tab tr.atual td { background: color-mix(in srgb, var(--marca) 45%, transparent); }
+.mesa-tab td.mudou { font-weight: 700; }
+.mesa-tab-wrap { max-height: 230px; overflow: auto; }
+.mesa-saida { font: .84rem var(--f-codigo); background: var(--term-bg); color: var(--term-txt); padding: 8px 10px; border-radius: 6px; min-height: 2.4em; white-space: pre-wrap; }
+.mesa-saida::before { content: "Saída: "; color: color-mix(in srgb, var(--term-txt) 55%, transparent); }
+.mesa-nota { margin: 0; font-size: .95rem; min-height: 3em; }
+.mesa-controles {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 14px; border-top: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--painel) 85%, var(--grade));
+}
+.mesa-controles .contador { margin-left: auto; font-size: .88rem; color: var(--lapis); font-variant-numeric: tabular-nums; }
+
+/* ---------- tabela verdade interativa ---------- */
+.verdade { margin: 8px 0 24px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center;
+  padding: 16px 18px; background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; }
+.verdade .entradas { display: flex; gap: 10px; }
+.chave {
+  font: 700 1rem var(--f-codigo); min-width: 4.6em; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1.5px solid var(--tinta); background: var(--painel); color: var(--tinta);
+}
+.chave[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.verdade dl { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 22px; margin: 0; }
+.verdade dt { font: .85rem var(--f-codigo); color: var(--lapis); }
+.verdade dd { margin: 0; font: 700 1.2rem var(--f-codigo); }
+.verdade dd.v1 { color: var(--ok); } .verdade dd.v0 { color: var(--margem); }
+
+/* ---------- fluxograma ---------- */
+.fluxo-par { margin: 6px 0 18px; }
+.fluxo { width: 100%; max-width: 330px; height: auto; display: block; }
+.f-forma { fill: var(--painel); stroke: var(--tinta); stroke-width: 1.6; }
+.f-dec { fill: color-mix(in srgb, var(--marca) 45%, var(--painel)); }
+.f-linha { stroke: var(--tinta); stroke-width: 1.6; fill: none; }
+.f-seta { fill: var(--tinta); }
+.f-txt { fill: var(--tinta); font: 13px var(--f-codigo); text-anchor: middle; }
+.f-rot { fill: var(--lapis); font: 12px var(--f-texto); text-anchor: middle; }
+
+/* ---------- início ---------- */
+.inicio-modulos { display: grid; gap: 28px; margin-top: 18px; }
+.inicio-modulo h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.inicio-modulo ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.inicio-modulo li a {
+  display: grid; grid-template-columns: 2em 1fr auto; gap: 8px; align-items: baseline;
+  padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--tinta);
+}
+.inicio-modulo li a:hover { background: var(--painel); }
+.inicio-modulo .n { color: var(--lapis); font-variant-numeric: tabular-nums; }
+.inicio-modulo .t { font-weight: 700; }
+.inicio-modulo .r { display: block; font-weight: 400; color: var(--lapis); font-size: .93rem; }
+.inicio-modulo .fr { font-size: .85rem; color: var(--lapis); font-variant-numeric: tabular-nums; }
+.inicio-modulo .fr.completo { color: var(--ok); font-weight: 700; }
+.selo { font-size: .93rem; color: var(--lapis); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--borda); max-width: 66ch; }
+
+/* ---------- navegação entre aulas ---------- */
+.navegar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+.navegar a {
+  display: block; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 10px;
+  background: var(--painel); text-decoration: none; color: var(--tinta);
+}
+.navegar a:hover { border-color: var(--tinta); }
+.navegar small { display: block; color: var(--lapis); font-size: .85rem; }
+.navegar strong { font-family: var(--f-titulo); font-weight: 600; }
+.navegar .prox { text-align: right; grid-column: 2; }
+
+.aviso { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: var(--tinta); color: var(--papel); padding: 8px 16px; border-radius: 8px; font-size: .9rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s; }
+.aviso.ver { opacity: 1; }
+
+.pino-c-basico { background: #4a7fc4; } .pino-c-avancado { background: #2c4f8a; }
+.mesa-tab thead th { position: sticky; top: 0; background: var(--painel); z-index: 1; }
+.outros-cadernos a { grid-template-columns: 1.6em 1fr auto !important; }
+.outros-cadernos .pino { justify-self: center; align-self: center; }
+.contexto a { color: inherit; }
+.ficha { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 24px 0 0; }
+.ficha dt { font-size: .85rem; color: var(--lapis); }
+.ficha dd { margin: 0; font-weight: 700; }
+.cadernos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.cartao-caderno {
+  display: grid; grid-template-columns: 2.2em 1fr auto; gap: 12px; align-items: start;
+  padding: 16px 18px; background: var(--painel); border: 1px solid var(--borda); border-radius: 10px;
+  text-decoration: none; color: var(--tinta);
+}
+.cartao-caderno:hover { border-color: var(--tinta); }
+.cc-n { font: 800 1.5rem/1 var(--f-titulo); color: var(--lapis); font-variant-numeric: tabular-nums; }
+.cc-corpo { display: grid; gap: 4px; }
+.cc-nome { font: 600 1.2rem var(--f-titulo); display: flex; align-items: center; gap: 8px; }
+.cc-desc { max-width: 60ch; }
+.cc-meta { font-size: .9rem; color: var(--lapis); }
+.cc-aulas { font-size: .88rem; color: var(--lapis); }
+.cartao-caderno .fr { font-size: .9rem; color: var(--lapis); font-variant-numeric: tabular-nums; }
+.cartao-caderno .fr.completo { color: var(--ok); font-weight: 700; }
+
+.pino-logica { background: #8b6fd6; }
+.explica { margin-top: 14px; padding: 14px 18px; border-radius: 8px; background: var(--painel); border: 1px solid var(--borda); }
+.explica h4 { margin: 0 0 8px; font: 600 1rem var(--f-titulo); }
+.explica ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.explica li { max-width: 68ch; }
+.nivel { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+  font: 600 .74rem var(--f-texto); border: 1px solid currentColor; }
+.nivel-1 { color: var(--ok); } .nivel-2 { color: var(--caneta); } .nivel-3 { color: var(--margem); }
+.prosa h3 { font-size: 1.15rem; font-weight: 600; margin: 26px 0 10px; }
+
+.trilha .modulo-nome.outros { margin-top: 26px; color: var(--lapis); }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.atalhos a { display: grid; gap: 4px; padding: 16px 18px; background: var(--painel); border: 1px solid var(--borda);
+  border-radius: 10px; text-decoration: none; color: var(--tinta); }
+.atalhos a:hover { border-color: var(--tinta); }
+.atalhos strong { font: 600 1.1rem var(--f-titulo); }
+.atalhos span { color: var(--lapis); font-size: .95rem; }
+.busca { display: grid; gap: 6px; margin: 4px 0 14px; max-width: 520px; }
+.busca label { font-weight: 700; font-size: .92rem; }
+.busca input { font: 1rem var(--f-texto); padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--borda);
+  background: var(--painel); color: var(--tinta); }
+.busca input:focus { border-color: var(--caneta); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--caneta) 25%, transparent); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filtros .cont { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.legenda-tipos { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; color: var(--lapis); margin: 0 0 18px; }
+.tipo { display: inline-block; vertical-align: middle; padding: 1px 8px; border-radius: 999px; font: 600 .74rem var(--f-texto);
+  border: 1px solid currentColor; margin-left: 4px; }
+.legenda-tipos .tipo { margin: 0 4px 0 0; }
+.tipo-compilacao { color: var(--margem); } .tipo-aviso { color: #b07a00; } .tipo-execucao { color: #8b4fc4; } .tipo-logica { color: var(--caneta); }
+:root[data-theme="dark"] .tipo-aviso { color: var(--marca); } :root[data-theme="dark"] .tipo-execucao { color: #c9a7f0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tipo-aviso { color: var(--marca); } :root:not([data-theme="light"]) .tipo-execucao { color: #c9a7f0; } }
+.erros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.erro { min-width: 0; }
+.erro { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 18px 20px; }
+.erro[hidden], .termo[hidden], .letra[hidden], .vazio[hidden] { display: none; }
+.erro h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 12px; }
+.mensagem { margin: 0 0 14px; background: var(--term-bg); color: #ff9e9e; border-radius: 8px; padding: 12px 14px;
+  font: .8rem/1.5 var(--f-codigo); overflow-x: auto; white-space: pre; }
+.sem-msg { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--borda); color: var(--lapis); }
+.erro-parte h4 { margin: 0 0 4px; font: 600 .95rem var(--f-titulo); }
+.erro-parte p { margin: 0 0 12px; max-width: 70ch; }
+.erro-codigo summary { cursor: pointer; color: var(--caneta); font-weight: 700; font-size: .92rem; padding: 4px 0; }
+.erro-codigo[open] summary { margin-bottom: 10px; }
+.letras { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
+.letras a { display: grid; place-items: center; min-width: 2em; height: 2em; border-radius: 6px; text-decoration: none;
+  font: 600 .9rem var(--f-titulo); background: var(--painel); border: 1px solid var(--borda); color: var(--tinta); }
+.letras a:hover { border-color: var(--tinta); }
+.glossario { margin: 0; display: grid; gap: 0; }
+.glossario .letra { font: 800 1.4rem var(--f-titulo); margin: 20px 0 6px; color: var(--margem); scroll-margin-top: 16px; }
+.termo { padding: 12px 0; border-bottom: 1px solid var(--borda); display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 22px; }
+.termo dt { font-weight: 700; }
+.termo dd { margin: 0; max-width: 64ch; }
+.termo .ex { display: block; width: fit-content; margin-top: 6px; white-space: pre-wrap; }
+@media (max-width: 600px) { .termo { grid-template-columns: 1fr; } }
+
+
+/* ---------- experimentos ---------- */
+.lab { margin: 26px 0 30px; border: 1.5px solid var(--tinta); border-radius: 14px; background: var(--painel); overflow: hidden; }
+.lab-topo { padding: 16px 20px 14px; border-bottom: 1px solid var(--borda); background: color-mix(in srgb, var(--marca) 22%, var(--painel)); }
+.lab-selo { display: inline-block; font: 600 .76rem var(--f-texto); padding: 1px 9px; border-radius: 999px; background: var(--tinta); color: var(--papel); }
+.lab-topo h3 { font-size: 1.3rem; font-weight: 800; margin: 6px 0 4px; }
+.lab-topo p { margin: 0; max-width: 68ch; }
+.lab-corpo { padding: 16px 20px 18px; display: grid; gap: 14px; min-width: 0; }
+.lab-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lab-campo { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; }
+.lab-campo input[type=range] { width: 160px; accent-color: var(--caneta); }
+.lab-codigo { background: var(--papel); border: 1px solid var(--borda); border-radius: 8px; padding: 8px 0; overflow-x: auto; }
+.lab-codigo .ln { display: grid; grid-template-columns: 2.4em max-content minmax(10em, 1fr); align-items: baseline; font: .84rem/1.85 var(--f-codigo); white-space: pre; padding-right: 12px; }
+.lab-codigo .ln .num { color: var(--lapis); text-align: right; padding-right: 12px; user-select: none; }
+.lab-codigo .ln code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+.lab-codigo .ln .anot { font: 600 .76rem var(--f-texto); color: var(--lapis); padding-left: 14px; white-space: normal; }
+.lab-codigo .ln.atual { background: color-mix(in srgb, var(--marca) 60%, transparent); }
+.lab-codigo .ln.atual .anot, .lab-codigo .ln.teste .anot { color: var(--tinta); }
+.lab-codigo .ln.laco { background: color-mix(in srgb, var(--caneta) 16%, transparent); }
+.lab-codigo .ln.laco .anot { color: var(--caneta); }
+.lab-codigo .ln.teste { background: color-mix(in srgb, var(--caneta) 8%, transparent); }
+.lab-codigo .ln.fim { background: color-mix(in srgb, var(--margem) 18%, transparent); }
+.lab-codigo .ln.fim .anot { color: var(--margem); }
+.lab-codigo .ln.pulado { opacity: .45; }
+.lab-codigo .ln.pulado .anot { font-style: italic; }
+.lab-saida { font: .84rem/1.5 var(--f-codigo); background: var(--term-bg); color: var(--term-txt); border-radius: 8px; padding: 10px 12px;
+  min-height: 3em; max-height: 10.5em; overflow: auto; white-space: pre-wrap; }
+.lab-saida::before { content: "Saída"; display: block; font: .74rem var(--f-texto); opacity: .6; margin-bottom: 4px; }
+.lab-saida.curta { min-height: 0; }
+.lab-saida.erro { color: #ff9e9e; }
+.lab-msg { margin: 0; font-size: .98rem; min-height: 1.5em; max-width: 70ch; }
+.lab-estado { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: .9rem var(--f-codigo); }
+.var-chip { padding: 3px 10px; border-radius: 6px; border: 1.5px solid var(--caneta); color: var(--caneta); }
+.cond { color: var(--lapis); }
+.lab-ponte { margin: 0 20px 18px; }
+.lab-ponte summary { cursor: pointer; font-weight: 700; color: var(--caneta); }
+.lab-ponte ul { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.botao.mini { padding: 2px 9px; min-width: 2.4em; font-variant-numeric: tabular-nums; }
+.botao[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+
+/* bem me quer */
+.flor-corpo { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; }
+.flor { width: 100%; max-width: 250px; display: block; margin: 0 auto; }
+.flor .caule { stroke: #4f8a4b; stroke-width: 5; stroke-linecap: round; }
+.flor .folha { fill: #6aa863; }
+.flor .miolo { fill: #f2c230; stroke: #c99a12; stroke-width: 2; }
+.flor .petala ellipse { fill: #ffffff; stroke: #b9c3d3; stroke-width: 1.5; }
+.flor .petala text { font: 700 11px var(--f-texto); fill: #6b7591; text-anchor: middle; dominant-baseline: middle; }
+.flor .petala { transition: transform .55s ease-in, opacity .55s ease-in; transform-box: fill-box; transform-origin: center; }
+.flor .petala.proxima ellipse { stroke: var(--caneta); stroke-width: 3; }
+.flor .petala.caida { transform: translateY(-46px) rotate(35deg); opacity: 0; }
+.palpite { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .95rem; }
+.palpite-bts { display: inline-flex; gap: 6px; }
+
+/* portas */
+.portas-entrada { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.fronteiras { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; color: var(--lapis); }
+.corredor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.porta { border: 2px solid var(--borda); border-radius: 10px 10px 4px 4px; padding: 10px 10px 12px; display: grid; gap: 4px; align-content: start; min-height: 104px; background: var(--papel); }
+.porta code { font-size: .78rem; white-space: normal; }
+.porta-n { font: 700 .9rem var(--f-titulo); }
+.porta-est { font-size: .85rem; font-weight: 700; }
+.porta.aberta { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--papel)); }
+.porta.aberta .porta-est { color: var(--ok); }
+.porta.fechada .porta-est { color: var(--margem); }
+.porta.ignorada { opacity: .5; border-style: dashed; }
+.porta.ignorada .porta-est { color: var(--lapis); font-weight: 400; font-style: italic; }
+
+/* gavetas */
+.armario { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 8%, var(--painel)); width: fit-content; max-width: 100%; }
+.gaveta { width: 72px; display: grid; justify-items: center; gap: 6px; padding: 10px 4px 6px; border-radius: 6px; border: 2px solid var(--borda); background: var(--painel); transition: transform .2s; }
+.gaveta .g-valor { font: 700 1.05rem var(--f-codigo); }
+.gaveta .g-ind { font: .8rem var(--f-codigo); color: var(--lapis); }
+.gaveta.aberta { border-color: var(--caneta); transform: translateY(8px); box-shadow: 0 6px 0 -2px var(--caneta); }
+.gaveta.fora { border-style: dashed; opacity: .35; }
+.gaveta.fora.aberta { opacity: 1; border-color: var(--margem); box-shadow: 0 6px 0 -2px var(--margem); }
+.indices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .92rem; }
+.nota-fixo { font-size: .9rem; color: var(--lapis); }
+
+/* endereços */
+.rua { display: flex; flex-wrap: wrap; gap: 14px; }
+.casa { position: relative; width: 120px; display: grid; justify-items: center; gap: 4px; padding: 26px 8px 10px; border: 2px solid var(--borda);
+  border-radius: 8px; background: var(--papel); clip-path: polygon(0 18px, 50% 0, 100% 18px, 100% 100%, 0 100%); }
+.casa .c-nome { font: 700 1rem var(--f-codigo); }
+.casa .c-val { font: 700 1.3rem var(--f-codigo); }
+.casa .c-end { font: .78rem var(--f-codigo); color: var(--lapis); }
+.casa .c-seta, .casa .c-dica { font-size: .75rem; font-weight: 700; color: var(--caneta); }
+.casa.alvo { border-color: var(--caneta); background: color-mix(in srgb, var(--caneta) 10%, var(--papel)); }
+.casa.ponteiro { clip-path: none; border-radius: 4px; border-style: dashed; background: var(--painel); padding-top: 10px; }
+.casa.ponteiro .c-val { color: var(--caneta); font-size: 1.05rem; }
+.cod-bt code { background: none; border: 0; padding: 0; font-size: .85rem; }
+.lab-log .lab-codigo .ln { grid-template-columns: 2.4em max-content minmax(14em, 1fr); }
+
+/* pratos */
+.pratos-corpo { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; }
+.pratos-lado { display: grid; justify-items: center; }
+.pilha { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: flex-end; min-height: 250px; width: 100%; }
+.prato { width: 100%; text-align: center; padding: 9px 8px; border-radius: 999px; border: 2px solid var(--borda); background: var(--papel);
+  font: .78rem var(--f-codigo); box-shadow: 0 3px 0 var(--borda); }
+.prato.topo { border-color: var(--caneta); }
+.prato.pronto { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--papel)); font-weight: 700; }
+.prato.resultado { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, var(--papel)); font: 700 1rem var(--f-codigo); }
+.mesa-base { width: 100%; text-align: center; margin-top: 6px; padding: 4px; border-top: 4px solid var(--tinta); font: .8rem var(--f-codigo); color: var(--lapis); }
+
+/* python na página */
+.topo-acoes { display: inline-flex; gap: 6px; }
+.botao.rodar { border-color: var(--ok); color: var(--ok); }
+.botao.rodar:hover { background: var(--ok); color: var(--painel); }
+textarea.editor { display: block; width: 100%; border: 0; margin: 0; padding: 14px 16px; resize: vertical; background: var(--painel); color: var(--tinta);
+  font: .85rem/1.6 var(--f-codigo); tab-size: 4; white-space: pre; overflow-x: auto; min-height: 6em; }
+textarea.editor:focus { outline: 2px solid var(--caneta); outline-offset: -2px; }
+.executor { display: grid; gap: 10px; margin-top: 10px; }
+.ex-ent-rot { font-size: .9rem; font-weight: 700; }
+.ex-entrada { font: .85rem var(--f-codigo); padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--borda); background: var(--painel); color: var(--tinta); resize: vertical; }
+.ex-status { font-size: .88rem; color: var(--lapis); }
+.ex-saida { border-radius: 10px; white-space: pre-wrap; }
+.ex-saida::before { content: "Saída"; }
+.ex-saida .err { color: #ff9e9e; }
+.ex-saida .vazio { opacity: .6; font-style: italic; }
+.ex-saida .in { color: var(--term-in); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.codigo:has(+ .executor) { border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .flor-corpo, .pratos-corpo { grid-template-columns: minmax(0, 1fr); }
+  .corredor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 920px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .trilha {
+    position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--borda);
+    padding: 14px 16px; background: var(--papel);
+  }
+  .trilha .progresso-geral { margin-bottom: 8px; }
+  .abrir-trilha { display: inline-block; }
+  .trilha:not(.aberta) .lista-modulos { display: none; }
+  .folha { margin-left: 14px; padding: 28px 16px 64px 18px; }
+  .mesa-corpo { grid-template-columns: minmax(0, 1fr); }
+  .mesa-codigo { border-right: 0; border-bottom: 1px solid var(--borda); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .navegar { grid-template-columns: 1fr; }
+  .navegar .prox { grid-column: 1; }
+  .ex-topo { flex-direction: column; gap: 8px; }
+  .lembrar { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="trilha" id="trilha" aria-label="Aulas">
+    <a class="marca-site" href="#inicio">/*TITULO*/</a>
+    <p class="progresso-geral"><span id="prog-txt"></span><span class="barra" aria-hidden="true"><span id="prog-barra"></span></span></p>
+    <button class="botao abrir-trilha" id="abrir-trilha" aria-expanded="false" aria-controls="lista-modulos">Ver a lista</button>
+    <div class="lista-modulos" id="lista-modulos"></div>
+  </nav>
+  <main class="folha" id="folha" tabindex="-1">
+    <div class="conteudo" id="conteudo"></div>
+  </main>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script>
+/*DADOS*/
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const ARQUIVO = { c: "programa.c", java: "Main.java", python: "programa.py", pseudo: "algoritmo (Portugol)", texto: "anotações" };
+
+  /* ---------- progresso salvo no navegador ---------- */
+  const CHAVE = "aula-" + PAGINA.id + "-feitos";
+  const NIVEIS = { 1: "Fácil", 2: "Médio", 3: "Desafio" };
+  const nivelDe = (e, i, n) => e.nivel || (i === 0 ? 1 : (i === n - 1 && n >= 3 ? 3 : 2));
+  let feitos = new Set();
+  try { feitos = new Set(JSON.parse(localStorage.getItem(CHAVE) || "[]")); } catch (e) { /* sem armazenamento */ }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify([...feitos])); } catch (e) {} }
+  const totalEx = AULAS.reduce((s, a) => s + a.exercicios.length, 0);
+  const feitosDaAula = a => a.exercicios.filter((_, i) => feitos.has(a.id + ":" + i)).length;
+
+  /* ---------- utilidades ---------- */
+  const el = (tag, attrs = {}, html) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+    }
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function realcar(codigo, lang) {
+    const g = window.Prism && Prism.languages[lang];
+    return g ? Prism.highlight(codigo, g, lang) : esc(codigo);
+  }
+  function avisar(txt) {
+    const a = document.getElementById("aviso");
+    a.textContent = txt; a.classList.add("ver");
+    clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("ver"), 1800);
+  }
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); avisar("Código copiado"); }
+    catch (e) { avisar("Não deu para copiar. Selecione o código e use Ctrl+C."); }
+  }
+  // envolve tabelas da prosa num contêiner que rola na horizontal
+  function ajustarTabelas(raiz) {
+    raiz.querySelectorAll("table.tabela").forEach(t => {
+      if (t.parentElement.classList.contains("rolar")) return;
+      const w = el("div", { class: "rolar" }); t.replaceWith(w); w.appendChild(t);
+    });
+  }
+
+  function blocoCodigo(codigo, lang, rotulo, opts) {
+    const box = el("div", { class: "codigo" });
+    const topo = el("div", { class: "codigo-topo" });
+    topo.appendChild(el("span", { class: "rotulo-arq", text: rotulo || ARQUIVO[lang] || "" }));
+    const acoes = el("span", { class: "topo-acoes" });
+    topo.appendChild(acoes);
+    if (opts && lang === "python" && PAGINA.lingua === "python") {
+      const r = el("button", { class: "botao rodar", type: "button", text: "Executar aqui" });
+      r.addEventListener("click", () => { r.remove(); montarExecutor(box, codigo, opts.entrada); });
+      acoes.appendChild(r);
+    }
+    if (lang !== "texto") {
+      const b = el("button", { class: "botao", type: "button", text: "Copiar" });
+      b.addEventListener("click", () => {
+        const ed = box.querySelector("textarea.editor");
+        copiar(ed ? ed.value : codigo);
+      });
+      acoes.appendChild(b);
+    }
+    box.appendChild(topo);
+    const pre = el("pre"); const c = el("code");
+    c.innerHTML = lang === "texto" ? esc(codigo) : realcar(codigo, lang);
+    pre.appendChild(c); box.appendChild(pre);
+    return box;
+  }
+
+  function terminal(ex) {
+    const t = el("div", { class: "terminal", role: "group", "aria-label": "Saída ao executar" });
+    if (ex.terminal && ex.terminal.length) {
+      t.innerHTML = ex.terminal.map(([tipo, txt]) =>
+        tipo === "in" ? `<span class="in" title="digitado pelo usuário">${esc(txt.replace(/\n$/, ""))}</span>\n` : esc(txt)
+      ).join("").replace(/\n+$/, "");
+    } else {
+      t.textContent = (ex.saida || "").replace(/\n+$/, "");
+    }
+    return t;
+  }
+
+  /* ---------- tabela verdade ---------- */
+  function montarVerdade(alvo) {
+    let A = 1, B = 0;
+    alvo.innerHTML = `
+      <div class="entradas" role="group" aria-label="Valores de entrada">
+        <button type="button" class="chave" data-v="A"></button>
+        <button type="button" class="chave" data-v="B"></button>
+      </div>
+      <dl aria-live="polite">
+        <dt>A &amp;&amp; B</dt><dt>A || B</dt><dt>!A</dt>
+        <dd data-r="e"></dd><dd data-r="ou"></dd><dd data-r="nao"></dd>
+      </dl>`;
+    const pinta = (dd, v) => { dd.textContent = v; dd.className = "v" + v; };
+    function atualizar() {
+      alvo.querySelectorAll(".chave").forEach(b => {
+        const v = b.dataset.v === "A" ? A : B;
+        b.textContent = `${b.dataset.v} = ${v}`;
+        b.setAttribute("aria-pressed", v ? "true" : "false");
+      });
+      pinta(alvo.querySelector('[data-r="e"]'), A && B ? 1 : 0);
+      pinta(alvo.querySelector('[data-r="ou"]'), A || B ? 1 : 0);
+      pinta(alvo.querySelector('[data-r="nao"]'), A ? 0 : 1);
+    }
+    alvo.addEventListener("click", e => {
+      const b = e.target.closest(".chave"); if (!b) return;
+      if (b.dataset.v === "A") A = 1 - A; else B = 1 - B;
+      atualizar();
+    });
+    atualizar();
+  }
+
+  /* ---------- teste de mesa ---------- */
+  function montarMesa(tr) {
+    const linhas = tr.codigo.split("\n");
+    const caixa = el("div", { class: "mesa", tabindex: "0", "aria-label": "Teste de mesa interativo. Use as setas para avançar e voltar." });
+    const realce = realcar(tr.codigo, tr.lang).split("\n");
+    caixa.innerHTML = `
+      <div class="mesa-corpo">
+        <div class="mesa-codigo">${linhas.map((_, i) =>
+          `<div class="ln" data-l="${i + 1}"><span class="num">${i + 1}</span><code>${realce[i] || " "}</code></div>`).join("")}</div>
+        <div class="mesa-lado">
+          <p class="mesa-nota" aria-live="polite"></p>
+          <div class="mesa-tab-wrap"><table class="mesa-tab">
+            <thead><tr><th class="passo">passo</th>${tr.vars.map(v => `<th>${esc(v)}</th>`).join("")}</tr></thead>
+            <tbody></tbody></table></div>
+          <div class="mesa-saida"></div>
+        </div>
+      </div>
+      <div class="mesa-controles">
+        <button type="button" class="botao" data-a="ini">Recomeçar</button>
+        <button type="button" class="botao" data-a="ant">Voltar</button>
+        <button type="button" class="botao ativo" data-a="prox">Próximo passo</button>
+        <span class="contador"></span>
+      </div>`;
+    let p = 0;
+    const N = tr.passos.length;
+    const tbody = caixa.querySelector("tbody");
+    const wrap = caixa.querySelector(".mesa-tab-wrap");
+    function desenhar() {
+      caixa.querySelectorAll(".ln").forEach(l => l.classList.toggle("atual", +l.dataset.l === tr.passos[p].l));
+      caixa.querySelector(".mesa-nota").innerHTML = tr.passos[p].n;
+      let saida = "", linhasTab = "";
+      for (let i = 0; i <= p; i++) {
+        const s = tr.passos[i];
+        if (s.o) saida += s.o;
+        const muda = Object.keys(s.v);
+        if (muda.length) {
+          linhasTab += `<tr class="${i === p ? "atual" : ""}"><td class="passo">${i + 1}</td>${tr.vars.map(v =>
+            muda.includes(v) ? `<td class="mudou">${s.v[v]}</td>` : "<td></td>").join("")}</tr>`;
+        }
+      }
+      tbody.innerHTML = linhasTab;
+      wrap.scrollTop = wrap.scrollHeight;
+      caixa.querySelector(".mesa-saida").textContent = saida;
+      caixa.querySelector(".contador").textContent = `Passo ${p + 1} de ${N}`;
+      caixa.querySelector('[data-a="ant"]').disabled = p === 0;
+      caixa.querySelector('[data-a="ini"]').disabled = p === 0;
+      caixa.querySelector('[data-a="prox"]').disabled = p === N - 1;
+    }
+    caixa.addEventListener("click", e => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      if (b.dataset.a === "prox" && p < N - 1) p++;
+      if (b.dataset.a === "ant" && p > 0) p--;
+      if (b.dataset.a === "ini") p = 0;
+      desenhar();
+    });
+    caixa.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" && p < N - 1) { p++; desenhar(); e.preventDefault(); }
+      if (e.key === "ArrowLeft" && p > 0) { p--; desenhar(); e.preventDefault(); }
+    });
+    desenhar();
+    return caixa;
+  }
+
+  /* ---------- trilha lateral ---------- */
+  const fracao = (f, t) => `<span class="fr${t && f === t ? " completo" : ""}" title="exercícios feitos">${f}/${t}</span>`;
+
+  function desenharTrilha(atual) {
+    const lista = document.getElementById("lista-modulos");
+    lista.innerHTML = "";
+    lista.appendChild(el("div", { class: "modulo-nome" }, `<span class="pino pino-${PAGINA.id}"></span>Aulas`));
+    const ol = el("ol");
+    AULAS.forEach((a, i) => {
+      ol.appendChild(el("li", {}, `<a href="#${a.id}"${a.id === atual ? ' aria-current="page"' : ""}>
+        <span class="n">${i + 1}</span><span>${esc(a.titulo)}</span>${fracao(feitosDaAula(a), a.exercicios.length)}</a>`));
+    });
+    lista.appendChild(ol);
+    lista.appendChild(el("div", { class: "modulo-nome outros" }, "Para consultar"));
+    const ol2 = el("ol", { class: "consulta" });
+    [["erros", "Erros comuns", ERROS.length], ["glossario", "Glossário", GLOSSARIO.length]].forEach(([h, rot, n]) => {
+      ol2.appendChild(el("li", {}, `<a href="#${h}"${atual === h ? ' aria-current="page"' : ""}><span class="n" aria-hidden="true">›</span><span>${rot}</span><span class="fr">${n}</span></a>`));
+    });
+    lista.appendChild(ol2);
+    const tot = AULAS.reduce((s, a) => s + feitosDaAula(a), 0);
+    document.getElementById("prog-txt").textContent = `${tot} de ${totalEx} exercícios feitos`;
+    document.getElementById("prog-barra").style.width = (100 * tot / totalEx) + "%";
+  }
+
+  /* ---------- página inicial ---------- */
+  function paginaInicio() {
+    const c = document.getElementById("conteudo");
+    const porNivel = [1, 2, 3].map(n => AULAS.reduce((s, a) => s + a.exercicios.filter((e, i) => nivelDe(e, i, a.exercicios.length) === n).length, 0));
+    c.innerHTML = `
+      <h1>${esc(PAGINA.nome)}</h1>
+      <p class="resumo">${PAGINA.descricao}</p>
+      <dl class="ficha">
+        <div><dt>Nível</dt><dd>${esc(PAGINA.nivel)}</dd></div>
+        <div><dt>Aulas</dt><dd>${AULAS.length}</dd></div>
+        <div><dt>Exercícios</dt><dd>${totalEx}: ${porNivel[0]} fáceis, ${porNivel[1]} médios, ${porNivel[2]} desafios</dd></div>
+      </dl>
+      <section class="bloco">
+        <h2>O que você vai aprender</h2>
+        <div class="inicio-modulos"><div class="inicio-modulo"><ol id="lista-aulas"></ol></div></div>
+      </section>
+      <section class="bloco">
+        <h2>Para consultar</h2>
+        <div class="atalhos">
+          <a href="#erros"><strong>Erros comuns</strong><span>${ERROS.length} mensagens de erro, exatamente como aparecem, com o que querem dizer e como resolver.</span></a>
+          <a href="#glossario"><strong>Glossário</strong><span>${GLOSSARIO.length} termos das aulas explicados em poucas palavras.</span></a>
+        </div>
+      </section>
+      <section class="bloco prosa">
+        <h2>Como estudar</h2>
+        <ol class="passos">
+          <li>Siga as aulas na ordem: cada uma usa o que veio antes.</li>
+          <li>Leia a ideia com calma. As comparações com o dia a dia estão ali para você ter uma imagem na cabeça antes do código.</li>
+          <li>Copie o exemplo, rode no seu computador e confira a saída. Depois mude alguma coisa e veja o que acontece.</li>
+          <li>Leia a explicação linha por linha do exemplo e as pegadinhas. Elas mostram os erros que quase todo mundo comete.</li>
+          <li>Faça os exercícios do fácil para o desafio. Tente sem abrir nada; se travar por mais de 10 minutos, abra a dica.</li>
+          <li>Só depois de tentar, compare com a solução e marque como feito.</li>
+        </ol>
+      </section>
+      <section class="bloco prosa">
+        <h2>Como rodar os exemplos</h2>
+        ${PAGINA.comoRodar}
+      </section>
+      <p class="selo">Todos os exemplos e soluções em código foram executados antes de serem publicados. As saídas mostradas nas aulas são as reais. O seu progresso fica salvo só neste navegador.</p>`;
+    ajustarTabelas(c);
+    const ol = c.querySelector("#lista-aulas");
+    AULAS.forEach((a, i) => {
+      ol.appendChild(el("li", {}, `<a href="#${a.id}"><span class="n">${i + 1}</span>
+        <span><span class="t">${esc(a.titulo)}</span><span class="r">${esc(a.resumo)}</span></span>
+        ${fracao(feitosDaAula(a), a.exercicios.length)}</a>`));
+    });
+  }
+
+/*WIDGETS*/
+/*PYRUN*/
+  /* ---------- página da aula ---------- */
+  function paginaAula(a) {
+    const idx = AULAS.indexOf(a);
+    const c = document.getElementById("conteudo");
+    c.innerHTML = "";
+
+    c.appendChild(el("p", { class: "contexto" },
+      `<a href="#inicio">${esc(PAGINA.nome)}</a>, aula ${idx + 1} de ${AULAS.length}`));
+    c.appendChild(el("h1", { text: a.titulo }));
+    c.appendChild(el("p", { class: "resumo", text: a.resumo }));
+
+    // A ideia
+    const ideia = el("section", { class: "bloco prosa" });
+    ideia.appendChild(el("h2", { text: "A ideia" }));
+    const corpo = el("div", {}, a.ideia);
+    ideia.appendChild(corpo);
+    corpo.querySelectorAll('[data-widget="verdade"]').forEach(montarVerdade);
+    (a.labs || []).forEach(nome => {
+      const caixa = el("div", { class: "lab" });
+      corpo.appendChild(caixa);
+      if (LABS[nome]) LABS[nome](caixa, PAGINA.lingua);
+    });
+    if (a.trace) {
+      corpo.appendChild(montarMesa(a.trace));
+    }
+    ajustarTabelas(ideia);
+    c.appendChild(ideia);
+
+    // Exemplos
+    if (a.exemplos.length) {
+      const sec = el("section", { class: "bloco" });
+      sec.appendChild(el("h2", { text: a.exemplos.length > 1 ? "Exemplos" : "Exemplo" }));
+      for (const ex of a.exemplos) {
+        const box = el("div", { class: "exemplo" });
+        box.appendChild(el("h3", { text: ex.titulo }));
+        box.appendChild(blocoCodigo(ex.codigo, ex.lang, null, { entrada: ex.entrada }));
+        if (ex.saida || (ex.terminal && ex.terminal.length)) box.appendChild(terminal(ex));
+        if (ex.nota) box.appendChild(el("p", { class: "nota", text: ex.nota }));
+        if (ex.explica && ex.explica.length) {
+          const exp = el("div", { class: "explica" });
+          exp.appendChild(el("h4", { text: "Entendendo o código" }));
+          const ul = el("ul");
+          ex.explica.forEach(t => ul.appendChild(el("li", {}, t)));
+          exp.appendChild(ul);
+          box.appendChild(exp);
+        }
+        sec.appendChild(box);
+      }
+      c.appendChild(sec);
+    }
+
+    // Pegadinhas
+    const peg = el("section", { class: "bloco" });
+    peg.appendChild(el("h2", { text: "Pegadinhas" }));
+    const ul = el("ul", { class: "pegadinhas" });
+    a.pegadinhas.forEach(p => ul.appendChild(el("li", {}, p)));
+    peg.appendChild(ul);
+    c.appendChild(peg);
+
+    // Para lembrar
+    const lem = el("aside", { class: "bloco lembrar", "aria-label": "Para lembrar" });
+    lem.appendChild(el("h2", { text: "Para lembrar" }));
+    const ul2 = el("ul");
+    a.lembrar.forEach(p => ul2.appendChild(el("li", {}, p)));
+    lem.appendChild(ul2);
+    c.appendChild(lem);
+
+    // Exercícios
+    const exs = el("section", { class: "bloco" });
+    exs.appendChild(el("h2", { text: "Exercícios" }));
+    const lista = el("div", { class: "exercicios" });
+    a.exercicios.forEach((ex, i) => {
+      const chave = a.id + ":" + i;
+      const card = el("article", { class: "exercicio" + (feitos.has(chave) ? " feito" : "") });
+      const idChk = `feito-${a.id}-${i}`;
+      card.innerHTML = `
+        <div class="ex-topo">
+          <h3>${i + 1}. ${esc(ex.titulo)} <span class="nivel nivel-${nivelDe(ex, i, a.exercicios.length)}">${NIVEIS[nivelDe(ex, i, a.exercicios.length)]}</span></h3>
+          <label class="feito-check" for="${idChk}"><input type="checkbox" id="${idChk}"${feitos.has(chave) ? " checked" : ""}> Já fiz</label>
+        </div>
+        <p>${ex.enunciado}</p>`;
+      if (ex.trecho) {
+        const t = el("div", { class: "ex-trecho" });
+        t.appendChild(blocoCodigo(ex.trecho, ex.trechoLang || "c", "trecho para analisar"));
+        card.appendChild(t);
+      }
+      const acoes = el("div", { class: "ex-acoes" });
+      const bDica = el("button", { class: "botao", type: "button", "aria-expanded": "false", text: "Mostrar dica" });
+      const bSol = el("button", { class: "botao", type: "button", "aria-expanded": "false", text: "Mostrar solução" });
+      acoes.append(bDica, bSol);
+      card.appendChild(acoes);
+      const dica = el("div", { class: "revelar dica", hidden: "" }, `<strong>Dica.</strong> ${ex.dica}`);
+      const sol = el("div", { class: "revelar", hidden: "" });
+      sol.appendChild(blocoCodigo(ex.solucao, ex.lang, ex.lang === "texto" ? "resposta" : "solução: " + ARQUIVO[ex.lang], { entrada: ex.teste }));
+      card.append(dica, sol);
+      const alternar = (btn, painel, rotuloVer, rotuloEsconder) => () => {
+        const abrir = painel.hidden;
+        painel.hidden = !abrir;
+        btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+        btn.textContent = abrir ? rotuloEsconder : rotuloVer;
+      };
+      bDica.addEventListener("click", alternar(bDica, dica, "Mostrar dica", "Esconder dica"));
+      bSol.addEventListener("click", alternar(bSol, sol, "Mostrar solução", "Esconder solução"));
+      card.querySelector("input").addEventListener("change", e => {
+        if (e.target.checked) feitos.add(chave); else feitos.delete(chave);
+        card.classList.toggle("feito", e.target.checked);
+        salvar(); desenharTrilha(a.id);
+      });
+      lista.appendChild(card);
+    });
+    exs.appendChild(lista);
+    c.appendChild(exs);
+
+    // anterior / próxima
+    const nav = el("nav", { class: "navegar", "aria-label": "Outras aulas" });
+    if (idx > 0) {
+      const ant = AULAS[idx - 1];
+      nav.appendChild(el("a", { href: "#" + ant.id }, `<small>Aula anterior</small><strong>${esc(ant.titulo)}</strong>`));
+    }
+    if (idx < AULAS.length - 1) {
+      const prox = AULAS[idx + 1];
+      nav.appendChild(el("a", { href: "#" + prox.id, class: "prox" }, `<small>Próxima aula</small><strong>${esc(prox.titulo)}</strong>`));
+    }
+    c.appendChild(nav);
+  }
+
+  /* ---------- páginas de consulta: erros e glossário ---------- */
+  const TIPOS = {
+    compilacao: { nome: "Na compilação", ajuda: "o programa nem chega a rodar" },
+    aviso: { nome: "Aviso", ajuda: "compila, mas algo está errado" },
+    execucao: { nome: "Na execução", ajuda: "compila, mas para no meio" },
+    logica: { nome: "Sem mensagem", ajuda: "roda, mas dá resultado errado" }
+  };
+  const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  function campoBusca(rotulo, dica, aoMudar) {
+    const box = el("div", { class: "busca" });
+    box.innerHTML = `<label for="busca">${rotulo}</label><input id="busca" type="search" autocomplete="off" placeholder="${dica}">`;
+    box.querySelector("input").addEventListener("input", e => aoMudar(semAcento(e.target.value.trim())));
+    return box;
+  }
+
+  function paginaErros() {
+    const c = document.getElementById("conteudo");
+    c.innerHTML = `
+      <p class="contexto"><a href="#inicio">${esc(PAGINA.nome)}</a>, consulta</p>
+      <h1>Erros comuns</h1>
+      <p class="resumo">As mensagens de erro que mais aparecem para quem está começando, exatamente como o computador mostra, com o que querem dizer e como resolver.</p>
+      <section class="bloco prosa">
+        <h2>Como ler uma mensagem de erro</h2>
+        ${PAGINA.lerErro}
+      </section>
+      <section class="bloco" id="sec-erros">
+        <h2>Catálogo</h2>
+        <p class="nota">Cada mensagem abaixo foi gerada rodando o código de exemplo de verdade (${esc(PAGINA.ferramentas)}). Em outras versões, o texto pode mudar um pouco, mas as palavras-chave são as mesmas.</p>
+      </section>`;
+    const sec = c.querySelector("#sec-erros");
+
+    const filtros = el("div", { class: "filtros", role: "group", "aria-label": "Filtrar por tipo de erro" });
+    const tiposUsados = Object.keys(TIPOS).filter(t => ERROS.some(e => e.tipo === t));
+    let tipoAtivo = "todos", termo = "";
+    const botoes = [["todos", "Todos", ERROS.length]].concat(tiposUsados.map(t => [t, TIPOS[t].nome, ERROS.filter(e => e.tipo === t).length]));
+    botoes.forEach(([v, rot, n]) => {
+      const b = el("button", { type: "button", class: "botao", "aria-pressed": v === "todos" ? "true" : "false", "data-v": v }, `${rot} <span class="cont">${n}</span>`);
+      filtros.appendChild(b);
+    });
+    sec.appendChild(campoBusca("Procurar", "cole um trecho da mensagem ou digite uma palavra", t => { termo = t; aplicar(); }));
+    sec.appendChild(filtros);
+    const legenda = el("p", { class: "legenda-tipos" }, tiposUsados.map(t => `<span><span class="tipo tipo-${t}">${TIPOS[t].nome}</span> ${TIPOS[t].ajuda}</span>`).join(""));
+    sec.appendChild(legenda);
+
+    const lista = el("div", { class: "erros" });
+    const vazio = el("p", { class: "nota vazio", hidden: "" }, "Nenhum erro encontrado com essa busca. Tente uma palavra da mensagem em inglês, como <em>undeclared</em> ou <em>index</em>.");
+    ERROS.forEach(e => {
+      const card = el("article", { class: "erro", id: "erro-" + e.id });
+      card.dataset.tipo = e.tipo;
+      card.dataset.busca = semAcento([e.titulo, e.mensagem || "", e.significa, e.resolver].join(" ").replace(/<[^>]+>/g, ""));
+      card.innerHTML = `<h3>${esc(e.titulo)} <span class="tipo tipo-${e.tipo}">${TIPOS[e.tipo].nome}</span></h3>`;
+      if (e.mensagem) {
+        const m = el("pre", { class: "mensagem", "aria-label": "Mensagem de erro" });
+        m.textContent = e.mensagem;
+        card.appendChild(m);
+      } else {
+        card.appendChild(el("p", { class: "sem-msg" }, e.saida
+          ? `Nenhuma mensagem de erro. O programa roda e mostra: <code>${esc(e.saida.trim())}</code>`
+          : "Nenhuma mensagem de erro aparece."));
+      }
+      card.appendChild(el("div", { class: "erro-parte" }, `<h4>O que quer dizer</h4><p>${e.significa}</p>`));
+      card.appendChild(el("div", { class: "erro-parte" }, `<h4>Como resolver</h4><p>${e.resolver}</p>`));
+      const det = el("details", { class: "erro-codigo" });
+      det.appendChild(el("summary", { text: "Ver o código que provoca este erro" }));
+      det.appendChild(blocoCodigo(e.codigo, e.naoCompila ? "texto" : e.lang, e.arquivo || (e.naoCompila ? "terminal" : ARQUIVO[e.lang]), { entrada: e.entrada }));
+      card.appendChild(det);
+      lista.appendChild(card);
+    });
+    sec.appendChild(lista);
+    sec.appendChild(vazio);
+
+    function aplicar() {
+      let n = 0;
+      lista.querySelectorAll(".erro").forEach(card => {
+        const ok = (tipoAtivo === "todos" || card.dataset.tipo === tipoAtivo) && (!termo || card.dataset.busca.includes(termo));
+        card.hidden = !ok;
+        if (ok) n++;
+      });
+      vazio.hidden = n > 0;
+    }
+    filtros.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-v]"); if (!b) return;
+      tipoAtivo = b.dataset.v;
+      filtros.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      aplicar();
+    });
+  }
+
+  function paginaGlossario() {
+    const c = document.getElementById("conteudo");
+    c.innerHTML = `
+      <p class="contexto"><a href="#inicio">${esc(PAGINA.nome)}</a>, consulta</p>
+      <h1>Glossário</h1>
+      <p class="resumo">Os termos usados nas aulas, em ordem alfabética, com uma explicação curta. Use a busca para achar uma palavra rápido.</p>
+      <section class="bloco" id="sec-gloss"></section>`;
+    const sec = c.querySelector("#sec-gloss");
+    const chaveTermo = t => t.replace(/^[^a-zA-ZÀ-ú]+/, "");
+    const termos = GLOSSARIO.slice().sort((a, b) => chaveTermo(a.t).localeCompare(chaveTermo(b.t), "pt", { sensitivity: "base" }));
+    const letras = [...new Set(termos.map(x => semAcento(x.t.replace(/^[^a-zA-ZÀ-ú]+/, ""))[0].toUpperCase()))];
+
+    sec.appendChild(campoBusca("Procurar termo", "por exemplo: ponteiro, laço, return", t => aplicar(t)));
+    const indice = el("nav", { class: "letras", "aria-label": "Letras" },
+      letras.map(l => `<a href="#glossario" data-letra="${l}">${l}</a>`).join(""));
+    sec.appendChild(indice);
+    const dl = el("dl", { class: "glossario" });
+    let letraAtual = "";
+    termos.forEach(x => {
+      const l = semAcento(x.t.replace(/^[^a-zA-ZÀ-ú]+/, ""))[0].toUpperCase();
+      if (l !== letraAtual) {
+        letraAtual = l;
+        dl.appendChild(el("div", { class: "letra", id: "letra-" + l, text: l }));
+      }
+      const item = el("div", { class: "termo" });
+      item.dataset.busca = semAcento(x.t + " " + x.d.replace(/<[^>]+>/g, ""));
+      item.innerHTML = `<dt>${esc(x.t)}</dt><dd>${x.d}${x.ex ? `<code class="ex">${esc(x.ex)}</code>` : ""}</dd>`;
+      dl.appendChild(item);
+    });
+    sec.appendChild(dl);
+    const vazio = el("p", { class: "nota vazio", hidden: "" }, "Nenhum termo encontrado.");
+    sec.appendChild(vazio);
+
+    indice.addEventListener("click", ev => {
+      const a = ev.target.closest("a[data-letra]"); if (!a) return;
+      ev.preventDefault();
+      const alvo = document.getElementById("letra-" + a.dataset.letra);
+      if (alvo) alvo.scrollIntoView({ block: "start" });
+    });
+    function aplicar(t) {
+      let n = 0;
+      dl.querySelectorAll(".termo").forEach(item => {
+        const ok = !t || item.dataset.busca.includes(t);
+        item.hidden = !ok; if (ok) n++;
+      });
+      dl.querySelectorAll(".letra").forEach(div => {
+        let prox = div.nextElementSibling, algum = false;
+        while (prox && !prox.classList.contains("letra")) { if (!prox.hidden) algum = true; prox = prox.nextElementSibling; }
+        div.hidden = !algum;
+      });
+      vazio.hidden = n > 0;
+    }
+  }
+
+  /* ---------- roteamento pelo # ---------- */
+  function rota() {
+    const id = location.hash.slice(1);
+    const aula = AULAS.find(a => a.id === id);
+    if (aula) { paginaAula(aula); document.title = aula.titulo + " | " + PAGINA.nome; }
+    else if (id === "erros") { paginaErros(); document.title = "Erros comuns | " + PAGINA.nome; }
+    else if (id === "glossario") { paginaGlossario(); document.title = "Glossário | " + PAGINA.nome; }
+    else { paginaInicio(); document.title = PAGINA.nome; }
+    desenharTrilha(aula ? aula.id : id);
+    document.getElementById("trilha").classList.remove("aberta");
+    const bt = document.getElementById("abrir-trilha");
+    bt.setAttribute("aria-expanded", "false");
+    bt.textContent = "Ver a lista";
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("abrir-trilha").addEventListener("click", e => {
+    const t = document.getElementById("trilha");
+    const aberta = t.classList.toggle("aberta");
+    e.currentTarget.setAttribute("aria-expanded", aberta ? "true" : "false");
+    e.currentTarget.textContent = aberta ? "Fechar a lista" : "Ver a lista";
+  });
+  window.addEventListener("hashchange", () => { rota(); document.getElementById("folha").focus({ preventScroll: true }); });
+  rota();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "prismjs": "^1.29.0",
+    "pyodide": "^0.27.7"
+  }
+}

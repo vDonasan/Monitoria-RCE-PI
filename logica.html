@@ -331,7 +331,6 @@ ol.passos li::before {
 
 .pino-c-basico { background: #4a7fc4; } .pino-c-avancado { background: #2c4f8a; }
 .mesa-tab thead th { position: sticky; top: 0; background: var(--painel); z-index: 1; }
-.trilha .modulo-nome.outros { margin-top: 26px; color: var(--lapis); }
 .outros-cadernos a { grid-template-columns: 1.6em 1fr auto !important; }
 .outros-cadernos .pino { justify-self: center; align-self: center; }
 .contexto a { color: inherit; }
@@ -363,6 +362,178 @@ ol.passos li::before {
   font: 600 .74rem var(--f-texto); border: 1px solid currentColor; }
 .nivel-1 { color: var(--ok); } .nivel-2 { color: var(--caneta); } .nivel-3 { color: var(--margem); }
 .prosa h3 { font-size: 1.15rem; font-weight: 600; margin: 26px 0 10px; }
+
+.trilha .modulo-nome.outros { margin-top: 26px; color: var(--lapis); }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.atalhos a { display: grid; gap: 4px; padding: 16px 18px; background: var(--painel); border: 1px solid var(--borda);
+  border-radius: 10px; text-decoration: none; color: var(--tinta); }
+.atalhos a:hover { border-color: var(--tinta); }
+.atalhos strong { font: 600 1.1rem var(--f-titulo); }
+.atalhos span { color: var(--lapis); font-size: .95rem; }
+.busca { display: grid; gap: 6px; margin: 4px 0 14px; max-width: 520px; }
+.busca label { font-weight: 700; font-size: .92rem; }
+.busca input { font: 1rem var(--f-texto); padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--borda);
+  background: var(--painel); color: var(--tinta); }
+.busca input:focus { border-color: var(--caneta); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--caneta) 25%, transparent); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filtros .cont { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.legenda-tipos { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; color: var(--lapis); margin: 0 0 18px; }
+.tipo { display: inline-block; vertical-align: middle; padding: 1px 8px; border-radius: 999px; font: 600 .74rem var(--f-texto);
+  border: 1px solid currentColor; margin-left: 4px; }
+.legenda-tipos .tipo { margin: 0 4px 0 0; }
+.tipo-compilacao { color: var(--margem); } .tipo-aviso { color: #b07a00; } .tipo-execucao { color: #8b4fc4; } .tipo-logica { color: var(--caneta); }
+:root[data-theme="dark"] .tipo-aviso { color: var(--marca); } :root[data-theme="dark"] .tipo-execucao { color: #c9a7f0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tipo-aviso { color: var(--marca); } :root:not([data-theme="light"]) .tipo-execucao { color: #c9a7f0; } }
+.erros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.erro { min-width: 0; }
+.erro { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 18px 20px; }
+.erro[hidden], .termo[hidden], .letra[hidden], .vazio[hidden] { display: none; }
+.erro h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 12px; }
+.mensagem { margin: 0 0 14px; background: var(--term-bg); color: #ff9e9e; border-radius: 8px; padding: 12px 14px;
+  font: .8rem/1.5 var(--f-codigo); overflow-x: auto; white-space: pre; }
+.sem-msg { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--borda); color: var(--lapis); }
+.erro-parte h4 { margin: 0 0 4px; font: 600 .95rem var(--f-titulo); }
+.erro-parte p { margin: 0 0 12px; max-width: 70ch; }
+.erro-codigo summary { cursor: pointer; color: var(--caneta); font-weight: 700; font-size: .92rem; padding: 4px 0; }
+.erro-codigo[open] summary { margin-bottom: 10px; }
+.letras { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
+.letras a { display: grid; place-items: center; min-width: 2em; height: 2em; border-radius: 6px; text-decoration: none;
+  font: 600 .9rem var(--f-titulo); background: var(--painel); border: 1px solid var(--borda); color: var(--tinta); }
+.letras a:hover { border-color: var(--tinta); }
+.glossario { margin: 0; display: grid; gap: 0; }
+.glossario .letra { font: 800 1.4rem var(--f-titulo); margin: 20px 0 6px; color: var(--margem); scroll-margin-top: 16px; }
+.termo { padding: 12px 0; border-bottom: 1px solid var(--borda); display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 22px; }
+.termo dt { font-weight: 700; }
+.termo dd { margin: 0; max-width: 64ch; }
+.termo .ex { display: block; width: fit-content; margin-top: 6px; white-space: pre-wrap; }
+@media (max-width: 600px) { .termo { grid-template-columns: 1fr; } }
+
+
+/* ---------- experimentos ---------- */
+.lab { margin: 26px 0 30px; border: 1.5px solid var(--tinta); border-radius: 14px; background: var(--painel); overflow: hidden; }
+.lab-topo { padding: 16px 20px 14px; border-bottom: 1px solid var(--borda); background: color-mix(in srgb, var(--marca) 22%, var(--painel)); }
+.lab-selo { display: inline-block; font: 600 .76rem var(--f-texto); padding: 1px 9px; border-radius: 999px; background: var(--tinta); color: var(--papel); }
+.lab-topo h3 { font-size: 1.3rem; font-weight: 800; margin: 6px 0 4px; }
+.lab-topo p { margin: 0; max-width: 68ch; }
+.lab-corpo { padding: 16px 20px 18px; display: grid; gap: 14px; min-width: 0; }
+.lab-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lab-campo { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; }
+.lab-campo input[type=range] { width: 160px; accent-color: var(--caneta); }
+.lab-codigo { background: var(--papel); border: 1px solid var(--borda); border-radius: 8px; padding: 8px 0; overflow-x: auto; }
+.lab-codigo .ln { display: grid; grid-template-columns: 2.4em max-content minmax(10em, 1fr); align-items: baseline; font: .84rem/1.85 var(--f-codigo); white-space: pre; padding-right: 12px; }
+.lab-codigo .ln .num { color: var(--lapis); text-align: right; padding-right: 12px; user-select: none; }
+.lab-codigo .ln code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+.lab-codigo .ln .anot { font: 600 .76rem var(--f-texto); color: var(--lapis); padding-left: 14px; white-space: normal; }
+.lab-codigo .ln.atual { background: color-mix(in srgb, var(--marca) 60%, transparent); }
+.lab-codigo .ln.atual .anot, .lab-codigo .ln.teste .anot { color: var(--tinta); }
+.lab-codigo .ln.laco { background: color-mix(in srgb, var(--caneta) 16%, transparent); }
+.lab-codigo .ln.laco .anot { color: var(--caneta); }
+.lab-codigo .ln.teste { background: color-mix(in srgb, var(--caneta) 8%, transparent); }
+.lab-codigo .ln.fim { background: color-mix(in srgb, var(--margem) 18%, transparent); }
+.lab-codigo .ln.fim .anot { color: var(--margem); }
+.lab-codigo .ln.pulado { opacity: .45; }
+.lab-codigo .ln.pulado .anot { font-style: italic; }
+.lab-saida { font: .84rem/1.5 var(--f-codigo); background: var(--term-bg); color: var(--term-txt); border-radius: 8px; padding: 10px 12px;
+  min-height: 3em; max-height: 10.5em; overflow: auto; white-space: pre-wrap; }
+.lab-saida::before { content: "Saída"; display: block; font: .74rem var(--f-texto); opacity: .6; margin-bottom: 4px; }
+.lab-saida.curta { min-height: 0; }
+.lab-saida.erro { color: #ff9e9e; }
+.lab-msg { margin: 0; font-size: .98rem; min-height: 1.5em; max-width: 70ch; }
+.lab-estado { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: .9rem var(--f-codigo); }
+.var-chip { padding: 3px 10px; border-radius: 6px; border: 1.5px solid var(--caneta); color: var(--caneta); }
+.cond { color: var(--lapis); }
+.lab-ponte { margin: 0 20px 18px; }
+.lab-ponte summary { cursor: pointer; font-weight: 700; color: var(--caneta); }
+.lab-ponte ul { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.botao.mini { padding: 2px 9px; min-width: 2.4em; font-variant-numeric: tabular-nums; }
+.botao[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+
+/* bem me quer */
+.flor-corpo { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; }
+.flor { width: 100%; max-width: 250px; display: block; margin: 0 auto; }
+.flor .caule { stroke: #4f8a4b; stroke-width: 5; stroke-linecap: round; }
+.flor .folha { fill: #6aa863; }
+.flor .miolo { fill: #f2c230; stroke: #c99a12; stroke-width: 2; }
+.flor .petala ellipse { fill: #ffffff; stroke: #b9c3d3; stroke-width: 1.5; }
+.flor .petala text { font: 700 11px var(--f-texto); fill: #6b7591; text-anchor: middle; dominant-baseline: middle; }
+.flor .petala { transition: transform .55s ease-in, opacity .55s ease-in; transform-box: fill-box; transform-origin: center; }
+.flor .petala.proxima ellipse { stroke: var(--caneta); stroke-width: 3; }
+.flor .petala.caida { transform: translateY(-46px) rotate(35deg); opacity: 0; }
+.palpite { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .95rem; }
+.palpite-bts { display: inline-flex; gap: 6px; }
+
+/* portas */
+.portas-entrada { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.fronteiras { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; color: var(--lapis); }
+.corredor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.porta { border: 2px solid var(--borda); border-radius: 10px 10px 4px 4px; padding: 10px 10px 12px; display: grid; gap: 4px; align-content: start; min-height: 104px; background: var(--papel); }
+.porta code { font-size: .78rem; white-space: normal; }
+.porta-n { font: 700 .9rem var(--f-titulo); }
+.porta-est { font-size: .85rem; font-weight: 700; }
+.porta.aberta { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--papel)); }
+.porta.aberta .porta-est { color: var(--ok); }
+.porta.fechada .porta-est { color: var(--margem); }
+.porta.ignorada { opacity: .5; border-style: dashed; }
+.porta.ignorada .porta-est { color: var(--lapis); font-weight: 400; font-style: italic; }
+
+/* gavetas */
+.armario { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 8%, var(--painel)); width: fit-content; max-width: 100%; }
+.gaveta { width: 72px; display: grid; justify-items: center; gap: 6px; padding: 10px 4px 6px; border-radius: 6px; border: 2px solid var(--borda); background: var(--painel); transition: transform .2s; }
+.gaveta .g-valor { font: 700 1.05rem var(--f-codigo); }
+.gaveta .g-ind { font: .8rem var(--f-codigo); color: var(--lapis); }
+.gaveta.aberta { border-color: var(--caneta); transform: translateY(8px); box-shadow: 0 6px 0 -2px var(--caneta); }
+.gaveta.fora { border-style: dashed; opacity: .35; }
+.gaveta.fora.aberta { opacity: 1; border-color: var(--margem); box-shadow: 0 6px 0 -2px var(--margem); }
+.indices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .92rem; }
+.nota-fixo { font-size: .9rem; color: var(--lapis); }
+
+/* endereços */
+.rua { display: flex; flex-wrap: wrap; gap: 14px; }
+.casa { position: relative; width: 120px; display: grid; justify-items: center; gap: 4px; padding: 26px 8px 10px; border: 2px solid var(--borda);
+  border-radius: 8px; background: var(--papel); clip-path: polygon(0 18px, 50% 0, 100% 18px, 100% 100%, 0 100%); }
+.casa .c-nome { font: 700 1rem var(--f-codigo); }
+.casa .c-val { font: 700 1.3rem var(--f-codigo); }
+.casa .c-end { font: .78rem var(--f-codigo); color: var(--lapis); }
+.casa .c-seta, .casa .c-dica { font-size: .75rem; font-weight: 700; color: var(--caneta); }
+.casa.alvo { border-color: var(--caneta); background: color-mix(in srgb, var(--caneta) 10%, var(--papel)); }
+.casa.ponteiro { clip-path: none; border-radius: 4px; border-style: dashed; background: var(--painel); padding-top: 10px; }
+.casa.ponteiro .c-val { color: var(--caneta); font-size: 1.05rem; }
+.cod-bt code { background: none; border: 0; padding: 0; font-size: .85rem; }
+.lab-log .lab-codigo .ln { grid-template-columns: 2.4em max-content minmax(14em, 1fr); }
+
+/* pratos */
+.pratos-corpo { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; }
+.pratos-lado { display: grid; justify-items: center; }
+.pilha { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: flex-end; min-height: 250px; width: 100%; }
+.prato { width: 100%; text-align: center; padding: 9px 8px; border-radius: 999px; border: 2px solid var(--borda); background: var(--papel);
+  font: .78rem var(--f-codigo); box-shadow: 0 3px 0 var(--borda); }
+.prato.topo { border-color: var(--caneta); }
+.prato.pronto { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--papel)); font-weight: 700; }
+.prato.resultado { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, var(--papel)); font: 700 1rem var(--f-codigo); }
+.mesa-base { width: 100%; text-align: center; margin-top: 6px; padding: 4px; border-top: 4px solid var(--tinta); font: .8rem var(--f-codigo); color: var(--lapis); }
+
+/* python na página */
+.topo-acoes { display: inline-flex; gap: 6px; }
+.botao.rodar { border-color: var(--ok); color: var(--ok); }
+.botao.rodar:hover { background: var(--ok); color: var(--painel); }
+textarea.editor { display: block; width: 100%; border: 0; margin: 0; padding: 14px 16px; resize: vertical; background: var(--painel); color: var(--tinta);
+  font: .85rem/1.6 var(--f-codigo); tab-size: 4; white-space: pre; overflow-x: auto; min-height: 6em; }
+textarea.editor:focus { outline: 2px solid var(--caneta); outline-offset: -2px; }
+.executor { display: grid; gap: 10px; margin-top: 10px; }
+.ex-ent-rot { font-size: .9rem; font-weight: 700; }
+.ex-entrada { font: .85rem var(--f-codigo); padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--borda); background: var(--painel); color: var(--tinta); resize: vertical; }
+.ex-status { font-size: .88rem; color: var(--lapis); }
+.ex-saida { border-radius: 10px; white-space: pre-wrap; }
+.ex-saida::before { content: "Saída"; }
+.ex-saida .err { color: #ff9e9e; }
+.ex-saida .vazio { opacity: .6; font-style: italic; }
+.ex-saida .in { color: var(--term-in); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.codigo:has(+ .executor) { border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .flor-corpo, .pratos-corpo { grid-template-columns: minmax(0, 1fr); }
+  .corredor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ---------- telas menores ---------- */
 @media (max-width: 920px) {
@@ -409,8 +580,10 @@ ol.passos li::before {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
 <script>
-const AULAS = [{"id": "logica-algoritmos", "titulo": "O que é um algoritmo", "resumo": "Uma sequência finita de passos claros que resolve um problema. É a base de todo programa.", "ideia": "\n<p>Antes de qualquer linguagem de programação, existe o <strong>algoritmo<\/strong>: a lista de passos que resolve um problema. Você já segue algoritmos todos os dias. Uma receita de bolo é um algoritmo. As instruções para montar um móvel também.<\/p>\n<p>O computador é muito rápido, mas não tem bom senso. Ele faz <em>exatamente<\/em> o que foi pedido, na ordem pedida. Se a receita diz \"asse o bolo\" e esquece de dizer por quanto tempo, uma pessoa adivinha; o computador não. Por isso, um bom algoritmo precisa ter:<\/p>\n<ul>\n  <li><strong>Passos claros<\/strong>, sem ambiguidade. \"Coloque um pouco de sal\" é vago; \"coloque 5 g de sal\" é claro.<\/li>\n  <li><strong>Ordem definida<\/strong>. Bater os ovos depois de assar não funciona.<\/li>\n  <li><strong>Fim<\/strong>. Um algoritmo precisa terminar em algum momento.<\/li>\n<\/ul>\n<h3>Entrada, processamento e saída<\/h3>\n<p>Quase todo programa segue o mesmo formato, e reconhecer essas três partes é o primeiro passo para resolver qualquer exercício:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Parte<\/th><th>O que é<\/th><th>No cálculo da média de duas notas<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>Entrada<\/td><td>os dados que o programa recebe<\/td><td>nota 1 e nota 2<\/td><\/tr>\n    <tr><td>Processamento<\/td><td>as contas e decisões feitas com esses dados<\/td><td>somar as notas e dividir por 2<\/td><\/tr>\n    <tr><td>Saída<\/td><td>o resultado mostrado<\/td><td>a média<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<h3>Pseudocódigo<\/h3>\n<p>Para escrever algoritmos sem se preocupar com os detalhes de uma linguagem, usamos o <strong>pseudocódigo<\/strong>: instruções em português, com uma estrutura parecida com a de um programa. Nos cursos no Brasil, o mais comum é o <strong>Portugol<\/strong>, usado em ferramentas como o VisuAlg e o Portugol Studio.<\/p>\n<p>Comandos básicos do Portugol que você vai ver nesta página:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Comando<\/th><th>Faz<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>leia(x)<\/code><\/td><td>lê um valor digitado e guarda em x<\/td><\/tr>\n    <tr><td><code>escreva(\"texto\", x)<\/code><\/td><td>mostra texto e valores na tela<\/td><\/tr>\n    <tr><td><code>x &lt;- 5<\/code><\/td><td>guarda 5 em x (atribuição; lê-se \"x recebe 5\")<\/td><\/tr>\n  <\/tbody>\n<\/table>\n", "exemplos": [{"lang": "pseudo", "titulo": "Média de duas notas em Portugol", "codigo": "algoritmo \"MediaDeDuasNotas\"\nvar\n   nota1, nota2, media: real\ninicio\n   // Entrada\n   escreva(\"Digite a primeira nota: \")\n   leia(nota1)\n   escreva(\"Digite a segunda nota: \")\n   leia(nota2)\n\n   // Processamento\n   media <- (nota1 + nota2) / 2\n\n   // Saída\n   escreva(\"A média é \", media)\nfimalgoritmo", "explica": ["<code>var<\/code> abre a seção onde declaramos as variáveis, as \"caixas\" que guardam os dados. Aqui são três, todas do tipo <code>real<\/code> (número com vírgula).", "Entre <code>inicio<\/code> e <code>fimalgoritmo<\/code> ficam os passos, executados de cima para baixo.", "<code>escreva<\/code> antes de <code>leia<\/code> mostra uma mensagem para o usuário saber o que digitar. Sem ela, o programa ficaria parado esperando, sem explicar nada.", "Os parênteses em <code>(nota1 + nota2) / 2<\/code> são essenciais: sem eles, a divisão aconteceria antes da soma."]}, {"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "7.5\n9", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double nota1, nota2, media;\n\n    printf(\"Digite a primeira nota: \");\n    scanf(\"%lf\", &nota1);\n    printf(\"Digite a segunda nota: \");\n    scanf(\"%lf\", &nota2);\n\n    media = (nota1 + nota2) / 2;\n\n    printf(\"A média é %.2f\\n\", media);\n    return 0;\n}", "nota": "Compare linha por linha com o Portugol: leia virou scanf, escreva virou printf, e <- virou =. A lógica é exatamente a mesma.", "saida": "Digite a primeira nota: Digite a segunda nota: A média é 8.25\n", "terminal": [["out", "Digite a primeira nota: "], ["in", "7.5\n"], ["out", "Digite a segunda nota: "], ["in", "9\n"], ["out", "A média é 8.25\n"]]}], "pegadinhas": ["Começar a programar antes de entender o problema. Antes de escrever código, responda: quais são as entradas? Qual é a saída esperada? Que conta liga uma à outra?", "Esquecer a ordem: usar uma variável antes de ler o valor dela. No papel parece óbvio; no código, é um dos erros mais comuns.", "Passos vagos, como \"calcule o resultado\". Se você não consegue explicar a conta para outra pessoa, ainda não dá para ensinar ao computador."], "lembrar": ["Algoritmo = passos claros, em ordem, que terminam.", "Todo exercício: identifique entrada, processamento e saída.", "Pseudocódigo primeiro, linguagem depois."], "exercicios": [{"nivel": 1, "titulo": "Algoritmo do dia a dia", "enunciado": "Escreva, em passos numerados, o algoritmo para trocar uma lâmpada queimada. Inclua pelo menos uma decisão (\"se…\").", "dica": "Pense no que pode dar errado: a lâmpada nova também pode não acender. Onde entra o \"se\"?", "lang": "texto", "solucao": "1. Desligar o interruptor.\n2. Pegar uma escada e uma lâmpada nova.\n3. Subir na escada.\n4. Desrosquear a lâmpada queimada.\n5. Rosquear a lâmpada nova.\n6. Descer da escada e ligar o interruptor.\n7. Se a lâmpada acender: fim.\n   Senão: desligar o interruptor e voltar ao passo 3\n          (a lâmpada nova pode estar com defeito).\n\nRepare: o passo 7 é uma decisão e a volta para o passo 3\né uma repetição. Todo algoritmo é feito de sequência,\ndecisão e repetição."}, {"nivel": 1, "titulo": "Entrada, processamento e saída", "enunciado": "Para cada problema, diga quais são as entradas, o processamento e a saída: (a) converter um valor em reais para dólares; (b) calcular a área de um retângulo; (c) saber se uma pessoa pode votar.", "dica": "Entrada é o que o usuário precisa informar. Saída é a resposta que ele quer ver.", "lang": "texto", "solucao": "(a) Reais para dólares\n    Entrada: valor em reais e a cotação do dólar\n    Processamento: dolares = reais / cotacao\n    Saída: valor em dólares\n\n(b) Área do retângulo\n    Entrada: largura e altura\n    Processamento: area = largura * altura\n    Saída: a área\n\n(c) Pode votar?\n    Entrada: idade\n    Processamento: comparar a idade com 16\n    Saída: \"pode votar\" ou \"não pode votar\""}, {"nivel": 2, "titulo": "Consumo de combustível", "enunciado": "Escreva em Portugol um algoritmo que lê a distância percorrida (km) e os litros gastos, e mostra o consumo médio em km por litro.", "dica": "Três variáveis reais. O processamento é uma divisão: consumo <- distancia / litros.", "lang": "pseudo", "solucao": "algoritmo \"ConsumoMedio\"\nvar\n   distancia, litros, consumo: real\ninicio\n   escreva(\"Distância percorrida (km): \")\n   leia(distancia)\n   escreva(\"Litros gastos: \")\n   leia(litros)\n\n   consumo <- distancia / litros\n\n   escreva(\"Consumo médio: \", consumo, \" km/l\")\nfimalgoritmo"}, {"nivel": 3, "titulo": "Troco em notas", "enunciado": "Uma compra custa um valor inteiro em reais e o cliente paga com um valor maior. Escreva em Portugol um algoritmo que mostra o troco e quantas notas de 50, 20 e 10 e moedas de 1 real ele recebe, usando o mínimo de notas.", "dica": "Use divisão inteira (\\) e resto (%). Quantas notas de 50 cabem no troco? O que sobra vai para as notas de 20, e assim por diante.", "lang": "pseudo", "solucao": "algoritmo \"Troco\"\nvar\n   preco, pago, troco, n50, n20, n10, m1: inteiro\ninicio\n   escreva(\"Preço: \")\n   leia(preco)\n   escreva(\"Valor pago: \")\n   leia(pago)\n\n   troco <- pago - preco\n   n50 <- troco \\ 50        // divisão inteira\n   troco <- troco % 50      // o que sobrou\n   n20 <- troco \\ 20\n   troco <- troco % 20\n   n10 <- troco \\ 10\n   m1  <- troco % 10\n\n   escreva(\"Notas de 50: \", n50)\n   escreva(\"Notas de 20: \", n20)\n   escreva(\"Notas de 10: \", n10)\n   escreva(\"Moedas de 1: \", m1)\nfimalgoritmo\n\n// Exemplo: preço 113, pago 200 -> troco 87\n// 1 nota de 50, 1 de 20, 1 de 10 e 7 moedas de 1"}]}, {"id": "logica-variaveis", "titulo": "Variáveis, tipos e operadores", "resumo": "Onde os dados ficam guardados, de que tipo eles são e como fazer contas com eles.", "ideia": "\n<p>Uma <strong>variável<\/strong> é uma caixa com etiqueta na memória do computador. A etiqueta é o <strong>nome<\/strong>; o que está dentro é o <strong>valor<\/strong>. O valor pode mudar ao longo do programa (por isso \"variável\"), mas a caixa guarda um valor por vez: quando você coloca um novo, o antigo é jogado fora.<\/p>\n<h3>Tipos de dados<\/h3>\n<p>Cada caixa tem um tipo, que diz o que cabe nela:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Tipo (Portugol)<\/th><th>Guarda<\/th><th>Exemplos<\/th><th>Em C<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>inteiro<\/code><\/td><td>números sem vírgula<\/td><td>idade, quantidade, ano<\/td><td><code>int<\/code><\/td><\/tr>\n    <tr><td><code>real<\/code><\/td><td>números com vírgula<\/td><td>altura, preço, média<\/td><td><code>double<\/code><\/td><\/tr>\n    <tr><td><code>caractere<\/code><\/td><td>texto<\/td><td>nome, CPF, endereço<\/td><td><code>char[]<\/code><\/td><\/tr>\n    <tr><td><code>logico<\/code><\/td><td>verdadeiro ou falso<\/td><td>aprovado? maior de idade?<\/td><td><code>int<\/code> (0 ou 1)<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Um CPF é feito de números, mas é do tipo texto: ninguém soma CPFs, e ele pode começar com zero. Pergunte-se: \"vou fazer contas com isso?\". Se não, provavelmente é texto.<\/p>\n<h3>Atribuição<\/h3>\n<p>Atribuir é guardar um valor numa variável. Em Portugol se escreve <code>x &lt;- 10<\/code>, e em C, <code>x = 10;<\/code>. Leia sempre como \"x <strong>recebe<\/strong> 10\", nunca \"x é igual a 10\". Isso explica por que <code>contador &lt;- contador + 1<\/code> faz sentido: o lado direito é calculado primeiro, com o valor antigo, e o resultado vai para dentro da caixa.<\/p>\n<h3>Operadores aritméticos<\/h3>\n<table class=\"tabela\">\n  <thead><tr><th>Operação<\/th><th>Portugol<\/th><th>C<\/th><th>Exemplo<\/th><th>Resultado<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>soma<\/td><td><code>+<\/code><\/td><td><code>+<\/code><\/td><td>7 + 2<\/td><td>9<\/td><\/tr>\n    <tr><td>subtração<\/td><td><code>-<\/code><\/td><td><code>-<\/code><\/td><td>7 - 2<\/td><td>5<\/td><\/tr>\n    <tr><td>multiplicação<\/td><td><code>*<\/code><\/td><td><code>*<\/code><\/td><td>7 * 2<\/td><td>14<\/td><\/tr>\n    <tr><td>divisão<\/td><td><code>/<\/code><\/td><td><code>/<\/code><\/td><td>7 / 2<\/td><td>3.5 (em C, entre inteiros: 3)<\/td><\/tr>\n    <tr><td>divisão inteira<\/td><td><code>\\<\/code><\/td><td><code>/<\/code> entre inteiros<\/td><td>7 \\ 2<\/td><td>3<\/td><\/tr>\n    <tr><td>resto<\/td><td><code>%<\/code><\/td><td><code>%<\/code><\/td><td>7 % 2<\/td><td>1<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>O <strong>resto<\/strong> parece estranho no começo, mas é um dos operadores mais úteis: <code>n % 2 == 0<\/code> diz se n é par, <code>n % 10<\/code> dá o último dígito, <code>minutos % 60<\/code> dá os minutos que sobram depois de tirar as horas.<\/p>\n<h3>Ordem das operações<\/h3>\n<p>Igual à matemática da escola: primeiro parênteses, depois <code>*<\/code>, <code>/<\/code> e <code>%<\/code>, por último <code>+<\/code> e <code>-<\/code>. Na dúvida, use parênteses. <code>2 + 3 * 4<\/code> dá 14, e <code>(2 + 3) * 4<\/code> dá 20.<\/p>\n<p>O teste de mesa abaixo mostra um clássico: trocar o valor de duas variáveis. Repare que é preciso uma terceira caixa, a <code>aux<\/code>.<\/p>\n", "trace": {"lang": "c", "codigo": "int a = 5, b = 8, aux;\naux = a;\na = b;\nb = aux;\nprintf(\"a = %d, b = %d\\n\", a, b);", "vars": ["a", "b", "aux"], "passos": [{"l": 1, "v": {"a": 5, "b": 8, "aux": "?"}, "n": "a recebe 5, b recebe 8. aux foi criada mas ainda não tem valor: contém lixo."}, {"l": 2, "v": {"aux": 5}, "n": "Guardamos uma cópia de a em aux, antes de perder esse valor."}, {"l": 3, "v": {"a": 8}, "n": "a recebe o valor de b. O 5 que estava em a foi sobrescrito, mas ainda temos a cópia em aux."}, {"l": 4, "v": {"b": 5}, "n": "b recebe a cópia guardada em aux. Troca feita."}, {"l": 5, "v": {}, "o": "a = 8, b = 5\n", "n": "Sem a variável aux, o valor original de a teria se perdido na linha 3."}]}, "exemplos": [{"lang": "c", "titulo": "Operadores na prática", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int totalMinutos = 135;\n    int horas   = totalMinutos / 60;   // divisão inteira: 2\n    int minutos = totalMinutos % 60;   // resto: 15\n    printf(\"%d minutos = %dh%02d\\n\", totalMinutos, horas, minutos);\n\n    int numero = 4827;\n    printf(\"Último dígito de %d: %d\\n\", numero, numero % 10);\n    printf(\"%d é par? %d\\n\", numero, numero % 2 == 0);   // 0 = falso\n\n    printf(\"2 + 3 * 4 = %d\\n\", 2 + 3 * 4);\n    printf(\"(2 + 3) * 4 = %d\\n\", (2 + 3) * 4);\n\n    int contador = 0;\n    contador = contador + 1;   // lê-se: contador recebe contador + 1\n    contador = contador + 1;\n    printf(\"contador = %d\\n\", contador);\n    return 0;\n}", "explica": ["<code>totalMinutos / 60<\/code>: como os dois lados são inteiros, o C descarta a parte decimal. 135 / 60 dá 2, não 2.25.", "<code>totalMinutos % 60<\/code>: o resto da divisão, ou seja, os 15 minutos que sobram depois das 2 horas.", "<code>%02d<\/code> mostra o número com 2 dígitos, completando com zero: 5 vira 05.", "<code>numero % 2 == 0<\/code> é uma comparação. Em C, ela vale 1 quando é verdadeira e 0 quando é falsa."], "saida": "135 minutos = 2h15\nÚltimo dígito de 4827: 7\n4827 é par? 0\n2 + 3 * 4 = 14\n(2 + 3) * 4 = 20\ncontador = 2\n"}], "pegadinhas": ["Usar uma variável sem dar valor a ela. Em C, a caixa contém lixo de memória, e as contas saem com números absurdos.", "Confundir <code>=<\/code> (atribuição) com <code>==<\/code> (comparação). <code>x = 5<\/code> guarda; <code>x == 5<\/code> pergunta.", "Escrever <code>3,5<\/code> no código. Em programação o separador decimal é o ponto: <code>3.5<\/code>.", "Nomes de variáveis não podem ter espaço, acento (em C e Java), nem começar com número. Prefira <code>notaFinal<\/code> ou <code>nota_final<\/code>."], "lembrar": ["Variável é uma caixa com nome: guarda um valor por vez.", "Leia <code>x = y<\/code> como \"x recebe y\".", "<code>/<\/code> entre inteiros corta a parte decimal; <code>%<\/code> dá o resto."], "exercicios": [{"nivel": 1, "titulo": "Escolha o tipo", "enunciado": "Qual tipo (inteiro, real, caractere ou logico) você usaria para: idade, salário, nome da rua, número de filhos, CEP, temperatura, \"está matriculado?\"", "dica": "Lembre da pergunta: vou fazer contas com isso? E pode ter vírgula?", "lang": "texto", "solucao": "idade ............... inteiro\nsalário ............. real\nnome da rua ......... caractere\nnúmero de filhos .... inteiro\nCEP ................. caractere (não se faz conta com CEP,\n                      e ele tem hífen e pode começar com 0)\ntemperatura ......... real\nestá matriculado? ... logico"}, {"nivel": 1, "titulo": "Calcule de cabeça", "enunciado": "Sem executar, diga o resultado em C de: (a) 17 / 5; (b) 17 % 5; (c) 17.0 / 5; (d) 2 + 10 / 2; (e) (2 + 10) / 2; (f) 20 % 7 * 2.", "dica": "Entre inteiros, a divisão descarta a parte decimal. *, / e % têm a mesma prioridade e são feitos da esquerda para a direita.", "lang": "texto", "solucao": "(a) 17 / 5      = 3     (divisão inteira)\n(b) 17 % 5      = 2     (17 = 3*5 + 2)\n(c) 17.0 / 5    = 3.4   (um lado é real, a conta é real)\n(d) 2 + 10 / 2  = 7     (divisão primeiro: 2 + 5)\n(e) (2 + 10) / 2 = 6\n(f) 20 % 7 * 2  = 12    (20 % 7 = 6, depois 6 * 2)"}, {"nivel": 2, "titulo": "Separar os dígitos", "enunciado": "Leia um número inteiro de 3 dígitos (por exemplo, 482) e mostre a centena, a dezena e a unidade separadas.", "dica": "Unidade: n % 10. Dezena: (n / 10) % 10. Centena: n / 100.", "lang": "c", "teste": "482", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Número de 3 dígitos: \");\n    scanf(\"%d\", &n);\n\n    int centena = n / 100;\n    int dezena  = (n / 10) % 10;\n    int unidade = n % 10;\n\n    printf(\"Centena: %d\\nDezena: %d\\nUnidade: %d\\n\", centena, dezena, unidade);\n    return 0;\n}"}, {"nivel": 3, "titulo": "Trocar sem auxiliar", "enunciado": "É possível trocar os valores de a e b sem usar uma terceira variável, usando apenas somas e subtrações. Descubra como e confira com um teste de mesa para a = 5 e b = 8.", "dica": "Primeiro guarde a soma dos dois em a. Depois, com uma subtração, dá para recuperar o valor antigo de a.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int a = 5, b = 8;\n\n    a = a + b;   // a = 13\n    b = a - b;   // b = 13 - 8 = 5   (o a original)\n    a = a - b;   // a = 13 - 5 = 8   (o b original)\n\n    printf(\"a = %d, b = %d\\n\", a, b);\n    return 0;\n}\n\n/* Curiosidade: funciona, mas na prática a versão com aux\n   é melhor. É mais fácil de ler e não corre o risco de\n   estourar o limite do int quando a e b são grandes. */"}]}, {"id": "logica-operadores", "modulo": "logica", "titulo": "Verdadeiro ou falso", "resumo": "Operadores lógicos E, OU e NÃO, e como montar uma tabela verdade.", "ideia": "\n<p>Todo <code>if<\/code> faz uma pergunta que só tem duas respostas: verdadeiro ou falso. Quando a pergunta tem mais de uma parte, juntamos as partes com operadores lógicos.<\/p>\n<p>Pense na portaria de um prédio. O porteiro só libera quem <strong>tem crachá E está na lista<\/strong>. Já a cantina aceita quem <strong>paga em dinheiro OU no cartão<\/strong>. E o aviso \"proibido fumar\" é um <strong>NÃO<\/strong>: inverte o que vem depois.<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Operador<\/th><th>Em C e Java<\/th><th>Em Python<\/th><th>É verdadeiro quando…<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>E<\/td><td><code>&amp;&amp;<\/code><\/td><td><code>and<\/code><\/td><td>as duas partes são verdadeiras<\/td><\/tr>\n    <tr><td>OU<\/td><td><code>||<\/code><\/td><td><code>or<\/code><\/td><td>pelo menos uma parte é verdadeira<\/td><\/tr>\n    <tr><td>NÃO<\/td><td><code>!<\/code><\/td><td><code>not<\/code><\/td><td>a parte é falsa<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Em C, falso é <code>0<\/code> e verdadeiro é qualquer outro número (normalmente <code>1<\/code>). Clique nos valores de A e B abaixo para ver cada operador reagir.<\/p>\n<div class=\"verdade\" data-widget=\"verdade\"><\/div>\n", "exemplos": [{"lang": "c", "titulo": "A tabela verdade gerada pelo próprio programa", "codigo": "#include <stdio.h>\n\nint main(void) {\n    printf(\"A B | A&&B  A||B  !A\\n\");\n    printf(\"----+----------------\\n\");\n\n    // Dois laços geram as 4 combinações de A e B\n    for (int A = 0; A <= 1; A++) {\n        for (int B = 0; B <= 1; B++) {\n            printf(\"%d %d |   %d     %d    %d\\n\", A, B, A && B, A || B, !A);\n        }\n    }\n    return 0;\n}", "saida": "A B | A&&B  A||B  !A\n----+----------------\n0 0 |   0     0    1\n0 1 |   0     1    1\n1 0 |   0     1    0\n1 1 |   1     1    0\n"}, {"lang": "c", "titulo": "Combinando condições de verdade", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int idade = 17;\n    int temAutorizacao = 1;   // 1 = sim, 0 = não\n\n    // Pode entrar se for maior de idade OU tiver autorização\n    if (idade >= 18 || temAutorizacao) {\n        printf(\"Entrada liberada\\n\");\n    } else {\n        printf(\"Entrada negada\\n\");\n    }\n\n    // Faixa de valores: entre 10 e 20, inclusive\n    int nota = 15;\n    if (nota >= 10 && nota <= 20) {\n        printf(\"%d está entre 10 e 20\\n\", nota);\n    }\n    return 0;\n}", "saida": "Entrada liberada\n15 está entre 10 e 20\n"}], "pegadinhas": ["Não escreva <code>10 &lt;= nota &lt;= 20<\/code> em C ou Java. Em C ele compila, mas compara <code>(10 &lt;= nota)<\/code>, que dá 0 ou 1, com 20, e o resultado é sempre verdadeiro. Use <code>nota &gt;= 10 &amp;&amp; nota &lt;= 20<\/code>. (Python aceita a forma encadeada.)", "<code>&amp;&amp;<\/code> vem antes de <code>||<\/code> na ordem de avaliação, como a multiplicação vem antes da soma. Na dúvida, use parênteses: eles deixam a intenção clara para quem lê.", "<code>=<\/code> atribui, <code>==<\/code> compara. <code>if (x = 5)<\/code> guarda 5 em x e o teste dá sempre verdadeiro."], "lembrar": ["E só é verdadeiro se tudo for verdadeiro.", "OU só é falso se tudo for falso.", "Com N variáveis, a tabela verdade tem 2<sup>N<\/sup> linhas."], "exercicios": [{"titulo": "Triângulo existe?", "enunciado": "Leia três lados. O triângulo existe quando cada lado é menor que a soma dos outros dois. Junte as três condições numa expressão só.", "dica": "São três comparações ligadas por E: a &lt; b + c, b &lt; a + c, c &lt; a + b.", "lang": "c", "teste": "3 4 5", "solucao": "#include <stdio.h>\n\nint main(void) {\n    double a, b, c;\n    printf(\"Digite os três lados: \");\n    scanf(\"%lf %lf %lf\", &a, &b, &c);\n\n    int existe = (a < b + c) && (b < a + c) && (c < a + b);\n\n    if (existe) printf(\"Forma um triângulo\\n\");\n    else        printf(\"Não forma um triângulo\\n\");\n    return 0;\n}"}, {"titulo": "Login com mensagem certa", "enunciado": "O usuário correto é admin e a senha é 1234. Leia os dois e mostre: acesso permitido, usuário incorreto, senha incorreta ou ambos incorretos.", "dica": "Guarde cada teste numa variável (usuarioOk, senhaOk). Para comparar textos em C use strcmp, que devolve 0 quando são iguais.", "lang": "c", "teste": "admin 0000", "solucao": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char usuario[30], senha[30];\n    printf(\"Usuário: \");\n    scanf(\"%29s\", usuario);\n    printf(\"Senha: \");\n    scanf(\"%29s\", senha);\n\n    int usuarioOk = strcmp(usuario, \"admin\") == 0;\n    int senhaOk   = strcmp(senha, \"1234\") == 0;\n\n    if (usuarioOk && senhaOk)        printf(\"Acesso permitido\\n\");\n    else if (!usuarioOk && !senhaOk) printf(\"Ambos incorretos\\n\");\n    else if (!usuarioOk)             printf(\"Usuário incorreto\\n\");\n    else                             printf(\"Senha incorreta\\n\");\n    return 0;\n}"}, {"titulo": "Tabela de três variáveis", "enunciado": "Gere a tabela verdade de (A E B) OU (NÃO C) para as 8 combinações de A, B e C.", "dica": "Três laços for, um dentro do outro, cada um indo de 0 a 1.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    printf(\"A B C | (A&&B)||!C\\n\");\n    for (int A = 0; A <= 1; A++)\n        for (int B = 0; B <= 1; B++)\n            for (int C = 0; C <= 1; C++)\n                printf(\"%d %d %d |     %d\\n\", A, B, C, (A && B) || !C);\n    return 0;\n}"}]}, {"id": "logica-decisoes", "titulo": "Decisões: se, senão e escolha", "resumo": "Fazer o algoritmo escolher caminhos diferentes conforme os dados.", "ideia": "\n<p>Até aqui, os algoritmos executavam todos os passos, sempre na mesma ordem. Mas a vida real é cheia de \"depende\": <em>se<\/em> estiver chovendo, leve o guarda-chuva. É isso que a estrutura de <strong>decisão<\/strong> faz.<\/p>\n<h3>Decisão simples: se<\/h3>\n<p>Executa um bloco <strong>só se<\/strong> a condição for verdadeira. Se for falsa, pula o bloco e segue.<\/p>\n<h3>Decisão composta: se / senão<\/h3>\n<p>Dois caminhos: um para verdadeiro, outro para falso. Exatamente um dos dois sempre é executado.<\/p>\n<h3>Decisões encadeadas<\/h3>\n<p>Quando há mais de dois caminhos, colocamos um <code>se<\/code> dentro do <code>senao<\/code>. A primeira condição verdadeira vence e as outras nem são testadas. Por isso a ordem dos testes importa.<\/p>\n<h3>Escolha (caso)<\/h3>\n<p>Quando a decisão é \"qual destes valores exatos a variável tem?\", como numa opção de menu, a estrutura <code>escolha<\/code> é mais limpa que uma fila de <code>se<\/code>. Em C, ela se chama <code>switch<\/code>.<\/p>\n<p>Uma dica para montar as condições: escreva primeiro, em português, a frase completa. \"O aluno passa se a média for pelo menos 7 <strong>e<\/strong> a frequência for pelo menos 75%.\" Os conectivos \"e\" e \"ou\" da frase viram os operadores lógicos.<\/p>\n", "exemplos": [{"lang": "pseudo", "titulo": "Situação do aluno em Portugol", "codigo": "algoritmo \"SituacaoDoAluno\"\nvar\n   media, frequencia: real\ninicio\n   escreva(\"Média: \")\n   leia(media)\n   escreva(\"Frequência (%): \")\n   leia(frequencia)\n\n   se frequencia < 75 entao\n      escreva(\"Reprovado por falta\")\n   senao\n      se media >= 7 entao\n         escreva(\"Aprovado\")\n      senao\n         se media >= 4 entao\n            escreva(\"Recuperação\")\n         senao\n            escreva(\"Reprovado por nota\")\n         fimse\n      fimse\n   fimse\nfimalgoritmo", "explica": ["A falta é testada primeiro: quem reprova por falta reprova independentemente da nota. A ordem dos testes reflete a regra.", "Cada <code>se<\/code> tem o seu <code>fimse<\/code>. A indentação (o recuo) mostra o que está dentro de quê.", "Quando o programa chega em <code>media &gt;= 4<\/code>, já sabemos que a média é menor que 7, porque o teste anterior foi falso. Não é preciso escrever <code>media &gt;= 4 e media &lt; 7<\/code>."]}, {"lang": "c", "titulo": "A mesma regra em C", "entrada": "6.5\n90", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double media, frequencia;\n    printf(\"Média: \");\n    scanf(\"%lf\", &media);\n    printf(\"Frequência (%%): \");\n    scanf(\"%lf\", &frequencia);\n\n    if (frequencia < 75) {\n        printf(\"Reprovado por falta\\n\");\n    } else if (media >= 7) {\n        printf(\"Aprovado\\n\");\n    } else if (media >= 4) {\n        printf(\"Recuperação\\n\");\n    } else {\n        printf(\"Reprovado por nota\\n\");\n    }\n    return 0;\n}", "nota": "Em C, o else if deixa a cadeia de decisões \"reta\", sem o recuo crescente do Portugol. A lógica é a mesma.", "saida": "Média: Frequência (%): Recuperação\n", "terminal": [["out", "Média: "], ["in", "6.5\n"], ["out", "Frequência (%): "], ["in", "90\n"], ["out", "Recuperação\n"]]}], "pegadinhas": ["Ordem errada nas faixas: testar <code>media &gt;= 4<\/code> antes de <code>media &gt;= 7<\/code> faz um aluno com 9 cair em \"Recuperação\", porque 9 também é maior que 4.", "Usar dois <code>se<\/code> separados quando os casos são exclusivos. Com <code>se/senão<\/code>, só um caminho executa; com dois <code>se<\/code> independentes, os dois podem executar.", "Esquecer os casos de fronteira. Se a regra é \"7 ou mais\", use <code>&gt;=<\/code>. Teste sempre com o valor exato da fronteira: 7, 75, 4.", "Comparar com <code>=<\/code> em C. Em Portugol <code>=<\/code> compara, mas em C compara-se com <code>==<\/code>."], "lembrar": ["se: um caminho opcional. se/senão: dois caminhos, exatamente um executa.", "Faixas: teste da mais restrita para a mais ampla.", "Teste os valores de fronteira."], "exercicios": [{"nivel": 1, "titulo": "Maior de idade", "enunciado": "Leia a idade de uma pessoa e mostre \"Maior de idade\" ou \"Menor de idade\".", "dica": "Um único se/senão com idade >= 18.", "lang": "c", "teste": "17", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int idade;\n    printf(\"Idade: \");\n    scanf(\"%d\", &idade);\n\n    if (idade >= 18) {\n        printf(\"Maior de idade\\n\");\n    } else {\n        printf(\"Menor de idade\\n\");\n    }\n    return 0;\n}"}, {"nivel": 2, "titulo": "Maior de três", "enunciado": "Leia três números diferentes e mostre o maior deles.", "dica": "Guarde o primeiro numa variável maior. Depois compare com o segundo e com o terceiro, trocando quando encontrar um maior.", "lang": "c", "teste": "4 11 7", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    printf(\"Três números: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    int maior = a;\n    if (b > maior) maior = b;\n    if (c > maior) maior = c;\n\n    printf(\"Maior: %d\\n\", maior);\n    return 0;\n}"}, {"nivel": 2, "titulo": "Tipo de triângulo", "enunciado": "Leia três lados de um triângulo válido e diga se ele é equilátero (3 lados iguais), isósceles (2 iguais) ou escaleno (todos diferentes).", "dica": "Teste primeiro o mais restrito: os três iguais. Depois, se pelo menos dois são iguais (a == b ou a == c ou b == c).", "lang": "c", "teste": "5 5 8", "solucao": "#include <stdio.h>\n\nint main(void) {\n    double a, b, c;\n    printf(\"Lados: \");\n    scanf(\"%lf %lf %lf\", &a, &b, &c);\n\n    if (a == b && b == c) {\n        printf(\"Equilátero\\n\");\n    } else if (a == b || a == c || b == c) {\n        printf(\"Isósceles\\n\");\n    } else {\n        printf(\"Escaleno\\n\");\n    }\n    return 0;\n}"}, {"nivel": 3, "titulo": "Dia da semana", "enunciado": "Leia um número de 1 a 7 e mostre o dia da semana correspondente (1 = domingo). Use escolha (switch). Para qualquer outro número, mostre \"Dia inválido\".", "dica": "Um case para cada número, cada um terminando com break, e um default para o resto.", "lang": "c", "teste": "4", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int dia;\n    printf(\"Número do dia (1 a 7): \");\n    scanf(\"%d\", &dia);\n\n    switch (dia) {\n        case 1: printf(\"Domingo\\n\"); break;\n        case 2: printf(\"Segunda-feira\\n\"); break;\n        case 3: printf(\"Terça-feira\\n\"); break;\n        case 4: printf(\"Quarta-feira\\n\"); break;\n        case 5: printf(\"Quinta-feira\\n\"); break;\n        case 6: printf(\"Sexta-feira\\n\"); break;\n        case 7: printf(\"Sábado\\n\"); break;\n        default: printf(\"Dia inválido\\n\");\n    }\n    return 0;\n}"}]}, {"id": "logica-repeticao", "titulo": "Repetição: enquanto, para e repita", "resumo": "Executar um bloco várias vezes, com contadores, acumuladores e condição de parada.", "ideia": "\n<p>Imagine somar as notas de 40 alunos escrevendo 40 vezes \"leia, some\". Repetição resolve isso: você escreve o bloco uma vez e diz <strong>quantas vezes<\/strong> ou <strong>até quando<\/strong> ele deve rodar.<\/p>\n<h3>As três estruturas<\/h3>\n<table class=\"tabela\">\n  <thead><tr><th>Portugol<\/th><th>C<\/th><th>Quando usar<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>para i de 1 ate 10 faca<\/code><\/td><td><code>for<\/code><\/td><td>você sabe quantas vezes vai repetir<\/td><\/tr>\n    <tr><td><code>enquanto condição faca<\/code><\/td><td><code>while<\/code><\/td><td>repete enquanto algo for verdadeiro; pode não executar nenhuma vez<\/td><\/tr>\n    <tr><td><code>repita … ate condição<\/code><\/td><td><code>do … while<\/code><\/td><td>executa pelo menos uma vez, depois testa<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Atenção: o <code>repita … ate<\/code> do Portugol para quando a condição fica <strong>verdadeira<\/strong>. O <code>do … while<\/code> do C continua enquanto a condição é <strong>verdadeira<\/strong>. As condições ficam invertidas uma em relação à outra.<\/p>\n<h3>Três papéis que as variáveis assumem dentro de laços<\/h3>\n<ul>\n  <li><strong>Contador<\/strong>: soma 1 a cada volta. Responde \"quantos?\". Começa em 0. <code>cont &lt;- cont + 1<\/code><\/li>\n  <li><strong>Acumulador<\/strong>: soma um valor variável a cada volta. Responde \"quanto no total?\". Começa em 0 (ou 1, se for produto). <code>soma &lt;- soma + nota<\/code><\/li>\n  <li><strong>Sentinela<\/strong>: um valor especial que avisa \"acabou\". Por exemplo: \"digite as notas; digite -1 para terminar\". Usado quando não sabemos quantos dados virão.<\/li>\n<\/ul>\n<h3>Laço infinito<\/h3>\n<p>Se nada dentro do laço faz a condição ficar falsa, ele nunca termina. Antes de escrever um laço, pergunte: \"o que muda a cada volta, e quando isso vai fazer o laço parar?\"<\/p>\n", "exemplos": [{"lang": "pseudo", "titulo": "Média de uma turma com sentinela (Portugol)", "codigo": "algoritmo \"MediaComSentinela\"\nvar\n   nota, soma: real\n   quantidade: inteiro\ninicio\n   soma <- 0\n   quantidade <- 0\n\n   escreva(\"Nota (-1 para terminar): \")\n   leia(nota)\n   enquanto nota <> -1 faca\n      soma <- soma + nota              // acumulador\n      quantidade <- quantidade + 1     // contador\n      escreva(\"Nota (-1 para terminar): \")\n      leia(nota)\n   fimenquanto\n\n   se quantidade > 0 entao\n      escreva(\"Média da turma: \", soma / quantidade)\n   senao\n      escreva(\"Nenhuma nota digitada\")\n   fimse\nfimalgoritmo", "explica": ["A primeira nota é lida <strong>antes<\/strong> do laço. Assim, se o usuário digitar -1 logo de cara, o laço nem começa.", "A última linha dentro do laço lê a próxima nota. Ela é que permite que o laço termine um dia.", "O -1 (a sentinela) nunca entra na soma, porque a condição é testada antes de somar.", "O <code>se quantidade &gt; 0<\/code> no final evita dividir por zero quando nenhuma nota foi digitada."]}, {"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "8\n6.5\n9\n-1", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double nota, soma = 0;\n    int quantidade = 0;\n\n    printf(\"Nota (-1 para terminar): \");\n    scanf(\"%lf\", &nota);\n    while (nota != -1) {\n        soma = soma + nota;\n        quantidade = quantidade + 1;\n        printf(\"Nota (-1 para terminar): \");\n        scanf(\"%lf\", &nota);\n    }\n\n    if (quantidade > 0) {\n        printf(\"Média da turma: %.2f (%d notas)\\n\", soma / quantidade, quantidade);\n    } else {\n        printf(\"Nenhuma nota digitada\\n\");\n    }\n    return 0;\n}", "saida": "Nota (-1 para terminar): Nota (-1 para terminar): Nota (-1 para terminar): Nota (-1 para terminar): Média da turma: 7.83 (3 notas)\n", "terminal": [["out", "Nota (-1 para terminar): "], ["in", "8\n"], ["out", "Nota (-1 para terminar): "], ["in", "6.5\n"], ["out", "Nota (-1 para terminar): "], ["in", "9\n"], ["out", "Nota (-1 para terminar): "], ["in", "-1\n"], ["out", "Média da turma: 7.83 (3 notas)\n"]]}, {"lang": "c", "titulo": "Contador e acumulador com for", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int pares = 0;      // contador\n    int soma = 0;       // acumulador\n\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            pares = pares + 1;\n            soma = soma + i;\n        }\n    }\n    printf(\"Entre 1 e 20 há %d pares, que somam %d\\n\", pares, soma);\n    return 0;\n}", "saida": "Entre 1 e 20 há 10 pares, que somam 110\n"}], "pegadinhas": ["Esquecer de iniciar contadores e acumuladores com 0 antes do laço. Dentro do laço é pior ainda: eles voltam a 0 a cada volta.", "Esquecer de ler o próximo valor dentro do while com sentinela. O laço fica preso no mesmo valor para sempre.", "Errar o limite por um: <code>para i de 1 ate 10<\/code> roda 10 vezes; em C, <code>for (i = 0; i &lt;= 10; i++)<\/code> roda 11.", "Somar a sentinela por engano. Teste a sentinela antes de usar o valor."], "lembrar": ["Sei quantas vezes: para/for. Depende de uma condição: enquanto/while. Pelo menos uma vez: repita/do-while.", "Contador conta (+1); acumulador soma valores. Os dois começam em 0, fora do laço.", "Todo laço precisa de algo que mude e o faça parar."], "exercicios": [{"nivel": 1, "titulo": "Tabuada", "enunciado": "Leia um número e mostre a tabuada dele de 1 a 10.", "dica": "Um for de 1 a 10, mostrando n, i e n * i.", "lang": "c", "teste": "6", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Número: \");\n    scanf(\"%d\", &n);\n\n    for (int i = 1; i <= 10; i++) {\n        printf(\"%d x %2d = %3d\\n\", n, i, n * i);\n    }\n    return 0;\n}"}, {"nivel": 2, "titulo": "Maior e menor da série", "enunciado": "Leia números inteiros positivos até que seja digitado 0. Mostre o maior, o menor e quantos números foram digitados (sem contar o 0).", "dica": "Use o primeiro número lido para iniciar maior e menor. Depois compare cada novo número com eles.", "lang": "c", "teste": "12\n5\n30\n8\n0", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n, maior, menor, qtd = 0;\n\n    printf(\"Número (0 para parar): \");\n    scanf(\"%d\", &n);\n    maior = menor = n;\n\n    while (n != 0) {\n        qtd++;\n        if (n > maior) maior = n;\n        if (n < menor) menor = n;\n        printf(\"Número (0 para parar): \");\n        scanf(\"%d\", &n);\n    }\n\n    if (qtd > 0) printf(\"%d números. Maior: %d, menor: %d\\n\", qtd, maior, menor);\n    else         printf(\"Nenhum número digitado\\n\");\n    return 0;\n}"}, {"nivel": 2, "titulo": "Senha com tentativas", "enunciado": "A senha é 4321. Peça a senha até o usuário acertar ou errar 3 vezes. Mostre \"Acesso liberado\" ou \"Conta bloqueada\".", "dica": "do-while com duas condições de parada: continue enquanto a senha estiver errada E as tentativas forem menores que 3.", "lang": "c", "teste": "1111\n2222\n4321", "solucao": "#include <stdio.h>\n\nint main(void) {\n    const int SENHA = 4321;\n    int digitada, tentativas = 0;\n\n    do {\n        printf(\"Senha: \");\n        scanf(\"%d\", &digitada);\n        tentativas++;\n        if (digitada != SENHA && tentativas < 3) {\n            printf(\"Senha errada. Restam %d tentativas.\\n\", 3 - tentativas);\n        }\n    } while (digitada != SENHA && tentativas < 3);\n\n    if (digitada == SENHA) printf(\"Acesso liberado\\n\");\n    else                   printf(\"Conta bloqueada\\n\");\n    return 0;\n}"}, {"nivel": 3, "titulo": "Sequência de Fibonacci", "enunciado": "Leia N e mostre os N primeiros termos da sequência de Fibonacci: 0, 1, 1, 2, 3, 5, 8… (cada termo é a soma dos dois anteriores).", "dica": "Guarde os dois últimos termos em duas variáveis (anterior e atual). A cada volta, calcule o próximo e \"ande\" as duas variáveis uma casa para a frente.", "lang": "c", "teste": "10", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Quantos termos? \");\n    scanf(\"%d\", &n);\n\n    long long anterior = 0, atual = 1;\n    for (int i = 1; i <= n; i++) {\n        printf(\"%lld \", anterior);\n        long long proximo = anterior + atual;\n        anterior = atual;\n        atual = proximo;\n    }\n    printf(\"\\n\");\n    return 0;\n}"}]}, {"id": "logica-teste-de-mesa", "modulo": "logica", "titulo": "Teste de mesa", "resumo": "Executar o código no papel, linha por linha, para entender e achar erros.", "ideia": "\n<p>O teste de mesa é fingir que você é o computador. Você pega uma folha, faz uma coluna para cada variável e vai anotando o valor delas a cada linha executada.<\/p>\n<p>Parece lento, mas é a forma mais segura de entender um laço e de achar o erro quando o programa \"roda mas dá resultado errado\".<\/p>\n<ol class=\"passos\">\n  <li>Faça uma coluna para cada variável e uma para a saída.<\/li>\n  <li>Siga o código na ordem em que ele roda, não na ordem em que está escrito. No laço, volte para a condição.<\/li>\n  <li>Quando uma variável mudar, escreva o valor novo numa linha nova. Nunca apague o antigo.<\/li>\n<\/ol>\n<p>Use os botões abaixo para fazer o teste de mesa deste código passo a passo.<\/p>\n", "trace": {"lang": "c", "codigo": "int a = 1, b = 2, c = 0;\nwhile (a < 5) {\n    c = a + b;\n    a = b;\n    b = c;\n    printf(\"%d \", c);\n}", "vars": ["a", "b", "c"], "passos": [{"l": 1, "v": {"a": 1, "b": 2, "c": 0}, "n": "As três variáveis são criadas com seus valores iniciais."}, {"l": 2, "v": {}, "n": "Testa a condição: 1 &lt; 5 é verdadeiro, então entra no laço."}, {"l": 3, "v": {"c": 3}, "n": "c recebe a + b, ou seja, 1 + 2."}, {"l": 4, "v": {"a": 2}, "n": "a recebe o valor de b."}, {"l": 5, "v": {"b": 3}, "n": "b recebe o valor de c."}, {"l": 6, "v": {}, "o": "3 ", "n": "Imprime c."}, {"l": 2, "v": {}, "n": "Volta para a condição: 2 &lt; 5, verdadeiro."}, {"l": 3, "v": {"c": 5}, "n": "c = 2 + 3."}, {"l": 4, "v": {"a": 3}, "n": "a = 3."}, {"l": 5, "v": {"b": 5}, "n": "b = 5."}, {"l": 6, "v": {}, "o": "5 ", "n": "Imprime 5."}, {"l": 2, "v": {}, "n": "3 &lt; 5, verdadeiro."}, {"l": 3, "v": {"c": 8}, "n": "c = 3 + 5."}, {"l": 4, "v": {"a": 5}, "n": "a = 5."}, {"l": 5, "v": {"b": 8}, "n": "b = 8."}, {"l": 6, "v": {}, "o": "8 ", "n": "Imprime 8."}, {"l": 2, "v": {}, "n": "5 &lt; 5 é falso. O laço termina. A saída foi 3 5 8, que são números da sequência de Fibonacci."}]}, "exemplos": [], "pegadinhas": ["O erro mais comum é esquecer de voltar à condição do laço depois da última linha do bloco.", "Anote a saída exatamente como o printf faria, com espaços e quebras de linha. Muita resposta \"quase certa\" erra só nisso.", "Variável sem valor inicial em C guarda lixo de memória. No teste de mesa, escreva \"?\" e desconfie."], "lembrar": ["Uma coluna por variável, uma linha por mudança.", "No for, a ordem é: inicializa, testa, executa o bloco, incrementa, testa de novo."], "exercicios": [{"titulo": "Siga o laço", "enunciado": "Sem executar, faça o teste de mesa e diga o que é impresso:", "trecho": "int soma = 0;\nfor (int i = 1; i <= 4; i++) {\n    soma += i * i;\n}\nprintf(\"%d\", soma);", "dica": "Faça colunas para i e soma. O laço roda com i = 1, 2, 3 e 4.", "lang": "texto", "solucao": "i | soma\n--+-----\n- |  0\n1 |  1   (0 + 1)\n2 |  5   (1 + 4)\n3 | 14   (5 + 9)\n4 | 30   (14 + 16)\n5 |  -   (5 <= 4 é falso, sai do laço)\n\nSaída: 30, a soma dos quadrados de 1 a 4."}, {"titulo": "Ache o bug", "enunciado": "Este código deveria calcular 5! (fatorial de 5, que é 120), mas imprime 0. Use o teste de mesa para achar o motivo:", "trecho": "int f = 0;\nfor (int i = 1; i <= 5; i++) {\n    f *= i;\n}\nprintf(\"%d\", f);", "dica": "Olhe a primeira linha da sua tabela. Qualquer número vezes zero dá…", "lang": "texto", "solucao": "i | f\n--+---\n- | 0\n1 | 0   (0 * 1)\n2 | 0   (0 * 2)\n...  sempre 0\n\nO bug: f começa em 0. Numa multiplicação acumulada,\no valor inicial tem que ser 1 (o \"neutro\" da multiplicação).\nCorreção: int f = 1;\n\nRegra geral: soma acumulada começa em 0,\nproduto acumulado começa em 1."}, {"titulo": "Busca no vetor", "enunciado": "Escreva uma busca linear que procura o valor 30 no vetor {10, 20, 30, 40, 50}. Depois faça o teste de mesa dela.", "dica": "Percorra com for. Quando arr[i] for igual ao alvo, imprima a posição e use break para parar.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int arr[] = {10, 20, 30, 40, 50};\n    int n = 5, alvo = 30, posicao = -1;\n\n    for (int i = 0; i < n; i++) {\n        if (arr[i] == alvo) {\n            posicao = i;\n            break;\n        }\n    }\n\n    if (posicao >= 0) printf(\"Achei %d na posição %d\\n\", alvo, posicao);\n    else              printf(\"%d não está no vetor\\n\", alvo);\n    return 0;\n}\n\n/* Teste de mesa:\n   i=0: 10 != 30\n   i=1: 20 != 30\n   i=2: 30 == 30  -> posicao = 2, break\n   Saída: Achei 30 na posição 2 */"}]}, {"id": "logica-fluxograma", "modulo": "logica", "titulo": "Fluxograma", "resumo": "Desenhar o caminho do algoritmo antes de escrever código.", "ideia": "\n<p>O fluxograma é o mapa do algoritmo. Antes de pensar em ponto e vírgula, você desenha que passos existem e para onde cada decisão leva.<\/p>\n<p>Cada forma tem um significado, e toda linguagem de programação tem um comando equivalente:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Forma<\/th><th>Significa<\/th><th>Vira no código<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>Oval<\/td><td>Início ou fim<\/td><td><code>int main()<\/code> / <code>return 0;<\/code><\/td><\/tr>\n    <tr><td>Paralelogramo<\/td><td>Entrada ou saída de dados<\/td><td><code>scanf<\/code>, <code>printf<\/code><\/td><\/tr>\n    <tr><td>Retângulo<\/td><td>Processamento, um cálculo<\/td><td><code>resto = n % 2;<\/code><\/td><\/tr>\n    <tr><td>Losango<\/td><td>Decisão com saída Sim e Não<\/td><td><code>if<\/code> / <code>else<\/code><\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Abaixo, o fluxograma de \"par ou ímpar\" ao lado do código que ele vira. Note que cada forma vira uma ou duas linhas.<\/p>\n<div class=\"fluxo-par\">\n<svg class=\"fluxo\" viewBox=\"0 0 320 470\" role=\"img\" aria-label=\"Fluxograma: Início, Ler n, decisão n % 2 == 0, se sim mostrar Par, se não mostrar Ímpar, Fim\">\n  <defs><marker id=\"seta\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"f-seta\"/><\/marker><\/defs>\n  <rect x=\"110\" y=\"10\" width=\"100\" height=\"40\" rx=\"20\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"35\" class=\"f-txt\">Início<\/text>\n  <line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"80\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <polygon points=\"105,82 225,82 215,122 95,122\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"107\" class=\"f-txt\">Ler n<\/text>\n  <line x1=\"160\" y1=\"122\" x2=\"160\" y2=\"152\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <polygon points=\"160,154 240,204 160,254 80,204\" class=\"f-forma f-dec\"/>\n  <text x=\"160\" y=\"209\" class=\"f-txt\">n % 2 == 0 ?<\/text>\n  <line x1=\"80\" y1=\"204\" x2=\"45\" y2=\"204\" class=\"f-linha\"/>\n  <line x1=\"45\" y1=\"204\" x2=\"45\" y2=\"290\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <text x=\"58\" y=\"196\" class=\"f-rot\">Sim<\/text>\n  <line x1=\"240\" y1=\"204\" x2=\"275\" y2=\"204\" class=\"f-linha\"/>\n  <line x1=\"275\" y1=\"204\" x2=\"275\" y2=\"290\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <text x=\"258\" y=\"196\" class=\"f-rot\">Não<\/text>\n  <polygon points=\"10,292 90,292 80,332 0,332\" class=\"f-forma\"/>\n  <text x=\"45\" y=\"317\" class=\"f-txt\">\"Par\"<\/text>\n  <polygon points=\"240,292 320,292 310,332 230,332\" class=\"f-forma\"/>\n  <text x=\"275\" y=\"317\" class=\"f-txt\">\"Ímpar\"<\/text>\n  <polyline points=\"45,332 45,380 155,380\" class=\"f-linha\" fill=\"none\"/>\n  <polyline points=\"275,332 275,380 165,380\" class=\"f-linha\" fill=\"none\"/>\n  <line x1=\"160\" y1=\"380\" x2=\"160\" y2=\"412\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <rect x=\"110\" y=\"414\" width=\"100\" height=\"40\" rx=\"20\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"439\" class=\"f-txt\">Fim<\/text>\n<\/svg>\n<\/div>\n", "exemplos": [{"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "7", "codigo": "#include <stdio.h>\n\nint main(void) {                 // Início\n    int n;\n    printf(\"Digite um número: \");\n    scanf(\"%d\", &n);             // Ler n\n\n    if (n % 2 == 0) {            // Losango: n % 2 == 0 ?\n        printf(\"Par\\n\");         // Sim\n    } else {\n        printf(\"Ímpar\\n\");       // Não\n    }\n    return 0;                    // Fim\n}", "saida": "Digite um número: Ímpar\n", "terminal": [["out", "Digite um número: "], ["in", "7\n"], ["out", "Ímpar\n"]]}], "pegadinhas": ["Todo losango precisa de exatamente duas saídas rotuladas, Sim e Não.", "Um laço no fluxograma é uma seta que volta para um losango que já apareceu antes. Se a seta volta, no código é while ou for.", "Todo caminho precisa chegar ao Fim. Se algum caminho fica solto, o algoritmo está incompleto."], "lembrar": ["Oval: início e fim. Paralelogramo: entrada e saída. Retângulo: cálculo. Losango: decisão.", "Desenhe primeiro, programe depois. É mais fácil apagar uma seta do que reescrever um programa."], "exercicios": [{"titulo": "Maior de dois", "enunciado": "Descreva (ou desenhe) o fluxograma que lê dois números e mostra o maior. Depois escreva o código.", "dica": "Um único losango resolve: a &gt; b ?", "lang": "c", "teste": "4 9", "solucao": "/* Fluxograma:\n   Início -> Ler a, b -> [a > b ?]\n       Sim -> Mostrar a\n       Não -> Mostrar b\n   -> Fim */\n#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    if (a > b) printf(\"Maior: %d\\n\", a);\n    else       printf(\"Maior: %d\\n\", b);\n    return 0;\n}"}, {"titulo": "Contagem regressiva", "enunciado": "Faça o fluxograma de um programa que mostra 10, 9, 8 … 1 e depois \"Fogo!\". Onde fica a seta que volta?", "dica": "Há uma variável que começa em 10 e diminui. O losango pergunta se ela ainda é maior que 0.", "lang": "c", "solucao": "/* Fluxograma:\n   Início -> [n = 10] -> <n > 0 ?>\n       Sim -> Mostrar n -> [n = n - 1] -> volta para o losango\n       Não -> Mostrar \"Fogo!\" -> Fim\n   A seta que volta para o losango é o laço. */\n#include <stdio.h>\n\nint main(void) {\n    int n = 10;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n = n - 1;\n    }\n    printf(\"Fogo!\\n\");\n    return 0;\n}"}]}];
-const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "Iniciante", "descricao": "Aprenda a pensar como o computador antes de escrever código: algoritmos, variáveis, operadores, decisões, repetições, teste de mesa e fluxograma. Os algoritmos aparecem em Portugol e em C.", "comoRodar": "\n<p>Os algoritmos em <strong>Portugol<\/strong> podem ser executados no <strong>VisuAlg<\/strong> ou no <strong>Portugol Studio<\/strong>, programas gratuitos feitos para ensino. Copie o algoritmo, cole no programa e execute. Há também a versão no navegador do Portugol Webstudio.<\/p>\n<p>Os exemplos em <strong>C<\/strong> mostram como o mesmo raciocínio vira código numa linguagem de verdade.<\/p>\n<p>Para programar em C você precisa de um <strong>compilador<\/strong>. O mais usado é o gcc.<\/p>\n<ul>\n  <li><strong>Windows:<\/strong> instale uma IDE que já vem com o gcc, como o Code::Blocks (versão \"mingw-setup\") ou o Dev-C++. Crie um arquivo, cole o código e use o botão de compilar e executar.<\/li>\n  <li><strong>Linux:<\/strong> o gcc normalmente já está instalado (ou instale com <code>sudo apt install gcc<\/code>).<\/li>\n  <li><strong>macOS:<\/strong> rode <code>xcode-select --install<\/code> no Terminal.<\/li>\n  <li><strong>Sem instalar nada:<\/strong> sites como o OnlineGDB permitem compilar e rodar C no navegador.<\/li>\n<\/ul>\n<p>No terminal, salve o código como <code>programa.c<\/code> e rode:<\/p>\n<table class=\"tabela\"><tbody>\n  <tr><td><code>gcc -Wall programa.c -o programa -lm<\/code><\/td><td>compila (o <code>-Wall<\/code> mostra avisos úteis; o <code>-lm<\/code> é para a math.h)<\/td><\/tr>\n  <tr><td><code>./programa<\/code> (Linux e macOS) ou <code>programa<\/code> (Windows)<\/td><td>executa<\/td><\/tr>\n<\/tbody><\/table>\n<p>Se acentos aparecerem estranhos no terminal do Windows, rode <code>chcp 65001<\/code> antes de executar o programa.<\/p>\n"};
+const AULAS = [{"id": "logica-algoritmos", "titulo": "O que é um algoritmo", "resumo": "Uma sequência finita de passos claros que resolve um problema. É a base de todo programa.", "ideia": "\n<p>Antes de qualquer linguagem de programação, existe o <strong>algoritmo<\/strong>: a lista de passos que resolve um problema. Você já segue algoritmos todos os dias. Uma receita de bolo é um algoritmo. As instruções para montar um móvel também.<\/p>\n<p>O computador é muito rápido, mas não tem bom senso. Ele faz <em>exatamente<\/em> o que foi pedido, na ordem pedida. Se a receita diz \"asse o bolo\" e esquece de dizer por quanto tempo, uma pessoa adivinha; o computador não. Por isso, um bom algoritmo precisa ter:<\/p>\n<ul>\n  <li><strong>Passos claros<\/strong>, sem ambiguidade. \"Coloque um pouco de sal\" é vago; \"coloque 5 g de sal\" é claro.<\/li>\n  <li><strong>Ordem definida<\/strong>. Bater os ovos depois de assar não funciona.<\/li>\n  <li><strong>Fim<\/strong>. Um algoritmo precisa terminar em algum momento.<\/li>\n<\/ul>\n<h3>Entrada, processamento e saída<\/h3>\n<p>Quase todo programa segue o mesmo formato, e reconhecer essas três partes é o primeiro passo para resolver qualquer exercício:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Parte<\/th><th>O que é<\/th><th>No cálculo da média de duas notas<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>Entrada<\/td><td>os dados que o programa recebe<\/td><td>nota 1 e nota 2<\/td><\/tr>\n    <tr><td>Processamento<\/td><td>as contas e decisões feitas com esses dados<\/td><td>somar as notas e dividir por 2<\/td><\/tr>\n    <tr><td>Saída<\/td><td>o resultado mostrado<\/td><td>a média<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<h3>Pseudocódigo<\/h3>\n<p>Para escrever algoritmos sem se preocupar com os detalhes de uma linguagem, usamos o <strong>pseudocódigo<\/strong>: instruções em português, com uma estrutura parecida com a de um programa. Nos cursos no Brasil, o mais comum é o <strong>Portugol<\/strong>, usado em ferramentas como o VisuAlg e o Portugol Studio.<\/p>\n<p>Comandos básicos do Portugol que você vai ver nesta página:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Comando<\/th><th>Faz<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>leia(x)<\/code><\/td><td>lê um valor digitado e guarda em x<\/td><\/tr>\n    <tr><td><code>escreva(\"texto\", x)<\/code><\/td><td>mostra texto e valores na tela<\/td><\/tr>\n    <tr><td><code>x &lt;- 5<\/code><\/td><td>guarda 5 em x (atribuição; lê-se \"x recebe 5\")<\/td><\/tr>\n  <\/tbody>\n<\/table>\n", "exemplos": [{"lang": "pseudo", "titulo": "Média de duas notas em Portugol", "codigo": "algoritmo \"MediaDeDuasNotas\"\nvar\n   nota1, nota2, media: real\ninicio\n   // Entrada\n   escreva(\"Digite a primeira nota: \")\n   leia(nota1)\n   escreva(\"Digite a segunda nota: \")\n   leia(nota2)\n\n   // Processamento\n   media <- (nota1 + nota2) / 2\n\n   // Saída\n   escreva(\"A média é \", media)\nfimalgoritmo", "explica": ["<code>var<\/code> abre a seção onde declaramos as variáveis, as \"caixas\" que guardam os dados. Aqui são três, todas do tipo <code>real<\/code> (número com vírgula).", "Entre <code>inicio<\/code> e <code>fimalgoritmo<\/code> ficam os passos, executados de cima para baixo.", "<code>escreva<\/code> antes de <code>leia<\/code> mostra uma mensagem para o usuário saber o que digitar. Sem ela, o programa ficaria parado esperando, sem explicar nada.", "Os parênteses em <code>(nota1 + nota2) / 2<\/code> são essenciais: sem eles, a divisão aconteceria antes da soma."]}, {"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "7.5\n9", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double nota1, nota2, media;\n\n    printf(\"Digite a primeira nota: \");\n    scanf(\"%lf\", &nota1);\n    printf(\"Digite a segunda nota: \");\n    scanf(\"%lf\", &nota2);\n\n    media = (nota1 + nota2) / 2;\n\n    printf(\"A média é %.2f\\n\", media);\n    return 0;\n}", "nota": "Compare linha por linha com o Portugol: leia virou scanf, escreva virou printf, e <- virou =. A lógica é exatamente a mesma.", "saida": "Digite a primeira nota: Digite a segunda nota: A média é 8.25\n", "terminal": [["out", "Digite a primeira nota: "], ["in", "7.5\n"], ["out", "Digite a segunda nota: "], ["in", "9\n"], ["out", "A média é 8.25\n"]]}], "pegadinhas": ["Começar a programar antes de entender o problema. Antes de escrever código, responda: quais são as entradas? Qual é a saída esperada? Que conta liga uma à outra?", "Esquecer a ordem: usar uma variável antes de ler o valor dela. No papel parece óbvio; no código, é um dos erros mais comuns.", "Passos vagos, como \"calcule o resultado\". Se você não consegue explicar a conta para outra pessoa, ainda não dá para ensinar ao computador."], "lembrar": ["Algoritmo = passos claros, em ordem, que terminam.", "Todo exercício: identifique entrada, processamento e saída.", "Pseudocódigo primeiro, linguagem depois."], "exercicios": [{"nivel": 1, "titulo": "Algoritmo do dia a dia", "enunciado": "Escreva, em passos numerados, o algoritmo para trocar uma lâmpada queimada. Inclua pelo menos uma decisão (\"se…\").", "dica": "Pense no que pode dar errado: a lâmpada nova também pode não acender. Onde entra o \"se\"?", "lang": "texto", "solucao": "1. Desligar o interruptor.\n2. Pegar uma escada e uma lâmpada nova.\n3. Subir na escada.\n4. Desrosquear a lâmpada queimada.\n5. Rosquear a lâmpada nova.\n6. Descer da escada e ligar o interruptor.\n7. Se a lâmpada acender: fim.\n   Senão: desligar o interruptor e voltar ao passo 3\n          (a lâmpada nova pode estar com defeito).\n\nRepare: o passo 7 é uma decisão e a volta para o passo 3\né uma repetição. Todo algoritmo é feito de sequência,\ndecisão e repetição."}, {"nivel": 1, "titulo": "Entrada, processamento e saída", "enunciado": "Para cada problema, diga quais são as entradas, o processamento e a saída: (a) converter um valor em reais para dólares; (b) calcular a área de um retângulo; (c) saber se uma pessoa pode votar.", "dica": "Entrada é o que o usuário precisa informar. Saída é a resposta que ele quer ver.", "lang": "texto", "solucao": "(a) Reais para dólares\n    Entrada: valor em reais e a cotação do dólar\n    Processamento: dolares = reais / cotacao\n    Saída: valor em dólares\n\n(b) Área do retângulo\n    Entrada: largura e altura\n    Processamento: area = largura * altura\n    Saída: a área\n\n(c) Pode votar?\n    Entrada: idade\n    Processamento: comparar a idade com 16\n    Saída: \"pode votar\" ou \"não pode votar\""}, {"nivel": 2, "titulo": "Consumo de combustível", "enunciado": "Escreva em Portugol um algoritmo que lê a distância percorrida (km) e os litros gastos, e mostra o consumo médio em km por litro.", "dica": "Três variáveis reais. O processamento é uma divisão: consumo <- distancia / litros.", "lang": "pseudo", "solucao": "algoritmo \"ConsumoMedio\"\nvar\n   distancia, litros, consumo: real\ninicio\n   escreva(\"Distância percorrida (km): \")\n   leia(distancia)\n   escreva(\"Litros gastos: \")\n   leia(litros)\n\n   consumo <- distancia / litros\n\n   escreva(\"Consumo médio: \", consumo, \" km/l\")\nfimalgoritmo"}, {"nivel": 3, "titulo": "Troco em notas", "enunciado": "Uma compra custa um valor inteiro em reais e o cliente paga com um valor maior. Escreva em Portugol um algoritmo que mostra o troco e quantas notas de 50, 20 e 10 e moedas de 1 real ele recebe, usando o mínimo de notas.", "dica": "Use divisão inteira (\\) e resto (%). Quantas notas de 50 cabem no troco? O que sobra vai para as notas de 20, e assim por diante.", "lang": "pseudo", "solucao": "algoritmo \"Troco\"\nvar\n   preco, pago, troco, n50, n20, n10, m1: inteiro\ninicio\n   escreva(\"Preço: \")\n   leia(preco)\n   escreva(\"Valor pago: \")\n   leia(pago)\n\n   troco <- pago - preco\n   n50 <- troco \\ 50        // divisão inteira\n   troco <- troco % 50      // o que sobrou\n   n20 <- troco \\ 20\n   troco <- troco % 20\n   n10 <- troco \\ 10\n   m1  <- troco % 10\n\n   escreva(\"Notas de 50: \", n50)\n   escreva(\"Notas de 20: \", n20)\n   escreva(\"Notas de 10: \", n10)\n   escreva(\"Moedas de 1: \", m1)\nfimalgoritmo\n\n// Exemplo: preço 113, pago 200 -> troco 87\n// 1 nota de 50, 1 de 20, 1 de 10 e 7 moedas de 1"}], "labs": []}, {"id": "logica-variaveis", "titulo": "Variáveis, tipos e operadores", "resumo": "Onde os dados ficam guardados, de que tipo eles são e como fazer contas com eles.", "ideia": "\n<p>Uma <strong>variável<\/strong> é uma caixa com etiqueta na memória do computador. A etiqueta é o <strong>nome<\/strong>; o que está dentro é o <strong>valor<\/strong>. O valor pode mudar ao longo do programa (por isso \"variável\"), mas a caixa guarda um valor por vez: quando você coloca um novo, o antigo é jogado fora.<\/p>\n<h3>Tipos de dados<\/h3>\n<p>Cada caixa tem um tipo, que diz o que cabe nela:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Tipo (Portugol)<\/th><th>Guarda<\/th><th>Exemplos<\/th><th>Em C<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>inteiro<\/code><\/td><td>números sem vírgula<\/td><td>idade, quantidade, ano<\/td><td><code>int<\/code><\/td><\/tr>\n    <tr><td><code>real<\/code><\/td><td>números com vírgula<\/td><td>altura, preço, média<\/td><td><code>double<\/code><\/td><\/tr>\n    <tr><td><code>caractere<\/code><\/td><td>texto<\/td><td>nome, CPF, endereço<\/td><td><code>char[]<\/code><\/td><\/tr>\n    <tr><td><code>logico<\/code><\/td><td>verdadeiro ou falso<\/td><td>aprovado? maior de idade?<\/td><td><code>int<\/code> (0 ou 1)<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Um CPF é feito de números, mas é do tipo texto: ninguém soma CPFs, e ele pode começar com zero. Pergunte-se: \"vou fazer contas com isso?\". Se não, provavelmente é texto.<\/p>\n<h3>Atribuição<\/h3>\n<p>Atribuir é guardar um valor numa variável. Em Portugol se escreve <code>x &lt;- 10<\/code>, e em C, <code>x = 10;<\/code>. Leia sempre como \"x <strong>recebe<\/strong> 10\", nunca \"x é igual a 10\". Isso explica por que <code>contador &lt;- contador + 1<\/code> faz sentido: o lado direito é calculado primeiro, com o valor antigo, e o resultado vai para dentro da caixa.<\/p>\n<h3>Operadores aritméticos<\/h3>\n<table class=\"tabela\">\n  <thead><tr><th>Operação<\/th><th>Portugol<\/th><th>C<\/th><th>Exemplo<\/th><th>Resultado<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>soma<\/td><td><code>+<\/code><\/td><td><code>+<\/code><\/td><td>7 + 2<\/td><td>9<\/td><\/tr>\n    <tr><td>subtração<\/td><td><code>-<\/code><\/td><td><code>-<\/code><\/td><td>7 - 2<\/td><td>5<\/td><\/tr>\n    <tr><td>multiplicação<\/td><td><code>*<\/code><\/td><td><code>*<\/code><\/td><td>7 * 2<\/td><td>14<\/td><\/tr>\n    <tr><td>divisão<\/td><td><code>/<\/code><\/td><td><code>/<\/code><\/td><td>7 / 2<\/td><td>3.5 (em C, entre inteiros: 3)<\/td><\/tr>\n    <tr><td>divisão inteira<\/td><td><code>\\<\/code><\/td><td><code>/<\/code> entre inteiros<\/td><td>7 \\ 2<\/td><td>3<\/td><\/tr>\n    <tr><td>resto<\/td><td><code>%<\/code><\/td><td><code>%<\/code><\/td><td>7 % 2<\/td><td>1<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>O <strong>resto<\/strong> parece estranho no começo, mas é um dos operadores mais úteis: <code>n % 2 == 0<\/code> diz se n é par, <code>n % 10<\/code> dá o último dígito, <code>minutos % 60<\/code> dá os minutos que sobram depois de tirar as horas.<\/p>\n<h3>Ordem das operações<\/h3>\n<p>Igual à matemática da escola: primeiro parênteses, depois <code>*<\/code>, <code>/<\/code> e <code>%<\/code>, por último <code>+<\/code> e <code>-<\/code>. Na dúvida, use parênteses. <code>2 + 3 * 4<\/code> dá 14, e <code>(2 + 3) * 4<\/code> dá 20.<\/p>\n<p>O teste de mesa abaixo mostra um clássico: trocar o valor de duas variáveis. Repare que é preciso uma terceira caixa, a <code>aux<\/code>.<\/p>\n", "trace": {"lang": "c", "codigo": "int a = 5, b = 8, aux;\naux = a;\na = b;\nb = aux;\nprintf(\"a = %d, b = %d\\n\", a, b);", "vars": ["a", "b", "aux"], "passos": [{"l": 1, "v": {"a": 5, "b": 8, "aux": "?"}, "n": "a recebe 5, b recebe 8. aux foi criada mas ainda não tem valor: contém lixo."}, {"l": 2, "v": {"aux": 5}, "n": "Guardamos uma cópia de a em aux, antes de perder esse valor."}, {"l": 3, "v": {"a": 8}, "n": "a recebe o valor de b. O 5 que estava em a foi sobrescrito, mas ainda temos a cópia em aux."}, {"l": 4, "v": {"b": 5}, "n": "b recebe a cópia guardada em aux. Troca feita."}, {"l": 5, "v": {}, "o": "a = 8, b = 5\n", "n": "Sem a variável aux, o valor original de a teria se perdido na linha 3."}]}, "exemplos": [{"lang": "c", "titulo": "Operadores na prática", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int totalMinutos = 135;\n    int horas   = totalMinutos / 60;   // divisão inteira: 2\n    int minutos = totalMinutos % 60;   // resto: 15\n    printf(\"%d minutos = %dh%02d\\n\", totalMinutos, horas, minutos);\n\n    int numero = 4827;\n    printf(\"Último dígito de %d: %d\\n\", numero, numero % 10);\n    printf(\"%d é par? %d\\n\", numero, numero % 2 == 0);   // 0 = falso\n\n    printf(\"2 + 3 * 4 = %d\\n\", 2 + 3 * 4);\n    printf(\"(2 + 3) * 4 = %d\\n\", (2 + 3) * 4);\n\n    int contador = 0;\n    contador = contador + 1;   // lê-se: contador recebe contador + 1\n    contador = contador + 1;\n    printf(\"contador = %d\\n\", contador);\n    return 0;\n}", "explica": ["<code>totalMinutos / 60<\/code>: como os dois lados são inteiros, o C descarta a parte decimal. 135 / 60 dá 2, não 2.25.", "<code>totalMinutos % 60<\/code>: o resto da divisão, ou seja, os 15 minutos que sobram depois das 2 horas.", "<code>%02d<\/code> mostra o número com 2 dígitos, completando com zero: 5 vira 05.", "<code>numero % 2 == 0<\/code> é uma comparação. Em C, ela vale 1 quando é verdadeira e 0 quando é falsa."], "saida": "135 minutos = 2h15\nÚltimo dígito de 4827: 7\n4827 é par? 0\n2 + 3 * 4 = 14\n(2 + 3) * 4 = 20\ncontador = 2\n"}], "pegadinhas": ["Usar uma variável sem dar valor a ela. Em C, a caixa contém lixo de memória, e as contas saem com números absurdos.", "Confundir <code>=<\/code> (atribuição) com <code>==<\/code> (comparação). <code>x = 5<\/code> guarda; <code>x == 5<\/code> pergunta.", "Escrever <code>3,5<\/code> no código. Em programação o separador decimal é o ponto: <code>3.5<\/code>.", "Nomes de variáveis não podem ter espaço, acento (em C e Java), nem começar com número. Prefira <code>notaFinal<\/code> ou <code>nota_final<\/code>."], "lembrar": ["Variável é uma caixa com nome: guarda um valor por vez.", "Leia <code>x = y<\/code> como \"x recebe y\".", "<code>/<\/code> entre inteiros corta a parte decimal; <code>%<\/code> dá o resto."], "exercicios": [{"nivel": 1, "titulo": "Escolha o tipo", "enunciado": "Qual tipo (inteiro, real, caractere ou logico) você usaria para: idade, salário, nome da rua, número de filhos, CEP, temperatura, \"está matriculado?\"", "dica": "Lembre da pergunta: vou fazer contas com isso? E pode ter vírgula?", "lang": "texto", "solucao": "idade ............... inteiro\nsalário ............. real\nnome da rua ......... caractere\nnúmero de filhos .... inteiro\nCEP ................. caractere (não se faz conta com CEP,\n                      e ele tem hífen e pode começar com 0)\ntemperatura ......... real\nestá matriculado? ... logico"}, {"nivel": 1, "titulo": "Calcule de cabeça", "enunciado": "Sem executar, diga o resultado em C de: (a) 17 / 5; (b) 17 % 5; (c) 17.0 / 5; (d) 2 + 10 / 2; (e) (2 + 10) / 2; (f) 20 % 7 * 2.", "dica": "Entre inteiros, a divisão descarta a parte decimal. *, / e % têm a mesma prioridade e são feitos da esquerda para a direita.", "lang": "texto", "solucao": "(a) 17 / 5      = 3     (divisão inteira)\n(b) 17 % 5      = 2     (17 = 3*5 + 2)\n(c) 17.0 / 5    = 3.4   (um lado é real, a conta é real)\n(d) 2 + 10 / 2  = 7     (divisão primeiro: 2 + 5)\n(e) (2 + 10) / 2 = 6\n(f) 20 % 7 * 2  = 12    (20 % 7 = 6, depois 6 * 2)"}, {"nivel": 2, "titulo": "Separar os dígitos", "enunciado": "Leia um número inteiro de 3 dígitos (por exemplo, 482) e mostre a centena, a dezena e a unidade separadas.", "dica": "Unidade: n % 10. Dezena: (n / 10) % 10. Centena: n / 100.", "lang": "c", "teste": "482", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Número de 3 dígitos: \");\n    scanf(\"%d\", &n);\n\n    int centena = n / 100;\n    int dezena  = (n / 10) % 10;\n    int unidade = n % 10;\n\n    printf(\"Centena: %d\\nDezena: %d\\nUnidade: %d\\n\", centena, dezena, unidade);\n    return 0;\n}"}, {"nivel": 3, "titulo": "Trocar sem auxiliar", "enunciado": "É possível trocar os valores de a e b sem usar uma terceira variável, usando apenas somas e subtrações. Descubra como e confira com um teste de mesa para a = 5 e b = 8.", "dica": "Primeiro guarde a soma dos dois em a. Depois, com uma subtração, dá para recuperar o valor antigo de a.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int a = 5, b = 8;\n\n    a = a + b;   // a = 13\n    b = a - b;   // b = 13 - 8 = 5   (o a original)\n    a = a - b;   // a = 13 - 5 = 8   (o b original)\n\n    printf(\"a = %d, b = %d\\n\", a, b);\n    return 0;\n}\n\n/* Curiosidade: funciona, mas na prática a versão com aux\n   é melhor. É mais fácil de ler e não corre o risco de\n   estourar o limite do int quando a e b são grandes. */"}], "labs": []}, {"id": "logica-operadores", "modulo": "logica", "titulo": "Verdadeiro ou falso", "resumo": "Operadores lógicos E, OU e NÃO, e como montar uma tabela verdade.", "ideia": "\n<p>Todo <code>if<\/code> faz uma pergunta que só tem duas respostas: verdadeiro ou falso. Quando a pergunta tem mais de uma parte, juntamos as partes com operadores lógicos.<\/p>\n<p>Pense na portaria de um prédio. O porteiro só libera quem <strong>tem crachá E está na lista<\/strong>. Já a cantina aceita quem <strong>paga em dinheiro OU no cartão<\/strong>. E o aviso \"proibido fumar\" é um <strong>NÃO<\/strong>: inverte o que vem depois.<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Operador<\/th><th>Em C e Java<\/th><th>Em Python<\/th><th>É verdadeiro quando…<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>E<\/td><td><code>&amp;&amp;<\/code><\/td><td><code>and<\/code><\/td><td>as duas partes são verdadeiras<\/td><\/tr>\n    <tr><td>OU<\/td><td><code>||<\/code><\/td><td><code>or<\/code><\/td><td>pelo menos uma parte é verdadeira<\/td><\/tr>\n    <tr><td>NÃO<\/td><td><code>!<\/code><\/td><td><code>not<\/code><\/td><td>a parte é falsa<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Em C, falso é <code>0<\/code> e verdadeiro é qualquer outro número (normalmente <code>1<\/code>). Clique nos valores de A e B abaixo para ver cada operador reagir.<\/p>\n<div class=\"verdade\" data-widget=\"verdade\"><\/div>\n", "exemplos": [{"lang": "c", "titulo": "A tabela verdade gerada pelo próprio programa", "codigo": "#include <stdio.h>\n\nint main(void) {\n    printf(\"A B | A&&B  A||B  !A\\n\");\n    printf(\"----+----------------\\n\");\n\n    // Dois laços geram as 4 combinações de A e B\n    for (int A = 0; A <= 1; A++) {\n        for (int B = 0; B <= 1; B++) {\n            printf(\"%d %d |   %d     %d    %d\\n\", A, B, A && B, A || B, !A);\n        }\n    }\n    return 0;\n}", "saida": "A B | A&&B  A||B  !A\n----+----------------\n0 0 |   0     0    1\n0 1 |   0     1    1\n1 0 |   0     1    0\n1 1 |   1     1    0\n"}, {"lang": "c", "titulo": "Combinando condições de verdade", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int idade = 17;\n    int temAutorizacao = 1;   // 1 = sim, 0 = não\n\n    // Pode entrar se for maior de idade OU tiver autorização\n    if (idade >= 18 || temAutorizacao) {\n        printf(\"Entrada liberada\\n\");\n    } else {\n        printf(\"Entrada negada\\n\");\n    }\n\n    // Faixa de valores: entre 10 e 20, inclusive\n    int nota = 15;\n    if (nota >= 10 && nota <= 20) {\n        printf(\"%d está entre 10 e 20\\n\", nota);\n    }\n    return 0;\n}", "saida": "Entrada liberada\n15 está entre 10 e 20\n"}], "pegadinhas": ["Não escreva <code>10 &lt;= nota &lt;= 20<\/code> em C ou Java. Em C ele compila, mas compara <code>(10 &lt;= nota)<\/code>, que dá 0 ou 1, com 20, e o resultado é sempre verdadeiro. Use <code>nota &gt;= 10 &amp;&amp; nota &lt;= 20<\/code>. (Python aceita a forma encadeada.)", "<code>&amp;&amp;<\/code> vem antes de <code>||<\/code> na ordem de avaliação, como a multiplicação vem antes da soma. Na dúvida, use parênteses: eles deixam a intenção clara para quem lê.", "<code>=<\/code> atribui, <code>==<\/code> compara. <code>if (x = 5)<\/code> guarda 5 em x e o teste dá sempre verdadeiro."], "lembrar": ["E só é verdadeiro se tudo for verdadeiro.", "OU só é falso se tudo for falso.", "Com N variáveis, a tabela verdade tem 2<sup>N<\/sup> linhas."], "exercicios": [{"titulo": "Triângulo existe?", "enunciado": "Leia três lados. O triângulo existe quando cada lado é menor que a soma dos outros dois. Junte as três condições numa expressão só.", "dica": "São três comparações ligadas por E: a &lt; b + c, b &lt; a + c, c &lt; a + b.", "lang": "c", "teste": "3 4 5", "solucao": "#include <stdio.h>\n\nint main(void) {\n    double a, b, c;\n    printf(\"Digite os três lados: \");\n    scanf(\"%lf %lf %lf\", &a, &b, &c);\n\n    int existe = (a < b + c) && (b < a + c) && (c < a + b);\n\n    if (existe) printf(\"Forma um triângulo\\n\");\n    else        printf(\"Não forma um triângulo\\n\");\n    return 0;\n}"}, {"titulo": "Login com mensagem certa", "enunciado": "O usuário correto é admin e a senha é 1234. Leia os dois e mostre: acesso permitido, usuário incorreto, senha incorreta ou ambos incorretos.", "dica": "Guarde cada teste numa variável (usuarioOk, senhaOk). Para comparar textos em C use strcmp, que devolve 0 quando são iguais.", "lang": "c", "teste": "admin 0000", "solucao": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char usuario[30], senha[30];\n    printf(\"Usuário: \");\n    scanf(\"%29s\", usuario);\n    printf(\"Senha: \");\n    scanf(\"%29s\", senha);\n\n    int usuarioOk = strcmp(usuario, \"admin\") == 0;\n    int senhaOk   = strcmp(senha, \"1234\") == 0;\n\n    if (usuarioOk && senhaOk)        printf(\"Acesso permitido\\n\");\n    else if (!usuarioOk && !senhaOk) printf(\"Ambos incorretos\\n\");\n    else if (!usuarioOk)             printf(\"Usuário incorreto\\n\");\n    else                             printf(\"Senha incorreta\\n\");\n    return 0;\n}"}, {"titulo": "Tabela de três variáveis", "enunciado": "Gere a tabela verdade de (A E B) OU (NÃO C) para as 8 combinações de A, B e C.", "dica": "Três laços for, um dentro do outro, cada um indo de 0 a 1.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    printf(\"A B C | (A&&B)||!C\\n\");\n    for (int A = 0; A <= 1; A++)\n        for (int B = 0; B <= 1; B++)\n            for (int C = 0; C <= 1; C++)\n                printf(\"%d %d %d |     %d\\n\", A, B, C, (A && B) || !C);\n    return 0;\n}"}], "labs": []}, {"id": "logica-decisoes", "titulo": "Decisões: se, senão e escolha", "resumo": "Fazer o algoritmo escolher caminhos diferentes conforme os dados.", "ideia": "\n<p>Até aqui, os algoritmos executavam todos os passos, sempre na mesma ordem. Mas a vida real é cheia de \"depende\": <em>se<\/em> estiver chovendo, leve o guarda-chuva. É isso que a estrutura de <strong>decisão<\/strong> faz.<\/p>\n<h3>Decisão simples: se<\/h3>\n<p>Executa um bloco <strong>só se<\/strong> a condição for verdadeira. Se for falsa, pula o bloco e segue.<\/p>\n<h3>Decisão composta: se / senão<\/h3>\n<p>Dois caminhos: um para verdadeiro, outro para falso. Exatamente um dos dois sempre é executado.<\/p>\n<h3>Decisões encadeadas<\/h3>\n<p>Quando há mais de dois caminhos, colocamos um <code>se<\/code> dentro do <code>senao<\/code>. A primeira condição verdadeira vence e as outras nem são testadas. Por isso a ordem dos testes importa.<\/p>\n<h3>Escolha (caso)<\/h3>\n<p>Quando a decisão é \"qual destes valores exatos a variável tem?\", como numa opção de menu, a estrutura <code>escolha<\/code> é mais limpa que uma fila de <code>se<\/code>. Em C, ela se chama <code>switch<\/code>.<\/p>\n<p>Uma dica para montar as condições: escreva primeiro, em português, a frase completa. \"O aluno passa se a média for pelo menos 7 <strong>e<\/strong> a frequência for pelo menos 75%.\" Os conectivos \"e\" e \"ou\" da frase viram os operadores lógicos.<\/p>\n", "exemplos": [{"lang": "pseudo", "titulo": "Situação do aluno em Portugol", "codigo": "algoritmo \"SituacaoDoAluno\"\nvar\n   media, frequencia: real\ninicio\n   escreva(\"Média: \")\n   leia(media)\n   escreva(\"Frequência (%): \")\n   leia(frequencia)\n\n   se frequencia < 75 entao\n      escreva(\"Reprovado por falta\")\n   senao\n      se media >= 7 entao\n         escreva(\"Aprovado\")\n      senao\n         se media >= 4 entao\n            escreva(\"Recuperação\")\n         senao\n            escreva(\"Reprovado por nota\")\n         fimse\n      fimse\n   fimse\nfimalgoritmo", "explica": ["A falta é testada primeiro: quem reprova por falta reprova independentemente da nota. A ordem dos testes reflete a regra.", "Cada <code>se<\/code> tem o seu <code>fimse<\/code>. A indentação (o recuo) mostra o que está dentro de quê.", "Quando o programa chega em <code>media &gt;= 4<\/code>, já sabemos que a média é menor que 7, porque o teste anterior foi falso. Não é preciso escrever <code>media &gt;= 4 e media &lt; 7<\/code>."]}, {"lang": "c", "titulo": "A mesma regra em C", "entrada": "6.5\n90", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double media, frequencia;\n    printf(\"Média: \");\n    scanf(\"%lf\", &media);\n    printf(\"Frequência (%%): \");\n    scanf(\"%lf\", &frequencia);\n\n    if (frequencia < 75) {\n        printf(\"Reprovado por falta\\n\");\n    } else if (media >= 7) {\n        printf(\"Aprovado\\n\");\n    } else if (media >= 4) {\n        printf(\"Recuperação\\n\");\n    } else {\n        printf(\"Reprovado por nota\\n\");\n    }\n    return 0;\n}", "nota": "Em C, o else if deixa a cadeia de decisões \"reta\", sem o recuo crescente do Portugol. A lógica é a mesma.", "saida": "Média: Frequência (%): Recuperação\n", "terminal": [["out", "Média: "], ["in", "6.5\n"], ["out", "Frequência (%): "], ["in", "90\n"], ["out", "Recuperação\n"]]}], "pegadinhas": ["Ordem errada nas faixas: testar <code>media &gt;= 4<\/code> antes de <code>media &gt;= 7<\/code> faz um aluno com 9 cair em \"Recuperação\", porque 9 também é maior que 4.", "Usar dois <code>se<\/code> separados quando os casos são exclusivos. Com <code>se/senão<\/code>, só um caminho executa; com dois <code>se<\/code> independentes, os dois podem executar.", "Esquecer os casos de fronteira. Se a regra é \"7 ou mais\", use <code>&gt;=<\/code>. Teste sempre com o valor exato da fronteira: 7, 75, 4.", "Comparar com <code>=<\/code> em C. Em Portugol <code>=<\/code> compara, mas em C compara-se com <code>==<\/code>."], "lembrar": ["se: um caminho opcional. se/senão: dois caminhos, exatamente um executa.", "Faixas: teste da mais restrita para a mais ampla.", "Teste os valores de fronteira."], "exercicios": [{"nivel": 1, "titulo": "Maior de idade", "enunciado": "Leia a idade de uma pessoa e mostre \"Maior de idade\" ou \"Menor de idade\".", "dica": "Um único se/senão com idade >= 18.", "lang": "c", "teste": "17", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int idade;\n    printf(\"Idade: \");\n    scanf(\"%d\", &idade);\n\n    if (idade >= 18) {\n        printf(\"Maior de idade\\n\");\n    } else {\n        printf(\"Menor de idade\\n\");\n    }\n    return 0;\n}"}, {"nivel": 2, "titulo": "Maior de três", "enunciado": "Leia três números diferentes e mostre o maior deles.", "dica": "Guarde o primeiro numa variável maior. Depois compare com o segundo e com o terceiro, trocando quando encontrar um maior.", "lang": "c", "teste": "4 11 7", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    printf(\"Três números: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    int maior = a;\n    if (b > maior) maior = b;\n    if (c > maior) maior = c;\n\n    printf(\"Maior: %d\\n\", maior);\n    return 0;\n}"}, {"nivel": 2, "titulo": "Tipo de triângulo", "enunciado": "Leia três lados de um triângulo válido e diga se ele é equilátero (3 lados iguais), isósceles (2 iguais) ou escaleno (todos diferentes).", "dica": "Teste primeiro o mais restrito: os três iguais. Depois, se pelo menos dois são iguais (a == b ou a == c ou b == c).", "lang": "c", "teste": "5 5 8", "solucao": "#include <stdio.h>\n\nint main(void) {\n    double a, b, c;\n    printf(\"Lados: \");\n    scanf(\"%lf %lf %lf\", &a, &b, &c);\n\n    if (a == b && b == c) {\n        printf(\"Equilátero\\n\");\n    } else if (a == b || a == c || b == c) {\n        printf(\"Isósceles\\n\");\n    } else {\n        printf(\"Escaleno\\n\");\n    }\n    return 0;\n}"}, {"nivel": 3, "titulo": "Dia da semana", "enunciado": "Leia um número de 1 a 7 e mostre o dia da semana correspondente (1 = domingo). Use escolha (switch). Para qualquer outro número, mostre \"Dia inválido\".", "dica": "Um case para cada número, cada um terminando com break, e um default para o resto.", "lang": "c", "teste": "4", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int dia;\n    printf(\"Número do dia (1 a 7): \");\n    scanf(\"%d\", &dia);\n\n    switch (dia) {\n        case 1: printf(\"Domingo\\n\"); break;\n        case 2: printf(\"Segunda-feira\\n\"); break;\n        case 3: printf(\"Terça-feira\\n\"); break;\n        case 4: printf(\"Quarta-feira\\n\"); break;\n        case 5: printf(\"Quinta-feira\\n\"); break;\n        case 6: printf(\"Sexta-feira\\n\"); break;\n        case 7: printf(\"Sábado\\n\"); break;\n        default: printf(\"Dia inválido\\n\");\n    }\n    return 0;\n}"}], "labs": ["portas"]}, {"id": "logica-repeticao", "titulo": "Repetição: enquanto, para e repita", "resumo": "Executar um bloco várias vezes, com contadores, acumuladores e condição de parada.", "ideia": "\n<p>Imagine somar as notas de 40 alunos escrevendo 40 vezes \"leia, some\". Repetição resolve isso: você escreve o bloco uma vez e diz <strong>quantas vezes<\/strong> ou <strong>até quando<\/strong> ele deve rodar.<\/p>\n<h3>As três estruturas<\/h3>\n<table class=\"tabela\">\n  <thead><tr><th>Portugol<\/th><th>C<\/th><th>Quando usar<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td><code>para i de 1 ate 10 faca<\/code><\/td><td><code>for<\/code><\/td><td>você sabe quantas vezes vai repetir<\/td><\/tr>\n    <tr><td><code>enquanto condição faca<\/code><\/td><td><code>while<\/code><\/td><td>repete enquanto algo for verdadeiro; pode não executar nenhuma vez<\/td><\/tr>\n    <tr><td><code>repita … ate condição<\/code><\/td><td><code>do … while<\/code><\/td><td>executa pelo menos uma vez, depois testa<\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Atenção: o <code>repita … ate<\/code> do Portugol para quando a condição fica <strong>verdadeira<\/strong>. O <code>do … while<\/code> do C continua enquanto a condição é <strong>verdadeira<\/strong>. As condições ficam invertidas uma em relação à outra.<\/p>\n<h3>Três papéis que as variáveis assumem dentro de laços<\/h3>\n<ul>\n  <li><strong>Contador<\/strong>: soma 1 a cada volta. Responde \"quantos?\". Começa em 0. <code>cont &lt;- cont + 1<\/code><\/li>\n  <li><strong>Acumulador<\/strong>: soma um valor variável a cada volta. Responde \"quanto no total?\". Começa em 0 (ou 1, se for produto). <code>soma &lt;- soma + nota<\/code><\/li>\n  <li><strong>Sentinela<\/strong>: um valor especial que avisa \"acabou\". Por exemplo: \"digite as notas; digite -1 para terminar\". Usado quando não sabemos quantos dados virão.<\/li>\n<\/ul>\n<h3>Laço infinito<\/h3>\n<p>Se nada dentro do laço faz a condição ficar falsa, ele nunca termina. Antes de escrever um laço, pergunte: \"o que muda a cada volta, e quando isso vai fazer o laço parar?\"<\/p>\n", "exemplos": [{"lang": "pseudo", "titulo": "Média de uma turma com sentinela (Portugol)", "codigo": "algoritmo \"MediaComSentinela\"\nvar\n   nota, soma: real\n   quantidade: inteiro\ninicio\n   soma <- 0\n   quantidade <- 0\n\n   escreva(\"Nota (-1 para terminar): \")\n   leia(nota)\n   enquanto nota <> -1 faca\n      soma <- soma + nota              // acumulador\n      quantidade <- quantidade + 1     // contador\n      escreva(\"Nota (-1 para terminar): \")\n      leia(nota)\n   fimenquanto\n\n   se quantidade > 0 entao\n      escreva(\"Média da turma: \", soma / quantidade)\n   senao\n      escreva(\"Nenhuma nota digitada\")\n   fimse\nfimalgoritmo", "explica": ["A primeira nota é lida <strong>antes<\/strong> do laço. Assim, se o usuário digitar -1 logo de cara, o laço nem começa.", "A última linha dentro do laço lê a próxima nota. Ela é que permite que o laço termine um dia.", "O -1 (a sentinela) nunca entra na soma, porque a condição é testada antes de somar.", "O <code>se quantidade &gt; 0<\/code> no final evita dividir por zero quando nenhuma nota foi digitada."]}, {"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "8\n6.5\n9\n-1", "codigo": "#include <stdio.h>\n\nint main(void) {\n    double nota, soma = 0;\n    int quantidade = 0;\n\n    printf(\"Nota (-1 para terminar): \");\n    scanf(\"%lf\", &nota);\n    while (nota != -1) {\n        soma = soma + nota;\n        quantidade = quantidade + 1;\n        printf(\"Nota (-1 para terminar): \");\n        scanf(\"%lf\", &nota);\n    }\n\n    if (quantidade > 0) {\n        printf(\"Média da turma: %.2f (%d notas)\\n\", soma / quantidade, quantidade);\n    } else {\n        printf(\"Nenhuma nota digitada\\n\");\n    }\n    return 0;\n}", "saida": "Nota (-1 para terminar): Nota (-1 para terminar): Nota (-1 para terminar): Nota (-1 para terminar): Média da turma: 7.83 (3 notas)\n", "terminal": [["out", "Nota (-1 para terminar): "], ["in", "8\n"], ["out", "Nota (-1 para terminar): "], ["in", "6.5\n"], ["out", "Nota (-1 para terminar): "], ["in", "9\n"], ["out", "Nota (-1 para terminar): "], ["in", "-1\n"], ["out", "Média da turma: 7.83 (3 notas)\n"]]}, {"lang": "c", "titulo": "Contador e acumulador com for", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int pares = 0;      // contador\n    int soma = 0;       // acumulador\n\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            pares = pares + 1;\n            soma = soma + i;\n        }\n    }\n    printf(\"Entre 1 e 20 há %d pares, que somam %d\\n\", pares, soma);\n    return 0;\n}", "saida": "Entre 1 e 20 há 10 pares, que somam 110\n"}], "pegadinhas": ["Esquecer de iniciar contadores e acumuladores com 0 antes do laço. Dentro do laço é pior ainda: eles voltam a 0 a cada volta.", "Esquecer de ler o próximo valor dentro do while com sentinela. O laço fica preso no mesmo valor para sempre.", "Errar o limite por um: <code>para i de 1 ate 10<\/code> roda 10 vezes; em C, <code>for (i = 0; i &lt;= 10; i++)<\/code> roda 11.", "Somar a sentinela por engano. Teste a sentinela antes de usar o valor."], "lembrar": ["Sei quantas vezes: para/for. Depende de uma condição: enquanto/while. Pelo menos uma vez: repita/do-while.", "Contador conta (+1); acumulador soma valores. Os dois começam em 0, fora do laço.", "Todo laço precisa de algo que mude e o faça parar."], "exercicios": [{"nivel": 1, "titulo": "Tabuada", "enunciado": "Leia um número e mostre a tabuada dele de 1 a 10.", "dica": "Um for de 1 a 10, mostrando n, i e n * i.", "lang": "c", "teste": "6", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Número: \");\n    scanf(\"%d\", &n);\n\n    for (int i = 1; i <= 10; i++) {\n        printf(\"%d x %2d = %3d\\n\", n, i, n * i);\n    }\n    return 0;\n}"}, {"nivel": 2, "titulo": "Maior e menor da série", "enunciado": "Leia números inteiros positivos até que seja digitado 0. Mostre o maior, o menor e quantos números foram digitados (sem contar o 0).", "dica": "Use o primeiro número lido para iniciar maior e menor. Depois compare cada novo número com eles.", "lang": "c", "teste": "12\n5\n30\n8\n0", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n, maior, menor, qtd = 0;\n\n    printf(\"Número (0 para parar): \");\n    scanf(\"%d\", &n);\n    maior = menor = n;\n\n    while (n != 0) {\n        qtd++;\n        if (n > maior) maior = n;\n        if (n < menor) menor = n;\n        printf(\"Número (0 para parar): \");\n        scanf(\"%d\", &n);\n    }\n\n    if (qtd > 0) printf(\"%d números. Maior: %d, menor: %d\\n\", qtd, maior, menor);\n    else         printf(\"Nenhum número digitado\\n\");\n    return 0;\n}"}, {"nivel": 2, "titulo": "Senha com tentativas", "enunciado": "A senha é 4321. Peça a senha até o usuário acertar ou errar 3 vezes. Mostre \"Acesso liberado\" ou \"Conta bloqueada\".", "dica": "do-while com duas condições de parada: continue enquanto a senha estiver errada E as tentativas forem menores que 3.", "lang": "c", "teste": "1111\n2222\n4321", "solucao": "#include <stdio.h>\n\nint main(void) {\n    const int SENHA = 4321;\n    int digitada, tentativas = 0;\n\n    do {\n        printf(\"Senha: \");\n        scanf(\"%d\", &digitada);\n        tentativas++;\n        if (digitada != SENHA && tentativas < 3) {\n            printf(\"Senha errada. Restam %d tentativas.\\n\", 3 - tentativas);\n        }\n    } while (digitada != SENHA && tentativas < 3);\n\n    if (digitada == SENHA) printf(\"Acesso liberado\\n\");\n    else                   printf(\"Conta bloqueada\\n\");\n    return 0;\n}"}, {"nivel": 3, "titulo": "Sequência de Fibonacci", "enunciado": "Leia N e mostre os N primeiros termos da sequência de Fibonacci: 0, 1, 1, 2, 3, 5, 8… (cada termo é a soma dos dois anteriores).", "dica": "Guarde os dois últimos termos em duas variáveis (anterior e atual). A cada volta, calcule o próximo e \"ande\" as duas variáveis uma casa para a frente.", "lang": "c", "teste": "10", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Quantos termos? \");\n    scanf(\"%d\", &n);\n\n    long long anterior = 0, atual = 1;\n    for (int i = 1; i <= n; i++) {\n        printf(\"%lld \", anterior);\n        long long proximo = anterior + atual;\n        anterior = atual;\n        atual = proximo;\n    }\n    printf(\"\\n\");\n    return 0;\n}"}], "labs": ["bemmequer"]}, {"id": "logica-teste-de-mesa", "modulo": "logica", "titulo": "Teste de mesa", "resumo": "Executar o código no papel, linha por linha, para entender e achar erros.", "ideia": "\n<p>O teste de mesa é fingir que você é o computador. Você pega uma folha, faz uma coluna para cada variável e vai anotando o valor delas a cada linha executada.<\/p>\n<p>Parece lento, mas é a forma mais segura de entender um laço e de achar o erro quando o programa \"roda mas dá resultado errado\".<\/p>\n<ol class=\"passos\">\n  <li>Faça uma coluna para cada variável e uma para a saída.<\/li>\n  <li>Siga o código na ordem em que ele roda, não na ordem em que está escrito. No laço, volte para a condição.<\/li>\n  <li>Quando uma variável mudar, escreva o valor novo numa linha nova. Nunca apague o antigo.<\/li>\n<\/ol>\n<p>Use os botões abaixo para fazer o teste de mesa deste código passo a passo.<\/p>\n", "trace": {"lang": "c", "codigo": "int a = 1, b = 2, c = 0;\nwhile (a < 5) {\n    c = a + b;\n    a = b;\n    b = c;\n    printf(\"%d \", c);\n}", "vars": ["a", "b", "c"], "passos": [{"l": 1, "v": {"a": 1, "b": 2, "c": 0}, "n": "As três variáveis são criadas com seus valores iniciais."}, {"l": 2, "v": {}, "n": "Testa a condição: 1 &lt; 5 é verdadeiro, então entra no laço."}, {"l": 3, "v": {"c": 3}, "n": "c recebe a + b, ou seja, 1 + 2."}, {"l": 4, "v": {"a": 2}, "n": "a recebe o valor de b."}, {"l": 5, "v": {"b": 3}, "n": "b recebe o valor de c."}, {"l": 6, "v": {}, "o": "3 ", "n": "Imprime c."}, {"l": 2, "v": {}, "n": "Volta para a condição: 2 &lt; 5, verdadeiro."}, {"l": 3, "v": {"c": 5}, "n": "c = 2 + 3."}, {"l": 4, "v": {"a": 3}, "n": "a = 3."}, {"l": 5, "v": {"b": 5}, "n": "b = 5."}, {"l": 6, "v": {}, "o": "5 ", "n": "Imprime 5."}, {"l": 2, "v": {}, "n": "3 &lt; 5, verdadeiro."}, {"l": 3, "v": {"c": 8}, "n": "c = 3 + 5."}, {"l": 4, "v": {"a": 5}, "n": "a = 5."}, {"l": 5, "v": {"b": 8}, "n": "b = 8."}, {"l": 6, "v": {}, "o": "8 ", "n": "Imprime 8."}, {"l": 2, "v": {}, "n": "5 &lt; 5 é falso. O laço termina. A saída foi 3 5 8, que são números da sequência de Fibonacci."}]}, "exemplos": [], "pegadinhas": ["O erro mais comum é esquecer de voltar à condição do laço depois da última linha do bloco.", "Anote a saída exatamente como o printf faria, com espaços e quebras de linha. Muita resposta \"quase certa\" erra só nisso.", "Variável sem valor inicial em C guarda lixo de memória. No teste de mesa, escreva \"?\" e desconfie."], "lembrar": ["Uma coluna por variável, uma linha por mudança.", "No for, a ordem é: inicializa, testa, executa o bloco, incrementa, testa de novo."], "exercicios": [{"titulo": "Siga o laço", "enunciado": "Sem executar, faça o teste de mesa e diga o que é impresso:", "trecho": "int soma = 0;\nfor (int i = 1; i <= 4; i++) {\n    soma += i * i;\n}\nprintf(\"%d\", soma);", "dica": "Faça colunas para i e soma. O laço roda com i = 1, 2, 3 e 4.", "lang": "texto", "solucao": "i | soma\n--+-----\n- |  0\n1 |  1   (0 + 1)\n2 |  5   (1 + 4)\n3 | 14   (5 + 9)\n4 | 30   (14 + 16)\n5 |  -   (5 <= 4 é falso, sai do laço)\n\nSaída: 30, a soma dos quadrados de 1 a 4."}, {"titulo": "Ache o bug", "enunciado": "Este código deveria calcular 5! (fatorial de 5, que é 120), mas imprime 0. Use o teste de mesa para achar o motivo:", "trecho": "int f = 0;\nfor (int i = 1; i <= 5; i++) {\n    f *= i;\n}\nprintf(\"%d\", f);", "dica": "Olhe a primeira linha da sua tabela. Qualquer número vezes zero dá…", "lang": "texto", "solucao": "i | f\n--+---\n- | 0\n1 | 0   (0 * 1)\n2 | 0   (0 * 2)\n...  sempre 0\n\nO bug: f começa em 0. Numa multiplicação acumulada,\no valor inicial tem que ser 1 (o \"neutro\" da multiplicação).\nCorreção: int f = 1;\n\nRegra geral: soma acumulada começa em 0,\nproduto acumulado começa em 1."}, {"titulo": "Busca no vetor", "enunciado": "Escreva uma busca linear que procura o valor 30 no vetor {10, 20, 30, 40, 50}. Depois faça o teste de mesa dela.", "dica": "Percorra com for. Quando arr[i] for igual ao alvo, imprima a posição e use break para parar.", "lang": "c", "solucao": "#include <stdio.h>\n\nint main(void) {\n    int arr[] = {10, 20, 30, 40, 50};\n    int n = 5, alvo = 30, posicao = -1;\n\n    for (int i = 0; i < n; i++) {\n        if (arr[i] == alvo) {\n            posicao = i;\n            break;\n        }\n    }\n\n    if (posicao >= 0) printf(\"Achei %d na posição %d\\n\", alvo, posicao);\n    else              printf(\"%d não está no vetor\\n\", alvo);\n    return 0;\n}\n\n/* Teste de mesa:\n   i=0: 10 != 30\n   i=1: 20 != 30\n   i=2: 30 == 30  -> posicao = 2, break\n   Saída: Achei 30 na posição 2 */"}], "labs": []}, {"id": "logica-fluxograma", "modulo": "logica", "titulo": "Fluxograma", "resumo": "Desenhar o caminho do algoritmo antes de escrever código.", "ideia": "\n<p>O fluxograma é o mapa do algoritmo. Antes de pensar em ponto e vírgula, você desenha que passos existem e para onde cada decisão leva.<\/p>\n<p>Cada forma tem um significado, e toda linguagem de programação tem um comando equivalente:<\/p>\n<table class=\"tabela\">\n  <thead><tr><th>Forma<\/th><th>Significa<\/th><th>Vira no código<\/th><\/tr><\/thead>\n  <tbody>\n    <tr><td>Oval<\/td><td>Início ou fim<\/td><td><code>int main()<\/code> / <code>return 0;<\/code><\/td><\/tr>\n    <tr><td>Paralelogramo<\/td><td>Entrada ou saída de dados<\/td><td><code>scanf<\/code>, <code>printf<\/code><\/td><\/tr>\n    <tr><td>Retângulo<\/td><td>Processamento, um cálculo<\/td><td><code>resto = n % 2;<\/code><\/td><\/tr>\n    <tr><td>Losango<\/td><td>Decisão com saída Sim e Não<\/td><td><code>if<\/code> / <code>else<\/code><\/td><\/tr>\n  <\/tbody>\n<\/table>\n<p>Abaixo, o fluxograma de \"par ou ímpar\" ao lado do código que ele vira. Note que cada forma vira uma ou duas linhas.<\/p>\n<div class=\"fluxo-par\">\n<svg class=\"fluxo\" viewBox=\"0 0 320 470\" role=\"img\" aria-label=\"Fluxograma: Início, Ler n, decisão n % 2 == 0, se sim mostrar Par, se não mostrar Ímpar, Fim\">\n  <defs><marker id=\"seta\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"f-seta\"/><\/marker><\/defs>\n  <rect x=\"110\" y=\"10\" width=\"100\" height=\"40\" rx=\"20\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"35\" class=\"f-txt\">Início<\/text>\n  <line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"80\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <polygon points=\"105,82 225,82 215,122 95,122\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"107\" class=\"f-txt\">Ler n<\/text>\n  <line x1=\"160\" y1=\"122\" x2=\"160\" y2=\"152\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <polygon points=\"160,154 240,204 160,254 80,204\" class=\"f-forma f-dec\"/>\n  <text x=\"160\" y=\"209\" class=\"f-txt\">n % 2 == 0 ?<\/text>\n  <line x1=\"80\" y1=\"204\" x2=\"45\" y2=\"204\" class=\"f-linha\"/>\n  <line x1=\"45\" y1=\"204\" x2=\"45\" y2=\"290\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <text x=\"58\" y=\"196\" class=\"f-rot\">Sim<\/text>\n  <line x1=\"240\" y1=\"204\" x2=\"275\" y2=\"204\" class=\"f-linha\"/>\n  <line x1=\"275\" y1=\"204\" x2=\"275\" y2=\"290\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <text x=\"258\" y=\"196\" class=\"f-rot\">Não<\/text>\n  <polygon points=\"10,292 90,292 80,332 0,332\" class=\"f-forma\"/>\n  <text x=\"45\" y=\"317\" class=\"f-txt\">\"Par\"<\/text>\n  <polygon points=\"240,292 320,292 310,332 230,332\" class=\"f-forma\"/>\n  <text x=\"275\" y=\"317\" class=\"f-txt\">\"Ímpar\"<\/text>\n  <polyline points=\"45,332 45,380 155,380\" class=\"f-linha\" fill=\"none\"/>\n  <polyline points=\"275,332 275,380 165,380\" class=\"f-linha\" fill=\"none\"/>\n  <line x1=\"160\" y1=\"380\" x2=\"160\" y2=\"412\" class=\"f-linha\" marker-end=\"url(#seta)\"/>\n  <rect x=\"110\" y=\"414\" width=\"100\" height=\"40\" rx=\"20\" class=\"f-forma\"/>\n  <text x=\"160\" y=\"439\" class=\"f-txt\">Fim<\/text>\n<\/svg>\n<\/div>\n", "exemplos": [{"lang": "c", "titulo": "O mesmo algoritmo em C", "entrada": "7", "codigo": "#include <stdio.h>\n\nint main(void) {                 // Início\n    int n;\n    printf(\"Digite um número: \");\n    scanf(\"%d\", &n);             // Ler n\n\n    if (n % 2 == 0) {            // Losango: n % 2 == 0 ?\n        printf(\"Par\\n\");         // Sim\n    } else {\n        printf(\"Ímpar\\n\");       // Não\n    }\n    return 0;                    // Fim\n}", "saida": "Digite um número: Ímpar\n", "terminal": [["out", "Digite um número: "], ["in", "7\n"], ["out", "Ímpar\n"]]}], "pegadinhas": ["Todo losango precisa de exatamente duas saídas rotuladas, Sim e Não.", "Um laço no fluxograma é uma seta que volta para um losango que já apareceu antes. Se a seta volta, no código é while ou for.", "Todo caminho precisa chegar ao Fim. Se algum caminho fica solto, o algoritmo está incompleto."], "lembrar": ["Oval: início e fim. Paralelogramo: entrada e saída. Retângulo: cálculo. Losango: decisão.", "Desenhe primeiro, programe depois. É mais fácil apagar uma seta do que reescrever um programa."], "exercicios": [{"titulo": "Maior de dois", "enunciado": "Descreva (ou desenhe) o fluxograma que lê dois números e mostra o maior. Depois escreva o código.", "dica": "Um único losango resolve: a &gt; b ?", "lang": "c", "teste": "4 9", "solucao": "/* Fluxograma:\n   Início -> Ler a, b -> [a > b ?]\n       Sim -> Mostrar a\n       Não -> Mostrar b\n   -> Fim */\n#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    if (a > b) printf(\"Maior: %d\\n\", a);\n    else       printf(\"Maior: %d\\n\", b);\n    return 0;\n}"}, {"titulo": "Contagem regressiva", "enunciado": "Faça o fluxograma de um programa que mostra 10, 9, 8 … 1 e depois \"Fogo!\". Onde fica a seta que volta?", "dica": "Há uma variável que começa em 10 e diminui. O losango pergunta se ela ainda é maior que 0.", "lang": "c", "solucao": "/* Fluxograma:\n   Início -> [n = 10] -> <n > 0 ?>\n       Sim -> Mostrar n -> [n = n - 1] -> volta para o losango\n       Não -> Mostrar \"Fogo!\" -> Fim\n   A seta que volta para o losango é o laço. */\n#include <stdio.h>\n\nint main(void) {\n    int n = 10;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n = n - 1;\n    }\n    printf(\"Fogo!\\n\");\n    return 0;\n}"}], "labs": []}];
+const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "Iniciante", "descricao": "Aprenda a pensar como o computador antes de escrever código: algoritmos, variáveis, operadores, decisões, repetições, teste de mesa e fluxograma. Os algoritmos aparecem em Portugol e em C.", "comoRodar": "\n<p>Os algoritmos em <strong>Portugol<\/strong> podem ser executados no <strong>VisuAlg<\/strong> ou no <strong>Portugol Studio<\/strong>, programas gratuitos feitos para ensino. Copie o algoritmo, cole no programa e execute. Há também a versão no navegador do Portugol Webstudio.<\/p>\n<p>Os exemplos em <strong>C<\/strong> mostram como o mesmo raciocínio vira código numa linguagem de verdade.<\/p>\n<p>Para programar em C você precisa de um <strong>compilador<\/strong>. O mais usado é o gcc.<\/p>\n<ul>\n  <li><strong>Windows:<\/strong> instale uma IDE que já vem com o gcc, como o Code::Blocks (versão \"mingw-setup\") ou o Dev-C++. Crie um arquivo, cole o código e use o botão de compilar e executar.<\/li>\n  <li><strong>Linux:<\/strong> o gcc normalmente já está instalado (ou instale com <code>sudo apt install gcc<\/code>).<\/li>\n  <li><strong>macOS:<\/strong> rode <code>xcode-select --install<\/code> no Terminal.<\/li>\n  <li><strong>Sem instalar nada:<\/strong> sites como o OnlineGDB permitem compilar e rodar C no navegador.<\/li>\n<\/ul>\n<p>No terminal, salve o código como <code>programa.c<\/code> e rode:<\/p>\n<table class=\"tabela\"><tbody>\n  <tr><td><code>gcc -Wall programa.c -o programa -lm<\/code><\/td><td>compila (o <code>-Wall<\/code> mostra avisos úteis; o <code>-lm<\/code> é para a math.h)<\/td><\/tr>\n  <tr><td><code>./programa<\/code> (Linux e macOS) ou <code>programa<\/code> (Windows)<\/td><td>executa<\/td><\/tr>\n<\/tbody><\/table>\n<p>Se acentos aparecerem estranhos no terminal do Windows, rode <code>chcp 65001<\/code> antes de executar o programa.<\/p>\n", "lerErro": "\n<p>Nesta aula os algoritmos aparecem em Portugol e em C. Os erros abaixo são os do C, os mais comuns para quem está começando, mais três erros de lógica que não geram mensagem nenhuma.<\/p>\n<p>O gcc mostra cada problema assim: <code>programa.c:5:20: error: …<\/code>. Os números são a <strong>linha<\/strong> e a <strong>coluna<\/strong>. Embaixo, ele repete a linha do código e marca o ponto com <code>^<\/code>.<\/p>\n<ul>\n  <li><strong>error<\/strong> impede a compilação. <strong>warning<\/strong> (aviso) deixa compilar, mas quase sempre aponta um erro de verdade: trate os dois.<\/li>\n  <li><strong>Corrija só o primeiro erro e compile de novo.<\/strong> Um único erro costuma provocar vários outros em cascata, que somem sozinhos.<\/li>\n  <li>Se a linha indicada parece certa, olhe a <strong>linha anterior<\/strong>: faltas de <code>;<\/code> e de <code>}<\/code> só são percebidas depois.<\/li>\n  <li>Mensagens com <em>undefined reference<\/em> e <em>collect2<\/em> vêm do ligador, a última etapa: o código compilou, mas faltou encontrar alguma função.<\/li>\n  <li>Erros na execução, como <em>Segmentation fault<\/em>, não dizem a linha. Para descobrir, compile com <code>-g -fsanitize=address<\/code> (Linux e macOS) e rode de novo.<\/li>\n<\/ul>", "ferramentas": "gcc 13", "lingua": "pseudo"};
+const ERROS = [{"id": "c-ponto-virgula", "cad": ["logica", "c-basico", "c-avancado"], "lang": "c", "tipo": "compilacao", "titulo": "Faltou o ponto e vírgula", "codigo": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Olá\\n\")\n    return 0;\n}", "significa": "O compilador esperava um <code>;<\/code> antes da palavra indicada. Ele só percebe a falta quando chega na instrução seguinte, por isso aponta para a linha de <em>baixo<\/em>.", "resolver": "Olhe a linha indicada e a linha <strong>anterior<\/strong>. Acrescente o <code>;<\/code> no fim da instrução que ficou sem ele.", "mensagem": "programa.c:4:20: error: expected ‘;’ before ‘return’\n    4 |     printf(\"Olá\\n\")\n      |                    ^\n      |                    ;\n    5 |     return 0;\n      |     ~~~~~~"}, {"id": "c-nao-declarada", "cad": ["logica", "c-basico", "c-avancado"], "lang": "c", "tipo": "compilacao", "titulo": "Variável não declarada", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int total = 10;\n    printf(\"%d\\n\", totla);\n    return 0;\n}", "significa": "<em>Undeclared<\/em> quer dizer \"não declarada\": você usou um nome que o compilador não conhece. Quase sempre é erro de digitação, ou a variável foi declarada dentro de outro bloco (outra função, outro <code>for<\/code>) e não existe aqui.", "resolver": "Confira se o nome está escrito igual nos dois lugares, inclusive maiúsculas. Se o nome está certo, declare a variável antes de usar, no bloco onde ela é necessária. Repare que o gcc às vezes sugere o nome certo: <em>did you mean 'total'?<\/em>", "mensagem": "programa.c:5:20: error: ‘totla’ undeclared (first use in this function); did you mean ‘total’?\n    5 |     printf(\"%d\\n\", totla);\n      |                    ^~~~~\n      |                    total\nprograma.c:5:20: note: each undeclared identifier is reported only once for each function it appears in"}, {"id": "c-main-maiusculo", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "compilacao", "titulo": "Escreveu Main com maiúscula", "codigo": "#include <stdio.h>\n\nint Main(void) {\n    printf(\"Olá\\n\");\n    return 0;\n}", "filtro": "undefined reference", "significa": "O programa precisa de uma função chamada exatamente <code>main<\/code>, em minúsculas. Como o C diferencia maiúsculas, <code>Main<\/code> é outra função, e o ligador reclama que não existe nenhum <code>main<\/code>.", "resolver": "Troque para <code>int main(void)<\/code>.", "mensagem": "/usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':\n(.text+0x1b): undefined reference to `main'\ncollect2: error: ld returned 1 exit status"}, {"id": "c-chave", "cad": ["logica", "c-basico", "c-avancado"], "lang": "c", "tipo": "compilacao", "titulo": "Faltou fechar uma chave", "codigo": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n\n    return 0;\n}", "significa": "<em>Expected declaration or statement at end of input<\/em>: o arquivo acabou, mas ainda havia um bloco aberto. O compilador aponta para o fim do arquivo, mesmo que a chave esquecida esteja bem antes.", "resolver": "Conte as chaves: cada <code>{<\/code> precisa de um <code>}<\/code>. Mantenha a indentação certinha: um bloco sem fechamento fica visível porque o recuo não volta. A maioria dos editores destaca o par de uma chave quando o cursor está sobre ela.", "mensagem": "programa.c:8:1: error: expected declaration or statement at end of input\n    8 | }\n      | ^"}, {"id": "c-aspas-curvas", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "compilacao", "titulo": "Aspas copiadas do Word ou do WhatsApp", "codigo": "#include <stdio.h>\n\nint main(void) {\n    printf(“Olá\\n”);\n    return 0;\n}", "significa": "<em>Stray '\\342' in program<\/em>: apareceu um caractere que não faz parte da linguagem. Quase sempre são aspas curvas (“ ”) ou um travessão (–) que vieram de um texto copiado de documento, PDF ou mensagem. O gcc mostra esses caracteres por códigos, como <code>&lt;U+201C&gt;<\/code>, e o <code>\\342<\/code> é o primeiro byte deles.", "resolver": "Apague as aspas e digite de novo no editor de código: <code>\"<\/code>. Ao copiar código de PDFs e slides, confira sempre as aspas e os sinais de menos.", "mensagem": "programa.c:4:12: error: stray ‘\\342’ in program\n    4 |     printf(<U+201C>Ol<U+00E1>\\n<U+201D>);\n      |            ^~~~~~~~"}, {"id": "c-sem-include", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "aviso", "titulo": "Esqueceu o #include", "codigo": "int main(void) {\n    printf(\"Olá\\n\");\n    return 0;\n}", "significa": "<em>Implicit declaration of function<\/em>: você chamou uma função que o compilador não conhece, porque o arquivo que a declara não foi incluído. Dependendo da versão do gcc, isso aparece como aviso (<em>warning<\/em>) ou como erro.", "resolver": "Inclua o cabeçalho certo no topo: <code>stdio.h<\/code> para printf e scanf, <code>string.h<\/code> para strlen e strcmp, <code>math.h<\/code> para sqrt e pow, <code>stdlib.h<\/code> para malloc e free. O próprio gcc costuma sugerir qual é.", "mensagem": "programa.c:2:5: warning: implicit declaration of function ‘printf’ [-Wimplicit-function-declaration]\n    2 |     printf(\"Olá\\n\");\n      |     ^~~~~~\nprograma.c:1:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\n  +++ |+#include <stdio.h>\n    1 | int main(void) {"}, {"id": "c-scanf-sem-e", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "aviso", "titulo": "scanf sem o &", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int idade;\n    scanf(\"%d\", idade);\n    printf(\"%d\\n\", idade);\n    return 0;\n}", "filtro": "warning", "significa": "O <code>scanf<\/code> precisa do <strong>endereço<\/strong> da variável (tipo <code>int *<\/code>), mas recebeu o valor dela (tipo <code>int<\/code>). É só um aviso, então o programa compila, mas ao executar costuma travar ou fechar sozinho.", "resolver": "Coloque <code>&amp;<\/code> antes da variável: <code>scanf(\"%d\", &amp;idade);<\/code>. Exceção: texto (<code>char nome[50]<\/code>) vai sem &amp;. Compile sempre com <code>-Wall<\/code> para ver esse aviso.", "mensagem": "programa.c:5:13: warning: format ‘%d’ expects argument of type ‘int *’, but argument 2 has type ‘int’ [-Wformat=]\n    5 |     scanf(\"%d\", idade);\n      |            ~^   ~~~~~\n      |             |   |\n      |             |   int\n      |             int *"}, {"id": "c-atribuicao-no-if", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "aviso", "titulo": "= no lugar de == dentro do if", "codigo": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;\n    if (x = 5) {\n        printf(\"x vale 5\\n\");\n    }\n    return 0;\n}", "filtro": "warning", "significa": "Dentro do <code>if<\/code> há uma atribuição (<code>=<\/code>), não uma comparação (<code>==<\/code>). O x passa a valer 5 e o teste dá sempre verdadeiro. O gcc desconfia e sugere parênteses caso você tenha feito de propósito.", "resolver": "Troque por <code>==<\/code>: <code>if (x == 5)<\/code>.", "mensagem": "programa.c:5:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]\n    5 |     if (x = 5) {\n      |         ^"}, {"id": "l-laco-infinito", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "logica", "titulo": "Laço infinito (o programa não termina)", "semMensagem": true, "naoExecuta": true, "codigo": "#include <stdio.h>\n\nint main(void) {\n    int i = 1;\n    while (i <= 10) {\n        printf(\"%d\\n\", i);\n        // esqueceu o i++\n    }\n    return 0;\n}", "significa": "Não há mensagem de erro: o programa simplesmente nunca para, imprimindo sem fim ou parecendo travado. A condição do laço nunca fica falsa, porque nada dentro dele muda a variável testada.", "resolver": "Interrompa com <strong>Ctrl+C<\/strong> no terminal. Depois, procure a variável da condição e confira se ela muda dentro do laço, e na direção certa (<code>i++<\/code> para um laço que vai até 10, não <code>i--<\/code>).", "mensagem": null}, {"id": "l-divisao-inteira", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "logica", "titulo": "Média sem casas decimais", "semMensagem": true, "codigo": "#include <stdio.h>\n\nint main(void) {\n    int soma = 17, quantidade = 2;\n    double media = soma / quantidade;\n    printf(\"%.2f\\n\", media);\n    return 0;\n}", "significa": "Sem mensagem de erro, mas o resultado é 8.00 em vez de 8.50. Como <code>soma<\/code> e <code>quantidade<\/code> são int, a divisão é inteira; a parte decimal some antes de o resultado ir para o double.", "resolver": "Converta um dos lados antes de dividir: <code>(double) soma / quantidade<\/code>.", "mensagem": null, "saida": "8.00\n"}, {"id": "l-acumulador-sem-zero", "cad": ["logica", "c-basico"], "lang": "c", "tipo": "logica", "titulo": "Soma com valor absurdo (acumulador sem valor inicial)", "semMensagem": true, "naoExecuta": true, "codigo": "#include <stdio.h>\n\nint main(void) {\n    int soma;               // sem valor inicial\n    for (int i = 1; i <= 3; i++) {\n        soma = soma + i;\n    }\n    printf(\"%d\\n\", soma);\n    return 0;\n}", "significa": "O resultado pode sair certo numa execução e absurdo em outra (como 32773 ou -858993454). <code>soma<\/code> começou com o lixo que havia naquela memória.", "resolver": "Acumuladores começam em 0 e produtos em 1, sempre antes do laço: <code>int soma = 0;<\/code>. Compilar com <code>-Wall<\/code> costuma mostrar o aviso <em>'soma' is used uninitialized<\/em>.", "mensagem": null}];
+const GLOSSARIO = [{"t": "Acumulador", "d": "Variável que soma valores a cada volta de um laço, para chegar a um total. Começa em 0 (ou em 1, se acumula multiplicações).", "ex": "soma <- soma + nota"}, {"t": "Algoritmo", "d": "Sequência finita de passos claros e ordenados que resolve um problema. Uma receita de bolo é um algoritmo."}, {"t": "Atribuição", "d": "Guardar um valor numa variável. Lê-se \"recebe\". Em Portugol é <code>&lt;-<\/code>; em C, Java e Python é <code>=<\/code>.", "ex": "media <- (n1 + n2) / 2"}, {"t": "Bloco", "d": "Conjunto de instruções que pertencem juntas a uma decisão, a um laço ou a uma função. Em Portugol vai até o fimse/fimenquanto; em C e Java fica entre chaves; em Python é marcado pelo recuo."}, {"t": "Caso de teste", "d": "Uma entrada escolhida com a saída que se espera dela, usada para conferir se o algoritmo está certo. Inclua sempre os valores de fronteira, como 0, o limite exato e um valor negativo."}, {"t": "Condição", "d": "Expressão que só pode ser verdadeira ou falsa, usada em decisões e laços.", "ex": "idade >= 18"}, {"t": "Contador", "d": "Variável que aumenta de 1 em 1 para contar quantas vezes algo aconteceu. Começa em 0, antes do laço.", "ex": "cont <- cont + 1"}, {"t": "Decisão (estrutura condicional)", "d": "Estrutura que escolhe um caminho conforme uma condição: se, senão, escolha."}, {"t": "Divisão inteira", "d": "Divisão que descarta a parte decimal. Em Portugol é <code>\\<\/code>; em C, é o <code>/<\/code> entre dois inteiros.", "ex": "7 \\ 2 = 3"}, {"t": "Entrada", "d": "Os dados que o algoritmo recebe para trabalhar, normalmente digitados pelo usuário com leia (Portugol) ou scanf (C)."}, {"t": "Escolha (caso)", "d": "Estrutura de decisão que compara uma variável com vários valores exatos. Em C se chama switch."}, {"t": "Fluxograma", "d": "Desenho do algoritmo com formas padronizadas: oval para início e fim, paralelogramo para entrada e saída, retângulo para cálculo e losango para decisão."}, {"t": "Indentação (recuo)", "d": "Os espaços no começo da linha, que mostram o que está dentro de quê. Facilita muito a leitura e, em Python, faz parte da sintaxe."}, {"t": "Laço (repetição)", "d": "Estrutura que executa um bloco várias vezes: para, enquanto e repita (em C: for, while e do-while)."}, {"t": "Laço infinito", "d": "Laço cuja condição nunca fica falsa, de modo que o programa não termina. Normalmente falta atualizar a variável testada."}, {"t": "Operador aritmético", "d": "Símbolo de conta: <code>+<\/code>, <code>-<\/code>, <code>*<\/code>, <code>/<\/code> e <code>%<\/code> (resto)."}, {"t": "Operador lógico", "d": "Combina condições: E (as duas verdadeiras), OU (pelo menos uma verdadeira) e NÃO (inverte). Em C: <code>&amp;&amp;<\/code>, <code>||<\/code> e <code>!<\/code>."}, {"t": "Operador relacional", "d": "Compara dois valores e dá verdadeiro ou falso: <code>=<\/code> (ou <code>==<\/code> em C), <code>&lt;&gt;<\/code> (ou <code>!=<\/code>), <code>&lt;<\/code>, <code>&lt;=<\/code>, <code>&gt;<\/code>, <code>&gt;=<\/code>."}, {"t": "Portugol", "d": "Pseudocódigo em português usado no ensino de programação no Brasil, executável em ferramentas como VisuAlg e Portugol Studio."}, {"t": "Precedência", "d": "A ordem em que as operações são feitas numa expressão: parênteses, depois multiplicação e divisão, depois soma e subtração."}, {"t": "Processamento", "d": "A parte do algoritmo que transforma a entrada na saída: as contas e decisões."}, {"t": "Pseudocódigo", "d": "Forma de escrever um algoritmo com palavras comuns e estrutura parecida com a de um programa, sem as regras rígidas de uma linguagem."}, {"t": "Resto (módulo)", "d": "O que sobra de uma divisão inteira, com o operador <code>%<\/code>. Serve para saber se um número é par, pegar o último dígito etc.", "ex": "17 % 5 = 2"}, {"t": "Saída", "d": "O resultado que o algoritmo mostra, com escreva (Portugol) ou printf (C)."}, {"t": "Sentinela", "d": "Valor especial que avisa o fim da entrada de dados, usado quando não se sabe quantos dados virão.", "ex": "digite -1 para terminar"}, {"t": "Tabela verdade", "d": "Tabela com todas as combinações de verdadeiro e falso das entradas e o resultado de uma expressão lógica para cada uma. Com N variáveis, tem 2<sup>N<\/sup> linhas."}, {"t": "Teste de mesa", "d": "Executar o algoritmo à mão, anotando numa tabela o valor de cada variável a cada passo. Serve para entender o código e achar erros."}, {"t": "Tipo de dado", "d": "O tipo de valor que uma variável guarda: inteiro, real, caractere (texto) ou lógico (verdadeiro/falso)."}, {"t": "Valor de fronteira", "d": "O valor exato onde uma regra muda, como a nota 7 em \"aprovado com 7 ou mais\". É onde mais aparecem erros de < trocado por <=."}, {"t": "Variável", "d": "Espaço na memória com um nome, que guarda um valor por vez. O valor pode mudar ao longo do programa."}];
 
 </script>
 <script>
@@ -460,14 +633,24 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
     });
   }
 
-  function blocoCodigo(codigo, lang, rotulo) {
+  function blocoCodigo(codigo, lang, rotulo, opts) {
     const box = el("div", { class: "codigo" });
     const topo = el("div", { class: "codigo-topo" });
-    topo.appendChild(el("span", { text: rotulo || ARQUIVO[lang] || "" }));
+    topo.appendChild(el("span", { class: "rotulo-arq", text: rotulo || ARQUIVO[lang] || "" }));
+    const acoes = el("span", { class: "topo-acoes" });
+    topo.appendChild(acoes);
+    if (opts && lang === "python" && PAGINA.lingua === "python") {
+      const r = el("button", { class: "botao rodar", type: "button", text: "Executar aqui" });
+      r.addEventListener("click", () => { r.remove(); montarExecutor(box, codigo, opts.entrada); });
+      acoes.appendChild(r);
+    }
     if (lang !== "texto") {
       const b = el("button", { class: "botao", type: "button", text: "Copiar" });
-      b.addEventListener("click", () => copiar(codigo));
-      topo.appendChild(b);
+      b.addEventListener("click", () => {
+        const ed = box.querySelector("textarea.editor");
+        copiar(ed ? ed.value : codigo);
+      });
+      acoes.appendChild(b);
     }
     box.appendChild(topo);
     const pre = el("pre"); const c = el("code");
@@ -595,6 +778,12 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
         <span class="n">${i + 1}</span><span>${esc(a.titulo)}</span>${fracao(feitosDaAula(a), a.exercicios.length)}</a>`));
     });
     lista.appendChild(ol);
+    lista.appendChild(el("div", { class: "modulo-nome outros" }, "Para consultar"));
+    const ol2 = el("ol", { class: "consulta" });
+    [["erros", "Erros comuns", ERROS.length], ["glossario", "Glossário", GLOSSARIO.length]].forEach(([h, rot, n]) => {
+      ol2.appendChild(el("li", {}, `<a href="#${h}"${atual === h ? ' aria-current="page"' : ""}><span class="n" aria-hidden="true">›</span><span>${rot}</span><span class="fr">${n}</span></a>`));
+    });
+    lista.appendChild(ol2);
     const tot = AULAS.reduce((s, a) => s + feitosDaAula(a), 0);
     document.getElementById("prog-txt").textContent = `${tot} de ${totalEx} exercícios feitos`;
     document.getElementById("prog-barra").style.width = (100 * tot / totalEx) + "%";
@@ -615,6 +804,13 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
       <section class="bloco">
         <h2>O que você vai aprender</h2>
         <div class="inicio-modulos"><div class="inicio-modulo"><ol id="lista-aulas"></ol></div></div>
+      </section>
+      <section class="bloco">
+        <h2>Para consultar</h2>
+        <div class="atalhos">
+          <a href="#erros"><strong>Erros comuns</strong><span>${ERROS.length} mensagens de erro, exatamente como aparecem, com o que querem dizer e como resolver.</span></a>
+          <a href="#glossario"><strong>Glossário</strong><span>${GLOSSARIO.length} termos das aulas explicados em poucas palavras.</span></a>
+        </div>
       </section>
       <section class="bloco prosa">
         <h2>Como estudar</h2>
@@ -641,6 +837,606 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
     });
   }
 
+  /* =================== EXPERIMENTOS INTERATIVOS =================== */
+  // Cada experimento recebe o elemento alvo e a linguagem da aula: pseudo, c, java ou python.
+
+  const reduzMovimento = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Bloco de código com linhas numeradas, onde dá para marcar linhas e anotar à direita
+  function codigoVivo(linhas, lang) {
+    const box = el("div", { class: "lab-codigo" });
+    const realce = lang === "pseudo" ? linhas.map(esc) : realcar(linhas.join("\n"), lang).split("\n");
+    box.innerHTML = linhas.map((_, i) =>
+      `<div class="ln" data-i="${i}"><span class="num">${i + 1}</span><code>${realce[i] || " "}</code><span class="anot"></span></div>`).join("");
+    return {
+      el: box,
+      limpar() { box.querySelectorAll(".ln").forEach(l => { l.className = "ln"; l.querySelector(".anot").textContent = ""; }); },
+      marcar(i, classe = "atual", anot) {
+        const l = box.querySelector(`.ln[data-i="${i}"]`); if (!l) return;
+        l.classList.add(classe);
+        if (anot != null) l.querySelector(".anot").textContent = anot;
+      }
+    };
+  }
+
+  const ROTULO_LANG = { pseudo: "Portugol", c: "C", java: "Java", python: "Python" };
+  function cabecalhoLab(titulo, analogia) {
+    return `<div class="lab-topo"><span class="lab-selo">Experimente</span><h3>${titulo}</h3><p>${analogia}</p></div>`;
+  }
+
+  /* ---------- 1. Bem-me-quer, mal-me-quer: o laço for ---------- */
+  function codigoFlor(lang, n) {
+    if (lang === "python") return [
+      `for petala in range(1, ${n + 1}):`,
+      `    if petala % 2 == 1:`,
+      `        print(petala, "bem me quer")`,
+      `    else:`,
+      `        print(petala, "mal me quer")`];
+    if (lang === "c") return [
+      `for (int petala = 1; petala <= ${n}; petala++) {`,
+      `    if (petala % 2 == 1)`,
+      `        printf("%d bem me quer\\n", petala);`,
+      `    else`,
+      `        printf("%d mal me quer\\n", petala);`,
+      `}`];
+    if (lang === "java") return [
+      `for (int petala = 1; petala <= ${n}; petala++) {`,
+      `    if (petala % 2 == 1)`,
+      `        System.out.println(petala + " bem me quer");`,
+      `    else`,
+      `        System.out.println(petala + " mal me quer");`,
+      `}`];
+    return [
+      `para petala de 1 ate ${n} faca`,
+      `   se petala % 2 = 1 entao`,
+      `      escreval(petala, " bem me quer")`,
+      `   senao`,
+      `      escreval(petala, " mal me quer")`,
+      `   fimse`,
+      `fimpara`];
+  }
+
+  function labBemMeQuer(alvo, lang) {
+    const igual = lang === "pseudo" ? "=" : "==";
+    let n = 7, k = 0, palpite = null, timer = null;
+    alvo.innerHTML = cabecalhoLab("Bem me quer, mal me quer",
+      "Despetalar uma flor é um laço: o mesmo gesto (arrancar uma pétala e dizer a frase), repetido uma vez para cada pétala, até elas acabarem. Você não precisa saber quantas pétalas há para saber o que fazer com cada uma.") + `
+      <div class="lab-corpo flor-corpo">
+        <div class="flor-lado">
+          <svg class="flor" viewBox="0 0 220 300" role="img" aria-label="Flor com pétalas"></svg>
+          <div class="lab-controles">
+            <label class="lab-campo">Pétalas: <strong class="v-n">7</strong>
+              <input type="range" min="3" max="15" value="7" class="r-n" aria-label="Quantidade de pétalas"></label>
+            <button type="button" class="botao b-sortear">Sortear outra flor</button>
+          </div>
+        </div>
+        <div class="flor-codigo">
+          <div class="palpite"><span>Antes de começar: com <strong class="v-n2">7</strong> pétalas, vai terminar em…</span>
+            <span class="palpite-bts"><button type="button" class="botao" data-p="1">bem me quer</button><button type="button" class="botao" data-p="0">mal me quer</button></span></div>
+          <div class="slot-codigo"></div>
+          <div class="lab-estado"><span class="var-chip">petala = <strong class="v-petala">?</strong></span><span class="cond"></span></div>
+          <div class="lab-saida" aria-live="polite"></div>
+          <div class="lab-controles">
+            <button type="button" class="botao ativo b-passo">Arrancar uma pétala</button>
+            <button type="button" class="botao b-todas">Arrancar todas</button>
+            <button type="button" class="botao b-reset">Recomeçar</button>
+          </div>
+          <p class="lab-msg" aria-live="polite"></p>
+        </div>
+      </div>
+      <details class="lab-ponte"><summary>Ligando a brincadeira ao código</summary>
+        <ul>
+          <li><strong>A flor inteira</strong> é o que o laço percorre: os números de 1 até a quantidade de pétalas.</li>
+          <li><strong>Cada pétala arrancada</strong> é uma <strong>volta</strong> (iteração) do laço.</li>
+          <li><strong>petala</strong> é a variável de controle: guarda o número da pétala da vez e muda sozinha a cada volta.</li>
+          <li><strong>O que está dentro do laço</strong> (o if com a frase) é o que se faz com <em>cada</em> pétala.</li>
+          <li><strong>petala % 2 ${igual} 1</strong> alterna as frases: pétalas ímpares dizem "bem me quer", pares dizem "mal me quer".</li>
+          <li><strong>O laço termina</strong> quando as pétalas acabam: a condição de continuar fica falsa.</li>
+        </ul></details>`;
+
+    const svg = alvo.querySelector(".flor");
+    const saida = alvo.querySelector(".lab-saida");
+    const msg = alvo.querySelector(".lab-msg");
+    const slot = alvo.querySelector(".slot-codigo");
+    let cod;
+
+    function desenharFlor() {
+      let s = `<line x1="110" y1="140" x2="110" y2="292" class="caule"/>
+        <path d="M110 230 q-38 -8 -52 -34 q34 2 52 26z" class="folha"/>`;
+      for (let i = 0; i < n; i++) {
+        const ang = (360 / n) * i;
+        s += `<g transform="rotate(${ang} 110 110)"><g class="petala" data-i="${i + 1}">
+          <ellipse cx="110" cy="58" rx="${Math.max(9, 22 - n * 0.7)}" ry="40"/>
+          <text x="110" y="${36}" transform="rotate(${-ang} 110 36)">${i + 1}</text></g></g>`;
+      }
+      s += `<circle cx="110" cy="110" r="24" class="miolo"/>`;
+      svg.innerHTML = s;
+    }
+    function reiniciar() {
+      clearInterval(timer); timer = null;
+      k = 0; palpite = null;
+      alvo.querySelectorAll(".v-n, .v-n2").forEach(e => e.textContent = n);
+      alvo.querySelector(".r-n").value = n;
+      alvo.querySelectorAll(".palpite-bts .botao").forEach(b => { b.disabled = false; b.setAttribute("aria-pressed", "false"); });
+      desenharFlor();
+      cod = codigoVivo(codigoFlor(lang, n), lang);
+      slot.innerHTML = ""; slot.appendChild(cod.el);
+      alvo.querySelector(".v-petala").textContent = "?";
+      alvo.querySelector(".cond").textContent = "";
+      saida.textContent = "";
+      msg.textContent = "Clique em \"Arrancar uma pétala\" e acompanhe o código.";
+      atualizarBotoes();
+      marcarProxima();
+    }
+    function marcarProxima() {
+      svg.querySelectorAll(".petala").forEach(p => p.classList.toggle("proxima", +p.dataset.i === k + 1));
+    }
+    function atualizarBotoes() {
+      const fim = k > n;
+      alvo.querySelector(".b-passo").disabled = fim;
+      alvo.querySelector(".b-todas").disabled = fim;
+      alvo.querySelector(".b-passo").textContent = k === n ? "Tentar mais uma volta" : "Arrancar uma pétala";
+    }
+    function passo() {
+      if (k > n) return;
+      cod.limpar();
+      if (k === n) {   // as pétalas acabaram: o teste do laço dá falso
+        k++;
+        const teste = lang === "python" ? `range acabou: não há pétala ${n + 1}` : lang === "pseudo" ? `petala passaria de ${n}: fim` : `${n + 1} <= ${n} → falso`;
+        cod.marcar(0, "fim", teste);
+        alvo.querySelector(".v-petala").textContent = lang === "python" ? n : n + 1;
+        alvo.querySelector(".cond").textContent = "";
+        const bem = n % 2 === 1;
+        let fecho = `Acabaram as pétalas, então o laço termina. A última pétala foi a ${n}, ${bem ? "ímpar: bem me quer!" : "par: mal me quer…"}`;
+        if (palpite !== null) fecho += (palpite === bem ? " Você acertou o palpite." : " Seu palpite não bateu: repare que basta saber se a quantidade de pétalas é par ou ímpar.");
+        msg.textContent = fecho;
+        clearInterval(timer); timer = null;
+        atualizarBotoes();
+        return;
+      }
+      k++;
+      const bem = k % 2 === 1;
+      cod.marcar(0, "laco", (lang === "python" || lang === "pseudo") ? `petala = ${k}` : `petala = ${k}, ${k} <= ${n} → continua`);
+      cod.marcar(1, "teste", `${k} % 2 ${igual} 1 → ${bem ? "verdadeiro" : "falso"}`);
+      cod.marcar(bem ? 2 : 4, "atual");
+      if (!bem) cod.marcar(3, "teste");
+      alvo.querySelector(".v-petala").textContent = k;
+      alvo.querySelector(".cond").textContent = `${k} % 2 = ${k % 2}`;
+      saida.textContent += `${k} ${bem ? "bem me quer" : "mal me quer"}\n`;
+      saida.scrollTop = saida.scrollHeight;
+      const p = svg.querySelector(`.petala[data-i="${k}"]`);
+      if (p) p.classList.add("caida");
+      msg.textContent = `Volta ${k} de ${n}: a pétala ${k} é ${bem ? "ímpar" : "par"}, então o ${bem ? "if" : "else"} executa.`;
+      marcarProxima();
+      atualizarBotoes();
+      if (palpite === null) alvo.querySelectorAll(".palpite-bts .botao").forEach(b => b.disabled = true);
+    }
+
+    alvo.querySelector(".r-n").addEventListener("input", e => { n = +e.target.value; reiniciar(); });
+    alvo.querySelector(".b-sortear").addEventListener("click", () => { let m; do { m = 5 + Math.floor(Math.random() * 9); } while (m === n); n = m; reiniciar(); });
+    alvo.querySelector(".b-passo").addEventListener("click", passo);
+    alvo.querySelector(".b-reset").addEventListener("click", reiniciar);
+    alvo.querySelector(".b-todas").addEventListener("click", () => {
+      if (reduzMovimento()) { while (k <= n) passo(); return; }
+      clearInterval(timer);
+      timer = setInterval(passo, 650);
+    });
+    alvo.querySelector(".palpite-bts").addEventListener("click", e => {
+      const b = e.target.closest("button[data-p]"); if (!b) return;
+      palpite = b.dataset.p === "1";
+      alvo.querySelectorAll(".palpite-bts .botao").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      msg.textContent = `Palpite anotado: ${palpite ? "bem me quer" : "mal me quer"}. Agora arranque as pétalas para conferir.`;
+    });
+    reiniciar();
+  }
+
+  /* ---------- 2. As portas do if ---------- */
+  function codigoPortas(lang, v) {
+    if (lang === "python") return {
+      linhas: [`idade = ${v}`, `if idade < 0:`, `    print("Idade inválida")`, `elif idade < 16:`, `    print("Não vota")`,
+        `elif idade < 18 or idade > 70:`, `    print("Voto facultativo")`, `else:`, `    print("Voto obrigatório")`],
+      conds: [1, 3, 5], corpos: [2, 4, 6], senao: 7, corpoSenao: 8 };
+    if (lang === "c" || lang === "java") {
+      const p = t => lang === "c" ? `printf("${t}\\n");` : `System.out.println("${t}");`;
+      return {
+        linhas: [`int idade = ${v};`, `if (idade < 0) {`, `    ${p("Idade inválida")}`, `} else if (idade < 16) {`, `    ${p("Não vota")}`,
+          `} else if (idade < 18 || idade > 70) {`, `    ${p("Voto facultativo")}`, `} else {`, `    ${p("Voto obrigatório")}`, `}`],
+        conds: [1, 3, 5], corpos: [2, 4, 6], senao: 7, corpoSenao: 8 };
+    }
+    return {
+      linhas: [`idade <- ${v}`, `se idade < 0 entao`, `   escreval("Idade inválida")`, `senao`, `   se idade < 16 entao`, `      escreval("Não vota")`,
+        `   senao`, `      se (idade < 18) ou (idade > 70) entao`, `         escreval("Voto facultativo")`, `      senao`,
+        `         escreval("Voto obrigatório")`, `      fimse`, `   fimse`, `fimse`],
+      conds: [1, 4, 7], corpos: [2, 5, 8], senao: 9, corpoSenao: 10 };
+  }
+
+  function labPortas(alvo, lang) {
+    const PORTAS = [
+      { rot: "idade < 0", teste: v => v < 0, expr: v => `${v} < 0`, sai: "Idade inválida" },
+      { rot: "idade < 16", teste: v => v < 16, expr: v => `${v} < 16`, sai: "Não vota" },
+      { rot: "idade < 18 ou idade > 70", teste: v => v < 18 || v > 70, expr: v => `${v} < 18 ou ${v} > 70`, sai: "Voto facultativo" }
+    ];
+    let v = 17;
+    alvo.innerHTML = cabecalhoLab("As portas do if",
+      "Uma cadeia de if, else if e else é um corredor de portas. O programa tenta a primeira; se ela abrir (condição verdadeira), entra e <strong>nem olha as outras</strong>. Se estiver trancada, tenta a próxima. O else é a porta do fim do corredor, que está sempre aberta.") + `
+      <div class="lab-corpo">
+        <div class="portas-entrada">
+          <label class="lab-campo">Idade: <strong class="v-idade">17</strong>
+            <input type="range" min="-3" max="95" value="17" class="r-idade" aria-label="Idade"></label>
+          <span class="fronteiras">Teste as fronteiras:
+            ${[15, 16, 17, 18, 70, 71].map(x => `<button type="button" class="botao mini" data-v="${x}">${x}</button>`).join("")}</span>
+        </div>
+        <div class="corredor" aria-live="polite"></div>
+        <div class="slot-codigo"></div>
+        <div class="lab-saida curta"></div>
+        <p class="lab-msg"></p>
+      </div>`;
+    const corredor = alvo.querySelector(".corredor");
+    const slot = alvo.querySelector(".slot-codigo");
+    function desenhar() {
+      alvo.querySelector(".v-idade").textContent = v;
+      alvo.querySelector(".r-idade").value = v;
+      const spec = codigoPortas(lang, v);
+      const cod = codigoVivo(spec.linhas, lang);
+      slot.innerHTML = ""; slot.appendChild(cod.el);
+      cod.marcar(0, "laco");
+      let entrou = -1;
+      const portasHtml = [];
+      PORTAS.forEach((p, i) => {
+        if (entrou >= 0) {
+          cod.marcar(spec.conds[i], "pulado", "nem testado");
+          portasHtml.push(`<div class="porta ignorada"><span class="porta-n">Porta ${i + 1}</span><code>${esc(p.rot)}</code><span class="porta-est">nem chegou aqui</span></div>`);
+          return;
+        }
+        const ok = p.teste(v);
+        cod.marcar(spec.conds[i], "teste", `${p.expr(v)} → ${ok ? "verdadeiro" : "falso"}`);
+        if (ok) { entrou = i; cod.marcar(spec.corpos[i], "atual"); }
+        portasHtml.push(`<div class="porta ${ok ? "aberta" : "fechada"}"><span class="porta-n">Porta ${i + 1}</span><code>${esc(p.rot)}</code><span class="porta-est">${ok ? "abriu: entrou aqui" : "trancada"}</span></div>`);
+      });
+      if (entrou < 0) { cod.marcar(spec.senao, "teste", "sobrou o else"); cod.marcar(spec.corpoSenao, "atual"); }
+      else cod.marcar(spec.senao, "pulado", "nem chegou aqui");
+      portasHtml.push(`<div class="porta ${entrou < 0 ? "aberta" : "ignorada"}"><span class="porta-n">else</span><code>sempre aberta</code><span class="porta-est">${entrou < 0 ? "entrou aqui" : "nem chegou aqui"}</span></div>`);
+      corredor.innerHTML = portasHtml.join("");
+      const texto = entrou < 0 ? "Voto obrigatório" : PORTAS[entrou].sai;
+      alvo.querySelector(".lab-saida").textContent = texto;
+      alvo.querySelector(".lab-msg").textContent = entrou < 0
+        ? `Com ${v} anos, nenhuma das três portas abriu, então sobrou o else.`
+        : entrou === 0 ? `Com ${v}, a primeira porta já abriu. As outras nem foram testadas.`
+        : `Com ${v} anos, ${entrou === 1 ? "a primeira porta estava trancada e a segunda abriu" : "as duas primeiras portas estavam trancadas e a terceira abriu"}. O que vem depois nem é testado.`;
+    }
+    alvo.querySelector(".r-idade").addEventListener("input", e => { v = +e.target.value; desenhar(); });
+    alvo.querySelector(".fronteiras").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { v = +b.dataset.v; desenhar(); } });
+    desenhar();
+  }
+
+  /* ---------- 3. Gavetas: vetores, arrays e listas ---------- */
+  function labGavetas(alvo, lang) {
+    let v = [7.5, 9, 6, 8.5, 5];
+    let aberta = null;
+    const nome = "notas";
+    const tam = () => lang === "python" ? `len(${nome})` : lang === "java" ? `${nome}.length` : "N";
+    const fmt = x => (lang === "python" && Number.isInteger(x)) ? x.toFixed(1) : String(x);
+    const decl = () => lang === "python" ? `${nome} = [${v.map(fmt).join(", ")}]`
+      : lang === "java" ? `double[] ${nome} = {${v.join(", ")}};` : `double ${nome}[5] = {${v.join(", ")}};`;
+    const ler = i => lang === "python" ? `print(${nome}[${i}])` : lang === "java" ? `System.out.println(${nome}[${i}]);` : `printf("%.1f\\n", ${nome}[${i}]);`;
+    alvo.innerHTML = cabecalhoLab(lang === "python" ? "O armário de gavetas (lista)" : "O armário de gavetas (vetor)",
+      "Um vetor é um armário com gavetas numeradas. Todas têm o mesmo nome de armário, e o número na frente diz qual abrir. A pegadinha: <strong>a primeira gaveta é a número 0</strong>. Clique num número para abrir a gaveta e veja o que o programa faria.") + `
+      <div class="lab-corpo">
+        <div class="slot-decl"></div>
+        <div class="armario" role="group" aria-label="Gavetas"></div>
+        <div class="indices"><span>Abrir a gaveta:</span></div>
+        <div class="slot-ler"></div>
+        <div class="lab-saida curta" aria-live="polite"></div>
+        <p class="lab-msg"></p>
+        <div class="lab-controles">
+          ${lang === "python"
+            ? `<button type="button" class="botao b-append">${nome}.append(10.0)</button>`
+            : `<span class="nota-fixo">Em ${lang === "java" ? "Java" : "C"}, o tamanho do vetor é fixo: não dá para acrescentar gavetas depois de criado.</span>`}
+          <button type="button" class="botao b-reset">Recomeçar</button>
+        </div>
+      </div>`;
+    const armario = alvo.querySelector(".armario");
+    const indices = alvo.querySelector(".indices");
+    function desenhar() {
+      const d = codigoVivo([decl()], lang);
+      alvo.querySelector(".slot-decl").innerHTML = ""; alvo.querySelector(".slot-decl").appendChild(d.el);
+      armario.innerHTML = v.map((x, i) => `<div class="gaveta${aberta === i ? " aberta" : ""}"><span class="g-valor">${fmt(x)}</span><span class="g-ind">[${i}]</span></div>`).join("")
+        + `<div class="gaveta fora${aberta === "fora" ? " aberta" : ""}" aria-hidden="true"><span class="g-valor">?</span><span class="g-ind">fora</span></div>`;
+      const ids = [];
+      for (let i = -2; i <= v.length + 1; i++) ids.push(i);
+      indices.innerHTML = `<span>Abrir a gaveta:</span>` + ids.map(i => `<button type="button" class="botao mini" data-i="${i}">${i}</button>`).join("");
+    }
+    function abrir(i) {
+      const cod = codigoVivo([ler(i)], lang);
+      cod.marcar(0, "atual");
+      const slot = alvo.querySelector(".slot-ler"); slot.innerHTML = ""; slot.appendChild(cod.el);
+      const n = v.length;
+      const saida = alvo.querySelector(".lab-saida"), msg = alvo.querySelector(".lab-msg");
+      saida.classList.remove("erro");
+      if (i >= 0 && i < n) {
+        aberta = i;
+        saida.textContent = fmt(v[i]);
+        msg.innerHTML = `A gaveta ${i} é a ${i + 1}ª. Os índices válidos vão de 0 até ${tam()} - 1 = ${n - 1}.`;
+      } else if (lang === "python" && i < 0 && -i <= n) {
+        aberta = n + i;
+        saida.textContent = fmt(v[n + i]);
+        msg.innerHTML = `Em Python, índice negativo conta do fim: ${i} é a gaveta ${n + i}. <code>${nome}[-1]</code> é sempre a última.`;
+      } else {
+        aberta = "fora";
+        saida.classList.add("erro");
+        if (lang === "python") {
+          saida.textContent = "IndexError: list index out of range";
+          msg.innerHTML = `Não existe a gaveta ${i}: a lista tem ${n} elementos. O Python para o programa e avisa.`;
+        } else if (lang === "java") {
+          saida.textContent = `Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index ${i} out of bounds for length ${n}`;
+          msg.innerHTML = `Não existe a gaveta ${i}. O Java para o programa na hora e diz o índice e o tamanho.`;
+        } else {
+          saida.textContent = `${(1557353532 + i * 7919).toString()}   (lixo de memória)`;
+          msg.innerHTML = `Não existe a gaveta ${i}, mas o C <strong>não avisa</strong>: ele lê o que estiver na memória ao lado e mostra um número sem sentido. Às vezes o programa fecha. Esse é um dos erros mais traiçoeiros do C.`;
+        }
+      }
+      desenhar();
+    }
+    indices.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) abrir(+b.dataset.i); });
+    const bApp = alvo.querySelector(".b-append");
+    if (bApp) bApp.addEventListener("click", () => {
+      v.push(10); aberta = v.length - 1; desenhar();
+      alvo.querySelector(".lab-msg").innerHTML = `A lista ganhou uma gaveta no fim, a de índice ${v.length - 1}. Listas do Python crescem; vetores de C e arrays de Java, não.`;
+      alvo.querySelector(".lab-saida").textContent = "";
+    });
+    alvo.querySelector(".b-reset").addEventListener("click", () => {
+      v = [7.5, 9, 6, 8.5, 5]; aberta = null; desenhar();
+      alvo.querySelector(".slot-ler").innerHTML = ""; alvo.querySelector(".lab-saida").textContent = "";
+      alvo.querySelector(".lab-msg").textContent = "";
+    });
+    desenhar();
+  }
+
+  /* ---------- 4. Endereços: ponteiros em C ---------- */
+  function labEnderecos(alvo) {
+    const END = { x: "0x1000", y: "0x1004", p: "0x1008" };
+    let st, log;
+    const ACOES = [
+      { cod: "*p = 25;", faz: s => { s[s.p] = 25; }, exp: s => `Siga o endereço guardado em p (${END[s.p]}): é a casa de ${s.p}. Guarde 25 lá dentro.` },
+      { cod: "*p = *p + 1;", faz: s => { s[s.p] += 1; }, exp: s => `Leia o valor na casa apontada (${s.p}), some 1 e guarde de volta na mesma casa.` },
+      { cod: "x = 0;", faz: s => { s.x = 0; }, exp: s => s.p === "x" ? "Mudou x diretamente. Como p aponta para x, *p também passa a valer 0." : "Mudou x diretamente. p aponta para y, então *p não muda." },
+      { cod: "p = &y;", faz: s => { s.p = "y"; }, exp: () => "Agora o papel p tem anotado o endereço de y (0x1004). x e y não mudaram: só o papel." },
+      { cod: "p = &x;", faz: s => { s.p = "x"; }, exp: () => "O papel p volta a ter o endereço de x (0x1000)." },
+      { cod: "y = *p;", faz: s => { s.y = s[s.p]; }, exp: s => `Copia para y o valor que está na casa apontada por p.` }
+    ];
+    alvo.innerHTML = cabecalhoLab("Casas e endereços",
+      "Cada variável é uma casa numa rua, com um número (o endereço). Um ponteiro é um papel com um endereço anotado. <code>&amp;x</code> é \"o endereço da casa de x\"; <code>*p</code> é \"vá até o endereço anotado em p e mexa no que está lá dentro\". Clique nos comandos e veja o que muda.") + `
+      <div class="lab-corpo">
+        <div class="rua" aria-live="polite"></div>
+        <div class="acoes lab-controles">${ACOES.map((a, i) => `<button type="button" class="botao cod-bt" data-i="${i}"><code>${esc(a.cod)}</code></button>`).join("")}
+          <button type="button" class="botao b-reset">Recomeçar</button></div>
+        <div class="lab-log"></div>
+      </div>`;
+    function desenhar() {
+      const casa = (nome, val, extra = "") => `<div class="casa${st.p === nome ? " alvo" : ""}${extra}">
+        <span class="c-nome">${nome}</span><span class="c-val">${val}</span><span class="c-end">${END[nome]}</span>
+        ${st.p === nome ? `<span class="c-seta">p aponta aqui</span>` : ""}</div>`;
+      alvo.querySelector(".rua").innerHTML =
+        casa("x", st.x) + casa("y", st.y) +
+        `<div class="casa ponteiro"><span class="c-nome">p</span><span class="c-val">${END[st.p]}</span><span class="c-end">${END.p}</span><span class="c-dica">*p vale ${st[st.p]}</span></div>`;
+      alvo.querySelector(".lab-log").innerHTML = `<div class="lab-codigo">${log.map((l, i) =>
+        `<div class="ln${i === log.length - 1 ? " atual" : ""}"><span class="num">${i + 1}</span><code>${realcar(l.cod, "c")}</code><span class="anot">${esc(l.exp)}</span></div>`).join("")}</div>`;
+    }
+    function reiniciar() {
+      st = { x: 10, y: 3, p: "x" };
+      log = [{ cod: "int x = 10, y = 3;", exp: "Duas casas, cada uma com seu endereço." },
+             { cod: "int *p = &x;", exp: "p guarda o endereço de x." }];
+      desenhar();
+    }
+    alvo.querySelector(".acoes").addEventListener("click", e => {
+      const b = e.target.closest("button[data-i]"); if (!b) return;
+      const a = ACOES[+b.dataset.i];
+      const exp = a.exp(st);
+      a.faz(st);
+      log.push({ cod: a.cod, exp });
+      if (log.length > 9) log.splice(2, 1);
+      desenhar();
+    });
+    alvo.querySelector(".b-reset").addEventListener("click", reiniciar);
+    reiniciar();
+  }
+
+  /* ---------- 5. Pilha de pratos: recursão ---------- */
+  function labPratos(alvo) {
+    let n = 4, passos = [], p = 0;
+    const COD = [`long long fatorial(int n) {`, `    if (n <= 1) return 1;`, `    return n * fatorial(n - 1);`, `}`];
+    alvo.innerHTML = cabecalhoLab("A pilha de pratos",
+      "Cada chamada de função é um prato empilhado. Um prato não pode sair enquanto houver outro em cima dele. Na recursão, a pilha cresce até o caso base; depois os pratos saem de cima para baixo, cada um levando sua resposta para o de baixo.") + `
+      <div class="lab-corpo pratos-corpo">
+        <div class="pratos-lado">
+          <div class="pilha" aria-live="polite"></div>
+          <div class="mesa-base">main</div>
+        </div>
+        <div>
+          <div class="lab-controles">
+            <label class="lab-campo">fatorial(<strong class="v-n">4</strong>)
+              <input type="range" min="1" max="6" value="4" class="r-n" aria-label="Valor de n"></label>
+          </div>
+          <div class="slot-codigo"></div>
+          <p class="lab-msg"></p>
+          <div class="lab-controles">
+            <button type="button" class="botao b-ant">Voltar</button>
+            <button type="button" class="botao ativo b-prox">Próximo passo</button>
+            <span class="contador"></span>
+          </div>
+        </div>
+      </div>`;
+    const fat = m => m <= 1 ? 1 : m * fat(m - 1);
+    function montar() {
+      passos = [];
+      for (let k = n; k >= 1; k--) {
+        const pilha = []; for (let j = n; j >= k; j--) pilha.push({ n: j, txt: j <= 1 ? `fatorial(${j})` : `fatorial(${j}) espera ${j} × fatorial(${j - 1})` });
+        passos.push({ pilha, linha: k <= 1 ? 1 : 2, msg: k === n ? `O main chama fatorial(${n}). Primeiro prato na pilha.` : k <= 1 ? `fatorial(${k}) chega ao caso base: ${k} <= 1. Não chama mais ninguém.` : `fatorial(${k + 1}) precisa de fatorial(${k}) e fica esperando. Mais um prato.` });
+      }
+      for (let k = 1; k <= n; k++) {
+        const pilha = []; for (let j = n; j > k; j--) pilha.push({ n: j, txt: `fatorial(${j}) espera ${j} × fatorial(${j - 1})` });
+        if (k > 0) pilha.push({ n: k, txt: k <= 1 ? `fatorial(${k}) devolve 1` : `fatorial(${k}) = ${k} × ${fat(k - 1)} = ${fat(k)}`, pronto: true });
+        passos.push({ pilha, linha: k <= 1 ? 1 : 2, msg: k <= 1 ? `O prato de cima tem a resposta: 1. Ele sai da pilha e entrega o 1 para o prato de baixo.` : `fatorial(${k}) recebe ${fat(k - 1)} e calcula ${k} × ${fat(k - 1)} = ${fat(k)}. Sai da pilha.` });
+      }
+      passos.push({ pilha: [], linha: -1, msg: `A pilha esvaziou. O main recebe fatorial(${n}) = ${fat(n)}.`, final: true });
+      p = 0;
+    }
+    function desenhar() {
+      const s = passos[p];
+      alvo.querySelector(".v-n").textContent = n;
+      alvo.querySelector(".pilha").innerHTML = s.final
+        ? `<div class="prato resultado">fatorial(${n}) = ${fat(n)}</div>`
+        : s.pilha.map((pr, i) => `<div class="prato${i === s.pilha.length - 1 ? " topo" : ""}${pr.pronto ? " pronto" : ""}">${esc(pr.txt)}</div>`).reverse().join("");
+      const cod = codigoVivo(COD, "c");
+      cod.marcar(1, "teste", "caso base");
+      if (s.linha >= 0) cod.marcar(s.linha, "atual");
+      const slot = alvo.querySelector(".slot-codigo"); slot.innerHTML = ""; slot.appendChild(cod.el);
+      alvo.querySelector(".lab-msg").textContent = s.msg;
+      alvo.querySelector(".contador").textContent = `Passo ${p + 1} de ${passos.length}`;
+      alvo.querySelector(".b-ant").disabled = p === 0;
+      alvo.querySelector(".b-prox").disabled = p === passos.length - 1;
+    }
+    alvo.querySelector(".r-n").addEventListener("input", e => { n = +e.target.value; montar(); desenhar(); });
+    alvo.querySelector(".b-prox").addEventListener("click", () => { if (p < passos.length - 1) { p++; desenhar(); } });
+    alvo.querySelector(".b-ant").addEventListener("click", () => { if (p > 0) { p--; desenhar(); } });
+    montar(); desenhar();
+  }
+
+  const LABS = { bemmequer: labBemMeQuer, portas: labPortas, gavetas: labGavetas, enderecos: labEnderecos, pratos: labPratos };
+
+  /* =================== PYTHON NA PÁGINA (Pyodide) =================== */
+  const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+  const WORKER_SRC = `
+    let py = null, erroCarga = null;
+    const pronto = (async () => {
+      try {
+        importScripts("${PYODIDE}pyodide.js");
+        py = await loadPyodide({ indexURL: "${PYODIDE}" });
+        py.runPython(\`
+import builtins
+def _input(prompt=""):
+    r = __ler(str(prompt))
+    if r is None:
+        raise EOFError("a entrada acabou: escreva mais linhas na caixa Entrada")
+    return r
+builtins.input = _input
+\`);
+      } catch (e) { erroCarga = String(e && e.message || e); }
+    })();
+    let bytes = [];
+    const dec = new TextDecoder();
+    const flush = () => { if (bytes.length) { postMessage({ t: "out", s: dec.decode(new Uint8Array(bytes)) }); bytes = []; } };
+    onmessage = async (ev) => {
+      await pronto;
+      if (erroCarga) { postMessage({ t: "falha", s: erroCarga }); return; }
+      postMessage({ t: "pronto" });
+      const fila = ev.data.entradas.slice();
+      py.setStdout({ raw: c => { bytes.push(c); if (c === 10) flush(); } });
+      py.setStderr({ batched: s => { flush(); postMessage({ t: "err", s: s + "\\n" }); } });
+      py.globals.set("__ler", (prompt) => {
+        flush();
+        if (prompt) postMessage({ t: "out", s: prompt });
+        if (!fila.length) return undefined;
+        const v = fila.shift();
+        postMessage({ t: "in", s: v });
+        return v;
+      });
+      const ns = py.globals.get("dict")();
+      ns.set("__name__", "__main__");
+      ns.set("__builtins__", py.globals.get("__builtins__"));
+      try {
+        await py.runPythonAsync(ev.data.codigo, { globals: ns, filename: "programa.py" });
+        flush();
+        postMessage({ t: "fim" });
+      } catch (e) {
+        flush();
+        postMessage({ t: "erro", s: String(e && e.message || e) });
+      } finally { ns.destroy(); }
+    };`;
+
+  let worker = null, workerCarregado = false;
+  function novoWorker() {
+    const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }));
+    worker = new Worker(url);
+    workerCarregado = false;
+  }
+  // Mostra só a parte do Traceback que fala do código do aluno
+  function limparTraceback(msg) {
+    const linhas = msg.split("\n");
+    const ini = linhas.findIndex(l => /File "programa\.py"/.test(l) || /File "<exec>"/.test(l));
+    const corpo = ini >= 0 ? ["Traceback (most recent call last):"].concat(linhas.slice(ini)) : linhas;
+    return corpo.join("\n").replace(/File "<exec>"/g, 'File "programa.py"').trim();
+  }
+
+  function montarExecutor(box, codigoOriginal, entradaPadrao) {
+    if (box.parentElement && box.parentElement.querySelector(":scope > .executor")) return;
+    const pre = box.querySelector("pre");
+    const editor = el("textarea", { class: "editor", spellcheck: "false", "aria-label": "Código editável" });
+    editor.value = codigoOriginal;
+    const ajustar = () => { editor.style.height = "auto"; editor.style.height = (editor.scrollHeight + 4) + "px"; };
+    editor.addEventListener("input", ajustar);
+    editor.addEventListener("keydown", e => {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        const i = editor.selectionStart;
+        editor.setRangeText("    ", i, editor.selectionEnd, "end");
+      }
+    });
+    pre.replaceWith(editor);
+    requestAnimationFrame(ajustar);
+
+    const usaInput = /\binput\s*\(/.test(codigoOriginal);
+    const ex = el("div", { class: "executor" });
+    const idEnt = "ent-" + Math.random().toString(36).slice(2, 8);
+    ex.innerHTML = `
+      ${usaInput ? `<label class="ex-ent-rot" for="${idEnt}">Entrada: o que o usuário digitaria, uma resposta por linha</label>
+        <textarea id="${idEnt}" class="ex-entrada" rows="3" spellcheck="false"></textarea>` : ""}
+      <div class="lab-controles">
+        <button type="button" class="botao ativo b-rodar">Executar</button>
+        <button type="button" class="botao b-parar" disabled>Parar</button>
+        <button type="button" class="botao b-orig">Voltar ao código original</button>
+        <span class="ex-status" aria-live="polite"></span>
+      </div>
+      <div class="terminal ex-saida" hidden></div>
+      <p class="nota">Pode mudar o código à vontade e executar de novo. Este Python roda no seu navegador, sem instalar nada.</p>`;
+    // o executor entra depois da saída de exemplo (se houver), para não ficar no meio
+    let ancora = box;
+    if (box.nextElementSibling && box.nextElementSibling.classList.contains("terminal")) ancora = box.nextElementSibling;
+    ancora.after(ex);
+    const entrada = ex.querySelector(".ex-entrada");
+    if (entrada) entrada.value = entradaPadrao || "";
+    const saida = ex.querySelector(".ex-saida"), status = ex.querySelector(".ex-status");
+    const bRodar = ex.querySelector(".b-rodar"), bParar = ex.querySelector(".b-parar");
+
+    function rodar() {
+      if (!worker) novoWorker();
+      saida.hidden = false; saida.innerHTML = "";
+      status.textContent = workerCarregado ? "Executando…" : "Carregando o Python (só na primeira vez, pode levar alguns segundos)…";
+      bRodar.disabled = true; bParar.disabled = false;
+      const escrever = (txt, cls) => { const s = el("span", cls ? { class: cls } : {}); s.textContent = txt; saida.appendChild(s); };
+      const fim = (txt) => { status.textContent = txt; bRodar.disabled = false; bParar.disabled = true; worker.onmessage = null; };
+      worker.onmessage = ({ data: m }) => {
+        if (m.t === "pronto") { workerCarregado = true; status.textContent = "Executando…"; }
+        else if (m.t === "out") escrever(m.s);
+        else if (m.t === "in") escrever(m.s + "\n", "in");
+        else if (m.t === "err") escrever(m.s, "err");
+        else if (m.t === "erro") { escrever((saida.textContent && !saida.textContent.endsWith("\n") ? "\n" : "") + limparTraceback(m.s), "err"); fim("O programa parou com um erro. Leia a última linha da mensagem."); }
+        else if (m.t === "fim") { if (!saida.textContent) escrever("(o programa não mostrou nada)", "vazio"); fim("Terminou."); }
+        else if (m.t === "falha") { worker.terminate(); worker = null; escrever("Não foi possível carregar o Python aqui. Copie o código e rode no seu computador.\n" + m.s, "err"); fim(""); }
+      };
+      worker.onerror = () => { escrever("Não foi possível carregar o Python aqui. Copie o código e rode no seu computador.", "err"); worker.terminate(); worker = null; fim(""); };
+      worker.postMessage({ codigo: editor.value, entradas: entrada ? entrada.value.replace(/\n$/, "").split("\n") : [] });
+    }
+    bRodar.addEventListener("click", rodar);
+    bParar.addEventListener("click", () => {
+      if (worker) { worker.terminate(); worker = null; }
+      const s = el("span", { class: "err" }); s.textContent = "\n[interrompido pelo botão Parar]"; saida.appendChild(s);
+      status.textContent = "Parado."; bRodar.disabled = false; bParar.disabled = true;
+    });
+    ex.querySelector(".b-orig").addEventListener("click", () => { editor.value = codigoOriginal; ajustar(); });
+    rodar();
+  }
+
   /* ---------- página da aula ---------- */
   function paginaAula(a) {
     const idx = AULAS.indexOf(a);
@@ -658,6 +1454,11 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
     const corpo = el("div", {}, a.ideia);
     ideia.appendChild(corpo);
     corpo.querySelectorAll('[data-widget="verdade"]').forEach(montarVerdade);
+    (a.labs || []).forEach(nome => {
+      const caixa = el("div", { class: "lab" });
+      corpo.appendChild(caixa);
+      if (LABS[nome]) LABS[nome](caixa, PAGINA.lingua);
+    });
     if (a.trace) {
       corpo.appendChild(montarMesa(a.trace));
     }
@@ -671,7 +1472,7 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
       for (const ex of a.exemplos) {
         const box = el("div", { class: "exemplo" });
         box.appendChild(el("h3", { text: ex.titulo }));
-        box.appendChild(blocoCodigo(ex.codigo, ex.lang));
+        box.appendChild(blocoCodigo(ex.codigo, ex.lang, null, { entrada: ex.entrada }));
         if (ex.saida || (ex.terminal && ex.terminal.length)) box.appendChild(terminal(ex));
         if (ex.nota) box.appendChild(el("p", { class: "nota", text: ex.nota }));
         if (ex.explica && ex.explica.length) {
@@ -729,7 +1530,7 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
       card.appendChild(acoes);
       const dica = el("div", { class: "revelar dica", hidden: "" }, `<strong>Dica.</strong> ${ex.dica}`);
       const sol = el("div", { class: "revelar", hidden: "" });
-      sol.appendChild(blocoCodigo(ex.solucao, ex.lang, ex.lang === "texto" ? "resposta" : "solução: " + ARQUIVO[ex.lang]));
+      sol.appendChild(blocoCodigo(ex.solucao, ex.lang, ex.lang === "texto" ? "resposta" : "solução: " + ARQUIVO[ex.lang], { entrada: ex.teste }));
       card.append(dica, sol);
       const alternar = (btn, painel, rotuloVer, rotuloEsconder) => () => {
         const abrir = painel.hidden;
@@ -762,13 +1563,158 @@ const PAGINA = {"id": "logica", "nome": "Lógica de programação", "nivel": "In
     c.appendChild(nav);
   }
 
+  /* ---------- páginas de consulta: erros e glossário ---------- */
+  const TIPOS = {
+    compilacao: { nome: "Na compilação", ajuda: "o programa nem chega a rodar" },
+    aviso: { nome: "Aviso", ajuda: "compila, mas algo está errado" },
+    execucao: { nome: "Na execução", ajuda: "compila, mas para no meio" },
+    logica: { nome: "Sem mensagem", ajuda: "roda, mas dá resultado errado" }
+  };
+  const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  function campoBusca(rotulo, dica, aoMudar) {
+    const box = el("div", { class: "busca" });
+    box.innerHTML = `<label for="busca">${rotulo}</label><input id="busca" type="search" autocomplete="off" placeholder="${dica}">`;
+    box.querySelector("input").addEventListener("input", e => aoMudar(semAcento(e.target.value.trim())));
+    return box;
+  }
+
+  function paginaErros() {
+    const c = document.getElementById("conteudo");
+    c.innerHTML = `
+      <p class="contexto"><a href="#inicio">${esc(PAGINA.nome)}</a>, consulta</p>
+      <h1>Erros comuns</h1>
+      <p class="resumo">As mensagens de erro que mais aparecem para quem está começando, exatamente como o computador mostra, com o que querem dizer e como resolver.</p>
+      <section class="bloco prosa">
+        <h2>Como ler uma mensagem de erro</h2>
+        ${PAGINA.lerErro}
+      </section>
+      <section class="bloco" id="sec-erros">
+        <h2>Catálogo</h2>
+        <p class="nota">Cada mensagem abaixo foi gerada rodando o código de exemplo de verdade (${esc(PAGINA.ferramentas)}). Em outras versões, o texto pode mudar um pouco, mas as palavras-chave são as mesmas.</p>
+      </section>`;
+    const sec = c.querySelector("#sec-erros");
+
+    const filtros = el("div", { class: "filtros", role: "group", "aria-label": "Filtrar por tipo de erro" });
+    const tiposUsados = Object.keys(TIPOS).filter(t => ERROS.some(e => e.tipo === t));
+    let tipoAtivo = "todos", termo = "";
+    const botoes = [["todos", "Todos", ERROS.length]].concat(tiposUsados.map(t => [t, TIPOS[t].nome, ERROS.filter(e => e.tipo === t).length]));
+    botoes.forEach(([v, rot, n]) => {
+      const b = el("button", { type: "button", class: "botao", "aria-pressed": v === "todos" ? "true" : "false", "data-v": v }, `${rot} <span class="cont">${n}</span>`);
+      filtros.appendChild(b);
+    });
+    sec.appendChild(campoBusca("Procurar", "cole um trecho da mensagem ou digite uma palavra", t => { termo = t; aplicar(); }));
+    sec.appendChild(filtros);
+    const legenda = el("p", { class: "legenda-tipos" }, tiposUsados.map(t => `<span><span class="tipo tipo-${t}">${TIPOS[t].nome}</span> ${TIPOS[t].ajuda}</span>`).join(""));
+    sec.appendChild(legenda);
+
+    const lista = el("div", { class: "erros" });
+    const vazio = el("p", { class: "nota vazio", hidden: "" }, "Nenhum erro encontrado com essa busca. Tente uma palavra da mensagem em inglês, como <em>undeclared</em> ou <em>index</em>.");
+    ERROS.forEach(e => {
+      const card = el("article", { class: "erro", id: "erro-" + e.id });
+      card.dataset.tipo = e.tipo;
+      card.dataset.busca = semAcento([e.titulo, e.mensagem || "", e.significa, e.resolver].join(" ").replace(/<[^>]+>/g, ""));
+      card.innerHTML = `<h3>${esc(e.titulo)} <span class="tipo tipo-${e.tipo}">${TIPOS[e.tipo].nome}</span></h3>`;
+      if (e.mensagem) {
+        const m = el("pre", { class: "mensagem", "aria-label": "Mensagem de erro" });
+        m.textContent = e.mensagem;
+        card.appendChild(m);
+      } else {
+        card.appendChild(el("p", { class: "sem-msg" }, e.saida
+          ? `Nenhuma mensagem de erro. O programa roda e mostra: <code>${esc(e.saida.trim())}</code>`
+          : "Nenhuma mensagem de erro aparece."));
+      }
+      card.appendChild(el("div", { class: "erro-parte" }, `<h4>O que quer dizer</h4><p>${e.significa}</p>`));
+      card.appendChild(el("div", { class: "erro-parte" }, `<h4>Como resolver</h4><p>${e.resolver}</p>`));
+      const det = el("details", { class: "erro-codigo" });
+      det.appendChild(el("summary", { text: "Ver o código que provoca este erro" }));
+      det.appendChild(blocoCodigo(e.codigo, e.naoCompila ? "texto" : e.lang, e.arquivo || (e.naoCompila ? "terminal" : ARQUIVO[e.lang]), { entrada: e.entrada }));
+      card.appendChild(det);
+      lista.appendChild(card);
+    });
+    sec.appendChild(lista);
+    sec.appendChild(vazio);
+
+    function aplicar() {
+      let n = 0;
+      lista.querySelectorAll(".erro").forEach(card => {
+        const ok = (tipoAtivo === "todos" || card.dataset.tipo === tipoAtivo) && (!termo || card.dataset.busca.includes(termo));
+        card.hidden = !ok;
+        if (ok) n++;
+      });
+      vazio.hidden = n > 0;
+    }
+    filtros.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-v]"); if (!b) return;
+      tipoAtivo = b.dataset.v;
+      filtros.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      aplicar();
+    });
+  }
+
+  function paginaGlossario() {
+    const c = document.getElementById("conteudo");
+    c.innerHTML = `
+      <p class="contexto"><a href="#inicio">${esc(PAGINA.nome)}</a>, consulta</p>
+      <h1>Glossário</h1>
+      <p class="resumo">Os termos usados nas aulas, em ordem alfabética, com uma explicação curta. Use a busca para achar uma palavra rápido.</p>
+      <section class="bloco" id="sec-gloss"></section>`;
+    const sec = c.querySelector("#sec-gloss");
+    const chaveTermo = t => t.replace(/^[^a-zA-ZÀ-ú]+/, "");
+    const termos = GLOSSARIO.slice().sort((a, b) => chaveTermo(a.t).localeCompare(chaveTermo(b.t), "pt", { sensitivity: "base" }));
+    const letras = [...new Set(termos.map(x => semAcento(x.t.replace(/^[^a-zA-ZÀ-ú]+/, ""))[0].toUpperCase()))];
+
+    sec.appendChild(campoBusca("Procurar termo", "por exemplo: ponteiro, laço, return", t => aplicar(t)));
+    const indice = el("nav", { class: "letras", "aria-label": "Letras" },
+      letras.map(l => `<a href="#glossario" data-letra="${l}">${l}</a>`).join(""));
+    sec.appendChild(indice);
+    const dl = el("dl", { class: "glossario" });
+    let letraAtual = "";
+    termos.forEach(x => {
+      const l = semAcento(x.t.replace(/^[^a-zA-ZÀ-ú]+/, ""))[0].toUpperCase();
+      if (l !== letraAtual) {
+        letraAtual = l;
+        dl.appendChild(el("div", { class: "letra", id: "letra-" + l, text: l }));
+      }
+      const item = el("div", { class: "termo" });
+      item.dataset.busca = semAcento(x.t + " " + x.d.replace(/<[^>]+>/g, ""));
+      item.innerHTML = `<dt>${esc(x.t)}</dt><dd>${x.d}${x.ex ? `<code class="ex">${esc(x.ex)}</code>` : ""}</dd>`;
+      dl.appendChild(item);
+    });
+    sec.appendChild(dl);
+    const vazio = el("p", { class: "nota vazio", hidden: "" }, "Nenhum termo encontrado.");
+    sec.appendChild(vazio);
+
+    indice.addEventListener("click", ev => {
+      const a = ev.target.closest("a[data-letra]"); if (!a) return;
+      ev.preventDefault();
+      const alvo = document.getElementById("letra-" + a.dataset.letra);
+      if (alvo) alvo.scrollIntoView({ block: "start" });
+    });
+    function aplicar(t) {
+      let n = 0;
+      dl.querySelectorAll(".termo").forEach(item => {
+        const ok = !t || item.dataset.busca.includes(t);
+        item.hidden = !ok; if (ok) n++;
+      });
+      dl.querySelectorAll(".letra").forEach(div => {
+        let prox = div.nextElementSibling, algum = false;
+        while (prox && !prox.classList.contains("letra")) { if (!prox.hidden) algum = true; prox = prox.nextElementSibling; }
+        div.hidden = !algum;
+      });
+      vazio.hidden = n > 0;
+    }
+  }
+
   /* ---------- roteamento pelo # ---------- */
   function rota() {
     const id = location.hash.slice(1);
     const aula = AULAS.find(a => a.id === id);
     if (aula) { paginaAula(aula); document.title = aula.titulo + " | " + PAGINA.nome; }
+    else if (id === "erros") { paginaErros(); document.title = "Erros comuns | " + PAGINA.nome; }
+    else if (id === "glossario") { paginaGlossario(); document.title = "Glossário | " + PAGINA.nome; }
     else { paginaInicio(); document.title = PAGINA.nome; }
-    desenharTrilha(aula ? aula.id : null);
+    desenharTrilha(aula ? aula.id : id);
     document.getElementById("trilha").classList.remove("aberta");
     const bt = document.getElementById("abrir-trilha");
     bt.setAttribute("aria-expanded", "false");
